@@ -4,6 +4,7 @@
 - Correction de la note de version dans les sources (3.2.1).
 - Liens des portails internes ajoutés aux sources : C01 et CET (myElectricNetwork, Ma situation RH), extrait CRI (GTA).
 - Message explicite si les bibliothèques PDF/OCR ne peuvent pas être chargées (hors connexion) : saisie manuelle toujours possible.
+- Licence CC BY-NC 4.0 (fichier LICENSE).
 
 ## 3.2 (décembre 2026)
 - Services actifs : paliers de 1 an par tranche de 3 ans pour les générations 1975 et suivantes (palier 1 confirmé par la CNIEG), simulateur adapté.

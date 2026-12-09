@@ -40,4 +40,4 @@ Ne jamais déposer dans le dépôt : fiches C01, relevés, CRI, CET, notificatio
 CNIEG (cnieg.fr), Info Retraite (info-retraite.fr), statut national du personnel des IEG (Légifrance), SGE des IEG (sgeieg.fr).
 
 ## Licence
-À définir par l'auteur (voir la note de publication).
+[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) — partage autorisé avec attribution, **usage non commercial uniquement** (texte intégral dans [LICENSE](LICENSE)). © 2026 FFF3347.
