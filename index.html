@@ -128,7 +128,7 @@ small{color:var(--mute)}.big{font-size:16px;font-weight:800}
 <li><a href="https://www.myelectricnetwork.fr/group/enedis-ma-situation-rh" target="_blank" rel="noopener">myElectricNetwork (Enedis) : Ma situation RH → fiche carrière C01</a></li>
 <li><a href="https://pgi-ssl.edf.fr/gta/OpenhrCore/default.jsp" target="_blank" rel="noopener">GTA : extrait CRI (Mes temps → Situation → Compte rendu individuel)</a></li>
 <li><a href="https://www.myelectricnetwork.fr/group/enedis-ma-situation-rh" target="_blank" rel="noopener">myElectricNetwork (Enedis) : Ma situation RH → compte épargne temps (CET)</a></li></ul>
-<p class="note">À confirmer : barème handicap, règles CET de votre entreprise, accord handicap Enedis, prise en compte de vos trimestres enfants (décret 2026-700). PLFSS 2027 en cours d’examen. Version 2 : import automatique des PDF, valeurs à vérifier.</p></div>
+<p class="note">À confirmer : barème handicap, règles CET de votre entreprise, accord handicap Enedis, prise en compte de vos trimestres enfants (décret 2026-700). PLFSS 2027 en cours d’examen. Version 3.2.1 : import automatique des PDF, valeurs à vérifier.</p></div>
 </div></main></div>
 <div id="dossier"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -194,7 +194,7 @@ function fer(y){const E=easter(y),ad=n=>new Date(E.getFullYear(),E.getMonth(),E.
   return d=>s.has(K(d))}
 const wd=d=>d.getDay()%6!==0&&!fer(d.getFullYear())(d);
 const PIV=[0,2,4,6,8,10,12,13,14,15,16,17,18],bj=m=>m>=12?18:m<1?0:PIV[m];
-const META={version:'3.2',regles:'décembre 2026 (courrier CNIEG du 08/12/2026)'};
+const META={version:'3.2.1',regles:'décembre 2026 (courrier CNIEG du 08/12/2026)'};
 const DOCS={};
 const MOIS={janvier:0,'février':1,fevrier:1,mars:2,avril:3,mai:4,juin:5,juillet:6,'août':7,aout:7,septembre:8,octobre:9,novembre:10,'décembre':11,decembre:11};
 const pd=s=>{const m=String(s||'').match(/(\d{2})[\/.\-](\d{2})[\/.\-](\d{4})/);return m?new Date(+m[3],+m[2]-1,+m[1]):null};
@@ -416,5 +416,6 @@ dz.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefa
 fi.addEventListener('change',()=>{imp([...fi.files]);fi.value=''});
 document.addEventListener('input',e=>e.target.classList&&e.target.classList.remove('auto'));
 $('ver').textContent='Version '+META.version+' · règles vérifiées en '+META.regles;
+window.addEventListener('load',()=>{if(!window.pdfjsLib||!window.Tesseract){const a=document.createElement('p');a.className='alert';a.textContent='Bibliothèques PDF/OCR indisponibles (connexion internet requise) : l’import automatique est désactivé, la saisie manuelle reste possible.';document.querySelector('aside section').appendChild(a)}});
 calc();
 </script></body></html>
