@@ -14,7 +14,11 @@ Outil HTML autonome pour estimer les conditions et la date de départ à la retr
 - Propose un simulateur de scénarios, des contrôles de cohérence entre documents et un dossier A4 exportable (sans nom ni numéro de sécurité sociale).
 
 ## Documents attendus (PDF)
-Fiche C01 (une par contrat : AA, AB, AC…), relevé de carrière Info Retraite, extrait GTA CRI, relevé CET, notification MDPH (facultatif).
+- **Fiche C01** (une par contrat : AA, AB, AC…) — myElectricNetwork (Enedis) : [Ma situation RH → Consulter ma fiche carrière (C01)](https://www.myelectricnetwork.fr/group/enedis-ma-situation-rh)
+- **Relevé de carrière tous régimes** — [Info Retraite](https://www.info-retraite.fr/portail-info/home.html)
+- **Extrait GTA / CRI** — [GTA](https://pgi-ssl.edf.fr/gta/OpenhrCore/default.jsp) → onglet « Mes temps » → **Situation** → imprimer le **Compte rendu individuel**
+- **Relevé CET** — GTA / e-VD
+- **Notification MDPH** (facultatif, voie handicap) — document personnel
 
 ## Utilisation
 - **En ligne** : [https://fff3347.github.io/MoulinetteRetraiteIEG/](https://fff3347.github.io/MoulinetteRetraiteIEG/) (publié depuis la branche `main` de ce dépôt via GitHub Pages).
