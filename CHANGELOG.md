@@ -1,5 +1,9 @@
 # Historique
 
+## 3.2.2 (décembre 2026)
+- UX : carte « Date de départ retenue » en tête des résultats (voie la plus précoce, âge atteint).
+- Champs avancés repliés par défaut (bonifications, trimestres avant 16–21 ans en ligne compacte, enfants, handicap, congés/CET avec résumé dynamique).
+
 ## 3.2.1 (décembre 2026)
 - Correction de la note de version dans les sources (3.2.1).
 - Liens des portails internes ajoutés aux sources : C01 et CET (myElectricNetwork, Ma situation RH), extrait CRI (GTA).
