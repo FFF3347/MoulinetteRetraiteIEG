@@ -2,6 +2,10 @@
 
 Outil HTML autonome pour estimer les conditions et la date de départ à la retraite d'un agent des IEG (Industries Électriques et Gazières), à partir de ses propres documents. **Outil non officiel : seule la CNIEG fait foi.**
 
+## 🚀 Ouvrir l'outil
+
+👉 **[Moulinette retraite IEG — utiliser en ligne](https://fff3347.github.io/MoulinetteRetraiteIEG/)** (GitHub Pages, aucune installation)
+
 ## Ce que fait l'outil
 - Lit des PDF (glisser-déposer, détection automatique du type, OCR pour les scans) et remplit les champs.
 - Calcule la date de départ en inactivité (1er du mois) pour chaque voie : âge légal, carrière longue (barème CNIEG), services actifs, handicap, avec la marge en trimestres.
@@ -13,7 +17,8 @@ Outil HTML autonome pour estimer les conditions et la date de départ à la retr
 Fiche C01 (une par contrat : AA, AB, AC…), relevé de carrière Info Retraite, extrait GTA CRI, relevé CET, notification MDPH (facultatif).
 
 ## Utilisation
-Ouvrir `index.html` dans un navigateur récent. Aucune installation. Les bibliothèques de lecture PDF et d'OCR sont chargées depuis internet (cdnjs). Rien n'est envoyé ni enregistré : tout est calculé dans le navigateur.
+- **En ligne** : [https://fff3347.github.io/MoulinetteRetraiteIEG/](https://fff3347.github.io/MoulinetteRetraiteIEG/) (publié depuis la branche `main` de ce dépôt via GitHub Pages).
+- **Hors ligne** : ouvrir `index.html` dans un navigateur récent. Aucune installation. Les bibliothèques de lecture PDF et d'OCR sont chargées depuis internet (cdnjs). Rien n'est envoyé ni enregistré : tout est calculé dans le navigateur.
 
 ## Contenu du dépôt
 - `index.html` : l'outil (un seul fichier, règles intégrées).
