@@ -1,0 +1,740 @@
+{
+  "meta": {
+    "schema": "rules-ieg/0.1",
+    "genere_le": "2026-11-10",
+    "avertissement": "Outil non officiel. Seule la CNIEG fait foi. Chaque règle porte sa source et un indicateur de vérification : verifie=true (lue sur la page officielle), verifie=false (à confirmer avant mise en production).",
+    "convention_ages": "Les âges sont exprimés en mois (ex. 62 ans et 9 mois = 753) sauf mention contraire.",
+    "controle_sources": "2026-12-08"
+  },
+  "sources": {
+    "cnieg_age_legal": {
+      "titre": "CNIEG – L'âge légal de retraite",
+      "url": "https://www.cnieg.fr/accueil/information/reforme-retraite/reforme-age-depart.html",
+      "verifie": true
+    },
+    "cnieg_ouverture_droit": {
+      "titre": "CNIEG – Date d'ouverture du droit",
+      "url": "https://www.cnieg.fr/accueil/reglementation/particulier/droit-retraite/ouverture-droit.html",
+      "verifie": true
+    },
+    "cnieg_services_actifs": {
+      "titre": "CNIEG – Départ anticipé services actifs et/ou insalubres",
+      "url": "https://www.cnieg.fr/accueil/actif/age-depart/depart-anticipe-service-actif.html",
+      "verifie": true,
+      "page_lue_le": "2026-11-10"
+    },
+    "cnieg_carriere_longue": {
+      "titre": "CNIEG – Départ anticipé au titre de la carrière longue (tableau 2, droits ouverts après le 01/01/2025)",
+      "url": "https://www.cnieg.fr/accueil/actif/age-depart/depart-anticipe-carriere-longue.html",
+      "verifie": true,
+      "controle": "2026-11-27"
+    },
+    "cnieg_carriere_longue_recap": {
+      "titre": "CNIEG – Récapitulatif carrière longue",
+      "url": "https://www.cnieg.fr/accueil/reglementation/particulier/droit-retraite/ouverture-droit/depart-anticipe-carrieres-longue/recapitulatif-depart-anticipe-au.html",
+      "verifie": false
+    },
+    "cnieg_handicap": {
+      "titre": "CNIEG – Départ anticipé lié au handicap (réforme)",
+      "url": "https://www.cnieg.fr/accueil/information/reforme-retraite/reforme-depart-handicap.html",
+      "verifie": false
+    },
+    "cnieg_handicap_reglementation": {
+      "titre": "CNIEG – Retraite anticipée handicap, invalidité, maladie",
+      "url": "https://www.cnieg.fr/accueil/reglementation/particulier/droit-retraite/ouverture-droit/depart-anticipe-lie-handicap.html",
+      "verifie": false
+    },
+    "cnieg_famille": {
+      "titre": "CNIEG – Départ anticipé lié à la situation familiale",
+      "url": "https://www.cnieg.fr/accueil/information/reforme-retraite/reforme-situation-familiale.html",
+      "verifie": false
+    },
+    "cnieg_circulaire_1_2_enfants": {
+      "titre": "CNIEG – Circulaire 2024/11 (un ou deux enfants)",
+      "url": "https://www.cnieg.fr/files/live/sites/portail/files/documents/Juridique/circulaire2024/J-Circulaire2024_11_Depart_ant_un_deux_enfants.pdf",
+      "verifie": false
+    },
+    "cnieg_circulaire_3_enfants": {
+      "titre": "CNIEG – Circulaire 2024/10 (trois enfants)",
+      "url": "https://www.cnieg.fr/files/live/sites/portail/files/documents/Juridique/circulaire2024/J-Circulaire2024_10_Depart_ant_trois_enfants.pdf",
+      "verifie": false
+    },
+    "cnieg_decote_surcote": {
+      "titre": "CNIEG – La décote et la surcote",
+      "url": "https://www.cnieg.fr/accueil/actif/montant-retraite/decote-surcote.html",
+      "verifie": false
+    },
+    "cnieg_actualites_lfss2026": {
+      "titre": "CNIEG – Actualités : la suspension de la réforme (LFSS 2026) ne concerne pas les IEG",
+      "url": "https://www.cnieg.fr/accueil/actualites.html",
+      "verifie": true
+    },
+    "legifrance_statut": {
+      "titre": "Statut national du personnel des IEG (décret n° 46-1541 du 22 juin 1946)",
+      "url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000689892",
+      "verifie": false
+    },
+    "legifrance_statut_art23": {
+      "titre": "Statut national – article 23 (prestations invalidité, vieillesse, décès)",
+      "url": "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000042810093",
+      "verifie": false
+    },
+    "legifrance_statut_annexe3": {
+      "titre": "Statut national – annexe 3 (régime spécial de retraite)",
+      "url": "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000052046924",
+      "verifie": false
+    },
+    "decret_2023_692": {
+      "titre": "Décret n° 2023-692 du 28 juillet 2023 (régime spécial IEG) – copie du JO hébergée par un syndicat, à remplacer par le lien Légifrance",
+      "url": "https://www.cfdt-ufetam.org/wp-content/uploads/2023/08/decret_2023-692_28-07-23_retraite_regime_special_gaz-elect.pdf",
+      "verifie": false
+    },
+    "sge_ieg": {
+      "titre": "SGE des IEG – accords de branche",
+      "url": "https://sgeieg.fr/",
+      "verifie": false
+    },
+    "info_retraite_glossaire": {
+      "titre": "Info Retraite : portail officiel inter-régimes (relevé de carrière, durée d'assurance, définitions)",
+      "url": "https://www.info-retraite.fr/portail-info/home.html",
+      "verifie": true,
+      "note": "Lien fourni par l'utilisateur ; définitions (trimestre, durée en liquidation) lues dans le relevé Info Retraite."
+    },
+    "guide_cet_fo_enedis_so_2026": {
+      "titre": "Guide du quotidien – Compte épargne temps (FO Energie Enedis Sud-Ouest, édition 2026)",
+      "url": null,
+      "verifie": false,
+      "note": "Document syndical fourni par l'utilisateur, non officiel. À remplacer par l'accord CET Enedis / la note RH de référence."
+    },
+    "cnieg_montant_retraite": {
+      "titre": "CNIEG – Durée d'assurance requise selon le motif de départ",
+      "url": "https://www.cnieg.fr/accueil/information/reforme-retraite/reforme-montant-retraite.html",
+      "verifie": true,
+      "controle": "2026-11-27"
+    },
+    "decret_2026_700": {
+      "titre": "Décret n° 2026-700 du 29 juillet 2026 (mesures relatives aux pensions de retraite des parents ; retraites prenant effet à compter du 1er septembre 2026)",
+      "url": null,
+      "verifie": true,
+      "note": "Mentionné par la CNIEG sur sa page carrière longue ; texte Légifrance à référencer."
+    }
+  },
+  "perimetre": {
+    "regle": "Le régime spécial IEG ne s'applique qu'aux agents embauchés avant le 2023-09-01. Après cette date : Assurance retraite + Agirc-Arrco, l'outil ne calcule pas.",
+    "date_fermeture": "2023-09-01",
+    "affiliation_minimale_mois": 12,
+    "suspension_lfss_2026_applicable": false,
+    "note_suspension": "La CNIEG indique que la suspension de la réforme de 2023 (LFSS 2026) ne concerne pas le régime spécial des IEG : âge d'ouverture et durée d'assurance inchangés.",
+    "sources": [
+      "cnieg_ouverture_droit",
+      "cnieg_actualites_lfss2026",
+      "decret_2023_692"
+    ],
+    "verifie": true
+  },
+  "age_legal": {
+    "description": "Âge d'ouverture du droit à pension, par génération (mois).",
+    "avant_1957": 720,
+    "par_generation": {
+      "1957": 724,
+      "1958": 728,
+      "1959": 732,
+      "1960": 736,
+      "1961": 740,
+      "1962": 744,
+      "1963": 747,
+      "1964": 750,
+      "1965": 753,
+      "1966": 756,
+      "1967": 759,
+      "1968": 762,
+      "1969": 765,
+      "1970_et_apres": 768
+    },
+    "sources": [
+      "cnieg_age_legal"
+    ],
+    "verifie": true
+  },
+  "mise_inactivite_employeur": {
+    "description": "Âge à partir duquel l'employeur peut mettre fin au contrat (mois).",
+    "avant_1957": 780,
+    "par_generation": {
+      "1957": 784,
+      "1958": 788,
+      "1959": 792,
+      "1960": 796,
+      "1961": 800,
+      "1962_et_apres": 804
+    },
+    "sources": [
+      "cnieg_age_legal",
+      "legifrance_statut"
+    ],
+    "verifie": true
+  },
+  "duree_assurance_requise": {
+    "description": "Trimestres requis pour le taux plein selon la génération (CNIEG, page montant de la retraite), contrôle du 2026-11-27.",
+    "par_generation": {
+      "1963": 169,
+      "1964": 170,
+      "1965": 170,
+      "1966": 171,
+      "1967": 171,
+      "1968_et_apres": 172
+    },
+    "sources": [
+      "cnieg_montant_retraite"
+    ],
+    "verifie": true
+  },
+  "carriere_longue": {
+    "description": "Droits ouverts à compter du 2025-01-01 (CNIEG, tableau 2). Deux conditions : début précoce (5 trimestres, 4 si né en octobre-décembre, avant la fin de l'année des 16, 18, 20 ou 21 ans) ET durée d'assurance cotisée requise à l'âge de départ. Toute la carrière est prise en compte (IEG et hors IEG).",
+    "paliers_age_depart_mois": {
+      "1963": {
+        "16": 684,
+        "20": 720
+      },
+      "1964": {
+        "16": 688,
+        "20": 720
+      },
+      "1965": {
+        "16": 692,
+        "18": 720,
+        "20": 723
+      },
+      "1966": {
+        "16": 696,
+        "18": 720,
+        "20": 726
+      },
+      "1967": {
+        "16": 696,
+        "18": 720,
+        "20": 729,
+        "21": 756
+      },
+      "1968": {
+        "16": 696,
+        "18": 720,
+        "20": 732,
+        "21": 756
+      },
+      "1969": {
+        "16": 696,
+        "18": 720,
+        "20": 735,
+        "21": 756
+      },
+      "1970": {
+        "16": 696,
+        "18": 720,
+        "20": 738,
+        "21": 756
+      },
+      "1971_et_apres": {
+        "16": 696,
+        "18": 720,
+        "20": 741,
+        "21": 756
+      }
+    },
+    "duree_cotisee_requise": "Voir duree_assurance_requise (172 à partir de la génération 1968).",
+    "correction": "Une version antérieure de l'outil retenait 62 ans (palier 20 ans) d'après un extrait de tableau ; le tableau CNIEG indique 61 ans et 9 mois pour la génération 1971 et suivantes.",
+    "trimestres_enfants": {
+      "description": "Jusqu'à 2 trimestres liés à la naissance, l'éducation ou l'adoption d'un enfant peuvent être pris en compte pour la durée cotisée (décret n° 2026-700, retraites prenant effet à compter du 2026-09-01).",
+      "applicable_ieg": true,
+      "conditions_pere": "À confirmer auprès de la CNIEG.",
+      "verifie": true
+    },
+    "bonifications_services_actifs": {
+      "comptees_par_defaut": true,
+      "note": "Comptées dans la durée d'assurance du relevé ; leur prise en compte dans la durée cotisée est à confirmer (une fiche syndicale indique l'inverse). L'outil affiche les deux cas."
+    },
+    "etude_prealable": "Possible à partir de 58 ans auprès de la CNIEG et des autres régimes.",
+    "sources": [
+      "cnieg_carriere_longue",
+      "decret_2026_700"
+    ],
+    "verifie": true
+  },
+  "services_actifs": {
+    "description": "Anticipation au titre des services actifs, insalubres et militaires. Taux de service actif < 100 % : la période est ramenée proportionnellement à du 100 %.",
+    "anciennete_ieg_minimale_mois_par_annee_ou_15_ans_totalises": {
+      "2016_au_plus_tard": 180,
+      "2017": 184,
+      "2018": 188,
+      "2019": 192,
+      "2020": 196,
+      "2021": 200,
+      "2022_et_apres": 204
+    },
+    "plus_de_15_ans_services_actifs": {
+      "ouverture_mois": {
+        "1961_et_avant": 660,
+        "1962": 664,
+        "1963": 668,
+        "1964": 672,
+        "1965": 676,
+        "1966": 680,
+        "1967": 684,
+        "1968": 687,
+        "1969": 690,
+        "1970": 693,
+        "1971": 696,
+        "1972": 699,
+        "1973": 702,
+        "1974": 705,
+        "1975_et_apres": 708
+      }
+    },
+    "moins_de_15_ans_services_actifs": {
+      "colonnes_min_ans_services_actifs": [
+        3,
+        6,
+        9,
+        12
+      ],
+      "ouverture_texte": {
+        "avant_1957": [
+          "59 ans",
+          "58 ans",
+          "57 ans",
+          "56 ans"
+        ],
+        "1957": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "1958": [
+          "59 ans et 4 mois",
+          null,
+          null,
+          null
+        ],
+        "1959": [
+          "59 ans et 8 mois",
+          "58 ans et 4 mois",
+          null,
+          null
+        ],
+        "1960": [
+          "60 ans",
+          "58 ans et 8 mois",
+          "57 ans et 4 mois",
+          null
+        ],
+        "1961": [
+          "60 ans et 4 mois",
+          "59 ans",
+          "57 ans et 8 mois",
+          "56 ans et 4 mois"
+        ],
+        "1962": [
+          "60 ans et 8 mois",
+          "59 ans et 4 mois",
+          "58 ans",
+          "56 ans et 8 mois"
+        ],
+        "1963": [
+          "61 ans",
+          "59 ans et 8 mois",
+          "58 ans et 4 mois",
+          "57 ans"
+        ],
+        "1964": [
+          "61 ans et 3 mois",
+          "60 ans",
+          "58 ans et 8 mois",
+          "57 ans et 4 mois"
+        ],
+        "1965": [
+          "61 ans et 6 mois",
+          "60 ans et 3 mois",
+          "59 ans",
+          "57 ans et 8 mois"
+        ],
+        "1966": [
+          "61 ans et 9 mois",
+          "60 ans et 6 mois",
+          "59 ans et 3 mois",
+          "58 ans"
+        ],
+        "1967": [
+          "62 ans",
+          "60 ans et 9 mois",
+          "59 ans et 6 mois",
+          "58 ans et 3 mois"
+        ],
+        "1968": [
+          "62 ans et 3 mois",
+          "61 ans",
+          "59 ans et 9 mois",
+          "58 ans et 6 mois"
+        ],
+        "1969": [
+          "62 ans et 6 mois",
+          "61 ans et 3 mois",
+          "60 ans",
+          "58 ans et 9 mois"
+        ],
+        "1970": [
+          "62 ans et 9 mois",
+          "61 ans et 6 mois",
+          "60 ans et 3 mois",
+          "59 ans"
+        ],
+        "1971": [
+          "63 ans",
+          "61 ans et 9 mois",
+          "60 ans et 6 mois",
+          "59 ans et 3 mois"
+        ],
+        "1972": [
+          null,
+          "62 ans",
+          "60 ans et 9 mois",
+          "59 ans et 6 mois"
+        ],
+        "1973": [
+          null,
+          null,
+          "61 ans",
+          "59 ans et 9 mois"
+        ],
+        "1974": [
+          null,
+          null,
+          null,
+          "60 ans"
+        ],
+        "1975_et_apres": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "note_source": "Cellule 1966 / 9 ans lue « 59 ans et 3 ans » sur la page CNIEG : interprétée comme 59 ans et 3 mois (logique de la progression)."
+    },
+    "releve_duree_minimale_services_actifs_mois": {
+      "description": "Durée de services actifs à totaliser, selon l'année de réalisation de la durée (relèvement de 4 mois par an dès 2017).",
+      "annees": [
+        "2016_au_plus_tard",
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022_et_apres"
+      ],
+      "palier_3_ans": [
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60
+      ],
+      "palier_6_ans": [
+        72,
+        76,
+        80,
+        84,
+        88,
+        92,
+        96
+      ],
+      "palier_9_ans": [
+        108,
+        112,
+        116,
+        120,
+        124,
+        128,
+        132
+      ],
+      "palier_12_ans": [
+        144,
+        148,
+        152,
+        156,
+        160,
+        164,
+        168
+      ],
+      "palier_15_ans": [
+        180,
+        184,
+        188,
+        192,
+        196,
+        200,
+        204
+      ]
+    },
+    "reserve_page_cnieg": "La page indique « sous réserve d'avoir acquis ces durées de service actif au 31/12/2016 » : interaction avec le relèvement à clarifier.",
+    "sources": [
+      "cnieg_services_actifs"
+    ],
+    "verifie": true,
+    "duree_requise_plus_de_15_ans": {
+      "description": "Durée de services actifs requise selon la date d'atteinte des 15 ans de services actifs.",
+      "avant_2017": "15 ans",
+      "2017": "15 ans 4 mois",
+      "2018": "15 ans 8 mois",
+      "2019": "16 ans",
+      "2020": "16 ans 4 mois",
+      "2021": "16 ans 8 mois",
+      "2022_ou_apres": "17 ans",
+      "source": "la-retraite-en-clair.fr (régimes spéciaux IEG), à confirmer sur la page CNIEG",
+      "verifie": false
+    },
+    "bonifications": {
+      "description": "2 mois de bonification par année à 100 % de taux de service actif, 1 mois à 50 % ; plus de bonification pour les agents embauchés à compter du 2009-01-01.",
+      "source": "guide retraite syndical, à confirmer",
+      "verifie": false
+    },
+    "courrier_cnieg_2026_12_08": {
+      "constat": "Pour un agent de la génération 1979 avec environ 3,6 ans de services actifs (100 %), la CNIEG a confirmé que les durées minimales sont atteintes et que la date d'ouverture de droit est anticipée de 1 an (64 ans ramenés à 63 ans). La date d'ouverture est la plus favorable des dispositifs.",
+      "verifie": true
+    },
+    "paliers_generations_1975_et_apres": {
+      "description": "Ouverture anticipée de 1 an par tranche de 3 ans de services actifs (palier 1 confirmé par la CNIEG ; paliers 2 à 4 à confirmer) ; au moins 15 ans : 59 ans.",
+      "reduction_annees_par_palier": {
+        "3_ans": 1,
+        "6_ans": 2,
+        "9_ans": 3,
+        "12_ans": 4,
+        "15_ans_et_plus": "59 ans"
+      },
+      "durees_si_atteintes_apres_2022": {
+        "palier_1": "5 ans",
+        "palier_2": "8 ans",
+        "palier_3": "11 ans",
+        "palier_4": "14 ans",
+        "palier_5": "17 ans"
+      },
+      "correction": "Une version antérieure concluait à tort à l'absence d'anticipation en dessous de 15 ans pour la génération 1975 et suivantes.",
+      "verifie": false
+    }
+  },
+  "handicap": {
+    "description": "Départ entre 55 et 59 ans. Depuis 2025 : taux d'incapacité permanente d'au moins 50 % ET durée d'assurance cotisée minimale ; la condition de trimestres validés en situation de handicap est supprimée.",
+    "taux_incapacite_minimum_pct": 50,
+    "age_depart_mois": {
+      "min": 660,
+      "max": 708
+    },
+    "trimestres_cotises_requis": {
+      "note": "Barème par génération à relever sur la page CNIEG. Valeurs ci-dessous issues d'une source non officielle (soshandicap.com), à ne pas utiliser en production.",
+      "1973_et_apres_depart_55_ans": 112,
+      "verifie": false
+    },
+    "majoration_pension": "Majoration possible d'un tiers des trimestres cotisés aux IEG pendant la période de handicap (source syndicale, à vérifier).",
+    "pieces_utiles": [
+      "décision MDPH / CDAPH",
+      "attestation de taux d'incapacité",
+      "courrier RQTH (preuve de la qualité de travailleur handicapé, insuffisante seule)"
+    ],
+    "sources": [
+      "cnieg_handicap",
+      "cnieg_handicap_reglementation"
+    ],
+    "verifie": false
+  },
+  "parent": {
+    "description": "Anticipation parent. Condition commune : 15 ans de services dans les IEG. Dispositif en extinction selon la génération.",
+    "anciennete_ieg_minimale_mois": 180,
+    "un_enfant": {
+      "generation_maximale": 1963,
+      "note": "La génération 1963 part à 62 ans ; à partir de 1964 : plus d'anticipation."
+    },
+    "deux_enfants": {
+      "generation_maximale": 1966,
+      "departs": {
+        "1965": "62 ans",
+        "1966": "62 ans et 10 mois"
+      },
+      "note": "À partir de 1967 : plus d'anticipation."
+    },
+    "trois_enfants_et_plus": {
+      "note": "Voir circulaire CNIEG 2024/10 (non détaillée ici)."
+    },
+    "sources": [
+      "cnieg_famille",
+      "cnieg_circulaire_1_2_enfants",
+      "cnieg_circulaire_3_enfants"
+    ],
+    "verifie": false
+  },
+  "autres_cas_ouverture_droit": {
+    "description": "Cas à signaler à l'utilisateur sans calcul automatique. Condition générale : 15 ans de services dans les IEG.",
+    "cas": [
+      "Sans condition d'âge : parent d'un enfant handicapé ; conjoint atteint d'une infirmité ou d'une maladie incurable.",
+      "À partir de 50 ans : longue maladie ou inaptitude au maintien dans l'emploi.",
+      "À partir de 62 ans : titulaire d'une pension d'invalidité des IEG (retraites prenant effet depuis le 2025-01-01).",
+      "Avant 64 ans : accident du travail ou maladie professionnelle, réformé de guerre, victime civile de guerre, pompier bénévole, avec un taux d'incapacité d'au moins 25 %."
+    ],
+    "sources": [
+      "cnieg_ouverture_droit"
+    ],
+    "verifie": true
+  },
+  "conventions_calcul": {
+    "trimestre_regime_special": "Un trimestre correspond à 90 jours d'activité (fonction publique et régimes spéciaux).",
+    "plafond_trimestres_par_annee_civile": 4,
+    "duree_assurance_vs_liquidation": "Durée d'assurance : conditions de départ. Durée en liquidation (services effectifs + bonifications) : montant de la pension. Ex. : un mi-temps = 4 trimestres d'assurance mais 2 en liquidation.",
+    "projection_par_defaut_trimestres_par_an": 4,
+    "sources": [
+      "info_retraite_glossaire"
+    ],
+    "verifie": true
+  },
+  "decote_surcote": {
+    "statut": "a_completer",
+    "sources": [
+      "cnieg_decote_surcote"
+    ],
+    "verifie": false
+  },
+  "cet_et_conges": {
+    "statut": "premier_jet",
+    "perimetre": "Règles propres à l'entreprise (profil Enedis ci-dessous). Autres entreprises : saisie manuelle.",
+    "conversion_heures_jours": {
+      "regle": "Aucun facteur unique : le CRI GTA affiche l'horaire journalier dû (ex. 7,78 h), le relevé CET utilise un horaire moyen journalier propre (ex. 7,00 h). L'outil affiche les deux et laisse choisir ; par défaut, chaque document garde son propre facteur.",
+      "verifie": true
+    },
+    "profils": {
+      "enedis": {
+        "source": [
+          "guide_cet_fo_enedis_so_2026"
+        ],
+        "verifie": false,
+        "conge_cet": {
+          "duree_minimale_mois": 1,
+          "delai_prevenance": "au minimum égal à la durée du congé",
+          "assimile_periode_travaillee": [
+            "avancement au choix",
+            "échelon",
+            "médailles",
+            "droit aux congés annuels",
+            "intéressement"
+          ],
+          "suspendu_pendant_le_conge": [
+            "indemnités liées à la fonction (zone d'astreinte…)",
+            "indemnités de perte de primes",
+            "JRTT / JAIA / jours de repos forfait"
+          ],
+          "maladie_maternite": "Le congé CET est suspendu et le solde non utilisé est conservé.",
+          "question_ouverte": "Le congé CET de fin de carrière compte-t-il comme période d'activité pour la durée d'assurance IEG et pour la date de mise en inactivité ? À confirmer auprès de la CNIEG et des RH."
+        },
+        "placements_hors_forfait_jours": {
+          "conges_annuels": {
+            "max_jours_par_an": 7,
+            "max_heures_par_an": 49
+          },
+          "conges_anciennete": {
+            "max_heures_par_an": 35,
+            "note": "Non écrêtés : placement déconseillé sauf monétisation (avis syndical)."
+          },
+          "rtt_jaia": {
+            "max_jours_par_an": 18,
+            "max_heures_par_an": 126,
+            "validation_manageriale": true
+          },
+          "treizieme_mois": {
+            "limite": "tout ou partie, dans la limite de 10 gratifications annuelles"
+          },
+          "repos_compensateurs_issus_indemnites": "Non placables (indemnité d'astreinte, jours fériés, service continu)."
+        },
+        "placements_forfait_jours": [
+          "13e mois",
+          "RCTD"
+        ],
+        "monetisation": {
+          "droits_monetisables": [
+            "congés d'ancienneté",
+            "RC",
+            "JRTT/JAIA",
+            "jours de repos forfait",
+            "2 jours de congés annuels par an"
+          ],
+          "max_demandes_par_an": 2,
+          "minimum_heures_par_operation": 35
+        },
+        "transfert_epargne": {
+          "periodes_par_an": [
+            "mai",
+            "octobre"
+          ],
+          "duree_semaines": 3,
+          "minimum_heures": {
+            "PERCO_PERO": 7,
+            "PEG": 35
+          },
+          "abondement_perco_pct": 40,
+          "abondement_perco_plafond_eur_par_an": 700,
+          "defiscalisation_perco_pero_max_jours_par_an": 10,
+          "note": "Le relevé CET mentionne un abondement théorique de 30 % sur placement de gratification : mécanismes distincts, à clarifier."
+        },
+        "plafond_volume_cet": "Indiqué sur le relevé CET (ex. 3213 heures)."
+      }
+    },
+    "a_documenter": [
+      "accord CET de l'entreprise (texte officiel)",
+      "sort du CET à la date de départ en retraite (monétisation obligatoire ou non)",
+      "code du travail (CET)",
+      "délais de demande de départ en retraite"
+    ]
+  },
+  "mise_en_inactivite": {
+    "date_effet": "Le 1er du mois (validation e-VD : la date de départ administratif doit être un 1er du mois).",
+    "demande": {
+      "delai_minimum_mois": 3,
+      "date_limite_bonus_maximum": "Dernier jour du mois situé 12 mois avant le départ (e-VD : DATE(année-1 ; mois+1 ; jour-1)) ; si un CEJR existe, calcul à partir de son début.",
+      "maximum_mois": "Non imposé dans e-VD (au-delà de 12 mois, le bonus reste à 18 jours) ; un maximum de 12 mois a été évoqué par des collègues, à clarifier.",
+      "bonus_pre_ivd_jours_par_mois_d_anticipation": {
+        "1": 2,
+        "2": 4,
+        "3": 6,
+        "4": 8,
+        "5": 10,
+        "6": 12,
+        "7": 13,
+        "8": 14,
+        "9": 15,
+        "10": 16,
+        "11": 17,
+        "12_et_plus": 18
+      }
+    },
+    "source": "Classeur e-VD (Enedis) version 3.3.i du 03/03/2026, feuille « Calcul des dotations » ; retours de collègues testeurs",
+    "verifie": false
+  },
+  "conges_evd": {
+    "conversion_heures_jours": "7 h par jour (35 h hebdomadaires ÷ 5), la GTA étant paramétrée en 5×7 pendant la période.",
+    "conges_annuels_generes_pendant_cet": "Environ 2,25 jours par mois d'absence (base 20,9 jours ouvrés par mois dans e-VD) ; estimation de l'outil : jours CET × r ÷ (1 − r) avec r = 2,25 ÷ 20,9, à valider (e-VD donne un exemple plus élevé).",
+    "jours_feries": "Jours fériés nationaux dont lundi de Pentecôte, plus le lendemain de Noël et du Nouvel An s'ils tombent un dimanche ; Alsace-Moselle en option (Vendredi saint, 26 décembre).",
+    "source": "Classeur e-VD v3.3.i",
+    "verifie": false
+  },
+  "veille": {
+    "plfss_2027": "En cours d'examen (Sénat en première lecture mi-novembre 2026, rétablissement du calendrier de la réforme de 2023 pour le régime général). Aucun effet pour la génération 1979 (âge légal déjà de 64 ans) ; à surveiller pour d'éventuelles mesures sur les régimes spéciaux.",
+    "controle": "2026-11-27"
+  },
+  "dispositif_le_plus_favorable": {
+    "constat": "La CNIEG applique la date d'ouverture de droit la plus favorable (courrier de la relation client du 08/12/2026).",
+    "verifie": true
+  },
+  "etudes_prealables_cnieg": {
+    "carriere_longue": "Pas d'étude avant 58 ans.",
+    "handicap": "Pas d'étude avant 48 ans.",
+    "source": "Courrier de la relation client CNIEG du 08/12/2026",
+    "verifie": true
+  }
+}

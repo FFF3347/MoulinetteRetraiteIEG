@@ -1,0 +1,19 @@
+# Historique
+
+## 3.2 (décembre 2026)
+- Services actifs : paliers de 1 an par tranche de 3 ans pour les générations 1975 et suivantes (palier 1 confirmé par la CNIEG), simulateur adapté.
+- La CNIEG applique la date d'ouverture de droit la plus favorable.
+
+## 3.1 (novembre 2026)
+- Barème de la carrière longue conforme au tableau CNIEG (paliers 16, 18, 20 et 21 ans, 61 ans et 9 mois pour la génération 1971 et suivantes).
+- Durée requise renseignée selon la génération ; trimestres enfants (décret n° 2026-700).
+- Contrôle des sources du 27/11/2026.
+
+## 3.0
+- Contrôles de cohérence entre documents, dossier A4 exportable, numéro de version et date de vérification des règles.
+
+## 2.x
+- Import automatique des PDF (détection du type, OCR), départ au 1er du mois, bonus pré-retraite (barème e-VD), jours fériés, courbe du NR avec projection, simulateur de scénarios.
+
+## 1.0
+- Saisie guidée, voies de départ, fin de carrière.

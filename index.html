@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moulinette retraite IEG</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#047857;--on:#fff;--secondary:#78be20;--bg:#f4f7fb;--panel:#fff;--ink:#0f172a;--mute:#5b6a7d;--line:#e2e8f0;--flag:#b45309;--ok:#047857;--ko:#b91c1c;--r:16px;--shadow:0 8px 24px rgba(15,23,42,.06);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--primary:#34d399;--on:#052e22;--bg:#0b0f19;--panel:#151d2a;--ink:#f1f5f9;--mute:#9aa9ba;--line:#222e3e;--flag:#f5a524;--ok:#34d399;--ko:#f87171;color-scheme:dark}}
+:root[data-theme="dark"]{--primary:#34d399;--on:#052e22;--bg:#0b0f19;--panel:#151d2a;--ink:#f1f5f9;--mute:#9aa9ba;--line:#222e3e;--flag:#f5a524;--ok:#34d399;--ko:#f87171;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}html,body{margin:0}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.55}
+.app{display:grid;grid-template-columns:360px 1fr;min-height:100vh}
+aside{background:var(--panel);border-right:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--shadow)}
+main{display:flex;flex-direction:column;min-width:0}
+.brand{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:2px dashed var(--line)}
+.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--primary),var(--secondary));display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+h1{font-size:17px;font-weight:800;margin:0;color:var(--primary)}.sub{color:var(--mute);font-size:11px;font-weight:600;margin:0}
+aside section{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+h2{font-size:12px;margin:0 0 10px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--mute)}
+label{display:block;font-size:12px;font-weight:700;color:var(--mute);margin:8px 0 3px}
+input,select,button{font:inherit;color:inherit}
+input,select{width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:13px}
+button{cursor:pointer;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:6px 12px;font-weight:600;font-size:12px}
+button:hover{border-color:var(--primary);color:var(--primary)}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}a{color:var(--primary)}
+.chk{display:flex;gap:8px;align-items:flex-start;font-weight:500;color:var(--ink)}.chk input{width:auto;margin-top:3px}
+.note{font-size:12px;color:var(--mute);margin:6px 0 0}
+.dz{border:2px dashed var(--line);border-radius:12px;padding:14px;text-align:center;background:var(--panel);cursor:pointer;transition:.2s}
+.dz:hover,.dz.on{border-color:var(--primary);background:rgba(4,120,87,.07)}.dz b{display:block;font-size:12px}.dz small{color:var(--mute);font-size:11px}
+#fl{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+#fl li{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px}
+#fl .t{background:var(--primary);color:var(--on);border-radius:5px;padding:1px 7px;font-weight:700;font-size:11px;white-space:nowrap}
+#fl .n{flex:1;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+input.auto{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 24px;background:var(--panel);border-bottom:1px solid var(--line)}.ttl{font-weight:800;font-size:15px}
+.thread{padding:24px clamp(16px,3vw,40px);display:flex;flex-direction:column;gap:18px}
+.msg{width:100%;max-width:1000px;padding:16px 20px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel);box-shadow:var(--shadow)}
+.msg h3{margin:0 0 8px;font-size:15px;color:var(--primary)}.msg ul{margin:6px 0;padding-left:22px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px;font-size:13px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--bg);font-weight:700}
+.ok{color:var(--ok);font-weight:700}.wa{color:var(--flag);font-weight:700}.ko{color:var(--ko);font-weight:700}
+small{color:var(--mute)}.big{font-size:16px;font-weight:800}
+.alert{border:1px solid var(--flag);border-radius:10px;padding:8px 10px;font-size:12px;color:var(--flag);margin-bottom:8px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+@media (max-width:820px){.app{display:block}aside{box-shadow:none;border-right:0;border-bottom:1px solid var(--line)}}
+@media print{aside,.top{display:none}.app{display:block}body{background:#fff;color:#000}.msg{box-shadow:none;break-inside:avoid;max-width:none}}
+#ocr{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:50;pointer-events:none;padding:16px}
+#ocr[hidden]{display:none}
+#ocr .card{background:#fff5f5;border:2px solid #b91c1c;border-radius:16px;padding:22px 34px;max-width:460px;text-align:center;box-shadow:0 12px 40px rgba(185,28,28,.25);color:#b91c1c}
+#ocr .tt{font-size:18px;font-weight:800;margin:0 0 8px}#ocr .ff{font-size:14px;font-weight:700;margin:0 0 6px;word-break:break-word}#ocr .ss{font-size:12px;color:#6b4a4a;margin:0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #ocr .card{background:#2a1215;border-color:#f87171;color:#fca5a5}:root:not([data-theme="light"]) #ocr .ss{color:#d9b3b3}}
+:root[data-theme="dark"] #ocr .card{background:#2a1215;border-color:#f87171;color:#fca5a5}:root[data-theme="dark"] #ocr .ss{color:#d9b3b3}
+#dossier{display:none}
+#chk ul{list-style:none;padding:0;margin:0}#chk li{margin:0 0 5px;font-size:13px}
+@media print{body.pd .app{display:none}body.pd #dossier{display:block;color:#000}#dossier h1{font-size:20px;margin:0 0 6px;color:#047857}#dossier h2{font-size:14px;margin:14px 0 4px;color:#047857;border-bottom:1px solid #cbd5e1}#dossier .m{font-size:11px;color:#475569}#dossier table{min-width:0;font-size:11px}#dossier td,#dossier th{padding:3px 6px}#dossier li{font-size:11px}@page{size:A4;margin:14mm}}
+</style></head>
+<body>
+<div id="ocr" role="alertdialog" aria-live="assertive" aria-label="Reconnaissance OCR en cours" hidden><div class="card"><p class="tt">🔴 Reconnaissance OCR en cours</p><p class="ff" id="ocrf"></p><p class="ss">PDF numérisé : extraction du texte en cours. Merci de patienter.</p></div></div>
+<div class="app">
+<aside>
+<div class="brand"><div class="logo" aria-hidden="true">⚡</div><div><h1>Moulinette retraite IEG</h1><p class="sub">Estimation indicative, 100 % dans votre navigateur</p><p class="sub" id="ver"></p></div></div>
+<p class="note" style="margin:0">Non officielle : seule la CNIEG fait foi. Ne saisissez ni nom ni numéro de sécurité sociale.</p>
+
+<section><h2>Importer vos documents</h2>
+<div id="dz" class="dz" tabindex="0" role="button" aria-label="Importer des fichiers PDF"><b>Glissez vos PDF ici ou cliquez</b><small>C01 (une par contrat), relevé de carrière retraite, extrait GTA CRI, relevé CET, notification MDPH. Type détecté automatiquement ; scans lus par OCR (plus lent).</small></div>
+<input type="file" id="fi" accept="application/pdf" multiple hidden><ul id="fl"></ul>
+<p class="note">Fichiers lus localement, jamais envoyés. Les bibliothèques de lecture et d’OCR nécessitent internet. Vérifiez les champs remplis (bordure verte).</p></section>
+
+<section><h2>Profil</h2>
+<label for="nais">Date de naissance</label><input type="date" id="nais">
+<label for="entree">Date d’entrée dans les IEG</label><input type="date" id="entree">
+<label for="sa">Années de services actifs</label><input type="number" id="sa" min="0" step="0.1" placeholder="ex. 3,6"></section>
+
+<section><h2>Relevé de carrière retraite</h2>
+<label for="T0">Trimestres enregistrés, tous régimes</label><input type="number" id="T0" min="0" step="0.01" placeholder="ex. 112,2">
+<label for="an">Dernière année complète du relevé</label><input type="number" id="an" value="2025">
+<label for="bon">Dont bonifications services actifs (trim.)</label><input type="number" id="bon" min="0" step="0.01" value="0">
+<label for="t16">Trimestres validés avant la fin de l’année des 16 ans</label><input type="number" id="t16" min="0" step="1" value="0">
+<label for="t18">… avant la fin de l’année des 18 ans</label><input type="number" id="t18" min="0" step="1" value="0">
+<label for="t20">… avant la fin de l’année des 20 ans</label><input type="number" id="t20" min="0" step="1" value="0">
+<label for="t21">… avant la fin de l’année des 21 ans</label><input type="number" id="t21" min="0" step="1" value="0">
+<label for="enf">Trimestres enfants réputés cotisés (carrière longue, 0 à 2)</label><input type="number" id="enf" min="0" max="2" step="1" value="0">
+<label for="dar">Durée d’assurance requise (trimestres)</label><input type="number" id="dar" value="172">
+<label class="chk"><input type="checkbox" id="bonOK" checked> Simulateur : compter les bonifications de services actifs dans la durée cotisée (le tableau des voies affiche les deux cas)</label>
+<p class="note">Relevé à télécharger sur info-retraite.fr. 4 trimestres maximum par année civile. Durée requise renseignée automatiquement selon la génération (CNIEG), modifiable. Trimestres enfants : décret 2026-700, à confirmer pour votre cas.</p></section>
+
+<section><h2>Handicap</h2>
+<label for="rq">RQTH</label><select id="rq"><option value="non">Non</option><option value="oui">Oui</option></select>
+<label for="tx">Taux d’incapacité connu</label><select id="tx"><option value="?">Inconnu</option><option value="<50">Inférieur à 50 %</option><option value=">=50">50 % ou plus</option></select>
+<p class="note">Le taux figure sur les notifications MDPH. La RQTH seule ne suffit pas pour la voie handicap.</p></section>
+
+<section><h2>Congés et CET (heures)</h2>
+<div class="row"><div><label for="hc">Heures par jour (congés)</label><input type="number" id="hc" value="7" step="0.01"></div><div><label for="hh">Heures par jour (CET)</label><input type="number" id="hh" value="7" step="0.01"></div></div>
+<p class="note">e-VD convertit tout à 7 h par jour (35 h ÷ 5), la GTA étant paramétrée en 5×7 pendant la période. Adaptez si votre temps de travail diffère.</p><label for="dsol">Date des soldes (extraction GTA)</label><input type="date" id="dsol">
+<label for="CA">Congés annuels</label><input type="number" id="CA" min="0" step="0.01" value="0">
+<label for="ANC">Congés d’ancienneté</label><input type="number" id="ANC" min="0" step="0.01" value="0">
+<label for="RTT">Réduction horaire due (RTT)</label><input type="number" id="RTT" min="0" step="0.01" value="0">
+<label for="RC">Repos compensateurs</label><input type="number" id="RC" min="0" step="0.01" value="0">
+<label for="CET">CET (total à poser en congé)</label><input type="number" id="CET" min="0" step="0.01" value="0">
+<label class="chk"><input type="checkbox" id="alsace"> Alsace-Moselle (Vendredi saint et 26 décembre fériés)</label>
+<label class="chk"><input type="checkbox" id="cag"> Estimer les congés annuels générés pendant le CET (2,25 j/mois, logique e-VD, à valider avec ses responsables)</label></section>
+</aside>
+
+<main>
+<div class="top"><span class="ttl">Résultats</span><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><label class="chk" style="margin:0;font-size:12px"><input type="checkbox" id="dosH"> inclure handicap</label><button type="button" onclick="exportDossier()">Exporter le dossier</button><button type="button" onclick="window.print()">Imprimer</button></div></div>
+<div class="thread">
+<div class="msg" id="chkc" hidden><h3>Contrôles de cohérence</h3><div id="chk"></div></div>
+<div class="msg"><h3>Voies de départ</h3><div id="res" class="tw"></div><p class="note">La CNIEG applique la date d’ouverture de droit la plus favorable (courrier du 08/12/2026) : c’est la plus précoce des voies ci-dessus.</p></div>
+<div class="msg"><h3>Évolution du NR (fiches C01) et projection</h3><div id="nrres" class="tw"></div></div>
+<div class="msg"><h3>Simulateur de scénarios</h3><p class="note">Comparez la situation actuelle à une hypothèse. Rien n’est enregistré.</p>
+<div class="row"><div><label for="sst">Début d’un poste en service actif</label><input type="date" id="sst"></div><div><label for="stx">Taux de service actif</label><select id="stx"><option value="0">Aucun</option><option value="100">100 %</option><option value="50">50 %</option></select></div></div>
+<div class="row"><div><label for="senf">Trimestres enfants (0 à 2, décret 2026-700)</label><input type="number" id="senf" min="0" max="2" step="1" value="0"></div><div><label for="shd">Taux d’incapacité ≥ 50 % reconnu à partir du</label><input type="date" id="shd"></div></div>
+<div class="row"><div><label for="hage">Âge d’ouverture handicap visé</label><select id="hage"><option>55</option><option>56</option><option>57</option><option>58</option><option>59</option></select></div><div><label for="srq">Trimestres cotisés requis (barème CNIEG)</label><input type="number" id="srq" min="0" step="1" placeholder="barème à saisir"></div></div>
+<div id="simres" class="tw"></div>
+<p class="note">Hypothèses : 4 trimestres par an ; bonification de 2 mois par an à 100 % de service actif (1 mois à 50 %) pour les agents embauchés avant 2009 ; 17 ans de services actifs requis ; handicap : barème de trimestres à saisir (non intégré). Un poste actif doit être réellement classé comme tel.</p></div>
+<div class="msg"><h3>Fin de carrière</h3><div class="row"><div><label for="voie">Voie retenue</label><select id="voie"><option value="">Autre date</option></select></div><div><label for="dep">Départ en inactivité envisagé</label><input type="date" id="dep"></div><div><label for="dem">Envoi de la demande (vide = recommandé)</label><input type="date" id="dem"></div></div><div id="fin"></div></div>
+<div class="msg"><h3>Sources officielles</h3><ul id="sources">
+<li><a href="https://www.cnieg.fr/accueil/information/reforme-retraite/reforme-age-depart.html" target="_blank" rel="noopener">CNIEG : âge légal</a></li>
+<li><a href="https://www.cnieg.fr/accueil/actif/age-depart/depart-anticipe-carriere-longue.html" target="_blank" rel="noopener">CNIEG : carrière longue</a></li>
+<li><a href="https://www.cnieg.fr/accueil/information/reforme-retraite/reforme-montant-retraite.html" target="_blank" rel="noopener">CNIEG : durée d’assurance requise selon le motif de départ</a></li>
+<li><a href="https://www.cnieg.fr/accueil/actif/age-depart/depart-anticipe-service-actif.html" target="_blank" rel="noopener">CNIEG : services actifs</a></li>
+<li><a href="https://www.cnieg.fr/accueil/information/reforme-retraite/reforme-depart-handicap.html" target="_blank" rel="noopener">CNIEG : handicap</a></li>
+<li><a href="https://www.cnieg.fr/accueil/reglementation/particulier/droit-retraite/ouverture-droit.html" target="_blank" rel="noopener">CNIEG : ouverture du droit</a></li>
+<li><a href="https://www.cnieg.fr/accueil/actualites.html" target="_blank" rel="noopener">CNIEG : actualités (la suspension LFSS 2026 ne concerne pas les IEG)</a></li>
+<li><a href="https://www.info-retraite.fr/portail-info/home.html" target="_blank" rel="noopener">Info Retraite : relevé de carrière tous régimes</a></li>
+<li><a href="https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000689892" target="_blank" rel="noopener">Statut national du personnel des IEG (Légifrance)</a></li>
+<li><a href="https://sgeieg.fr/" target="_blank" rel="noopener">SGE des IEG : accords de branche</a></li></ul>
+<p class="note">À confirmer : barème handicap, règles CET de votre entreprise, accord handicap Enedis, prise en compte de vos trimestres enfants (décret 2026-700). PLFSS 2027 en cours d’examen. Version 2 : import automatique des PDF, valeurs à vérifier.</p></div>
+</div></main></div>
+<div id="dossier"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.0.3/tesseract.min.js"></script>
+<script>
+const $=i=>document.getElementById(i),N=i=>parseFloat($(i).value)||0,D=s=>s?new Date(s+'T00:00:00'):null;
+const F=d=>d.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+const AM=(d,m)=>new Date(d.getFullYear(),d.getMonth()+m,d.getDate());
+const AG=m=>Math.floor(m/12)+' ans'+(m%12?' '+m%12+' mois':'');
+const ISO=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const lg=g=>g<1957?720:g<=1961?720+4*(g-1956):g<=1969?744+3*(g-1962):768;
+const sam=g=>g<=1961?660:g<=1967?660+4*(g-1961):g<=1975?684+3*(g-1967):708;
+const mi=g=>g<=1956?780:g<=1961?784+4*(g-1957):804;
+const MS=864e5*365.25;
+const m1=d=>d.getDate()===1?d:new Date(d.getFullYear(),d.getMonth()+1,1);
+function calc(){
+  const b=D($('nais').value),r=$('res');
+  if(!b){r.innerHTML='<p class="note">Renseignez la date de naissance.</p>';return fin()}
+  const g0=b.getFullYear();if(!$('dar').dataset.m){const dv=DARG(g0);if(dv)$('dar').value=dv}
+  const g=b.getFullYear(),e=D($('entree').value),T=N('T0'),Y=N('an')||2025,bo=N('bon'),dar=N('dar')||172,end=new Date(Y,11,31);
+  const Tc=T-($('bonOK').checked?0:bo);
+  const at=(d,t)=>t+Math.max(0,(d-end)/MS)*4;
+  const reach=t=>new Date(end.getTime()+Math.max(0,dar-t)/4*MS);
+  const rows=[],add=(v,d,n,c)=>rows.push([v,d?m1(d):d,n+(d&&m1(d)-d?' Conditions remplies le '+F(d)+' ; mise en inactivité le 1er du mois suivant.':''),c]);
+  let d=AM(b,lg(g)),t=at(d,T);
+  add('Âge légal',d,'Trimestres projetés : '+t.toFixed(1)+' sur '+dar+(t>=dar?' : taux plein.':' : décote possible.'),t>=dar?'ok':'wa');
+  const seuil=b.getMonth()>=9?4:5;
+  const am=clAge(g,{16:N('t16'),18:N('t18'),20:N('t20'),21:N('t21')},seuil);
+  if(am===null)add('Carrière longue',null,'Barème des générations avant 1963 non intégré : voir le lien CNIEG.','wa');
+  else{
+    if(!am)add('Carrière longue',null,'Début précoce non démontré : il faut '+seuil+' trimestres avant la fin de l’année des 20 ou 21 ans.','ko');
+    else{const ad=AM(b,am);
+      [['avec bonifications (durée d’assurance du relevé)',T+N('enf')],['sans bonifications (durée cotisée stricte, source syndicale)',T-bo+N('enf')]].forEach(([lab,tt])=>{const rd=reach(tt),dd=ad>rd?ad:rd,mg=at(ad,tt)-dar;
+        add('Carrière longue, '+lab,dd,'Ouverture dès '+AG(am)+' ('+F(ad)+'). Durée atteinte vers le '+F(rd)+'. Marge à l’âge d’ouverture : '+mg.toFixed(1).replace('.',',')+' trim.',mg>=0?'ok':'wa')})}}
+  const s=N('sa');
+  if(g>=1975){const tr=s>=15?5:Math.min(4,Math.floor(s/3));
+    if(tr<1)add('Services actifs',null,'Moins de 3 ans de services actifs : pas d’anticipation.','ko');
+    else add('Services actifs',AM(b,tr===5?sam(g):lg(g)-12*tr),'Palier '+(tr===5?'de 15 ans et plus':'de '+tr*3+' ans')+' de services actifs : ouverture '+(tr===5?'à 59 ans':tr+(tr>1?' ans':' an')+' avant l’âge légal')+(tr===1?' (confirmé par le courrier CNIEG du 08/12/2026).':' (à confirmer auprès de la CNIEG ; 17 ans requis si les 15 ans sont atteints à partir de 2022).'),tr===1?'ok':'wa')}
+  else if(s>=17)add('Services actifs',AM(b,sam(g)),'Au moins 17 ans de services actifs : durée requise si les 15 ans sont atteints à partir de 2022.','ok');
+  else if(s>=15)add('Services actifs',AM(b,sam(g)),'Entre 15 et 17 ans de services actifs : la durée requise (de 15 ans à 17 ans) dépend de la date d’atteinte des 15 ans (17 ans à partir de 2022). À confirmer auprès de la CNIEG.','wa');
+  else if(g>=1975)add('Services actifs',null,'Non éligible : moins de 15 ans de services actifs pour la génération '+g+'.','ko');
+  else add('Services actifs',null,'Moins de 15 ans de services actifs : consulter le barème CNIEG.','wa');
+  const rq=$('rq').value,tx=$('tx').value;
+  if(rq==='non')add('Handicap',null,'Non concerné.','ko');
+  else if(tx==='<50')add('Handicap',null,'Probablement fermée : un taux d’incapacité d’au moins 50 % est requis, la RQTH seule ne suffit pas. À confirmer auprès de la CNIEG.','ko');
+  else if(tx==='>=50')add('Handicap',null,'À instruire : départ entre 55 et 59 ans selon la durée cotisée requise (barème à vérifier).','wa');
+  else add('Handicap',null,'À documenter : taux d’incapacité d’au moins 50 % requis.','wa');
+  add('Mise en inactivité par l’employeur',AM(b,mi(g)),'Âge à partir duquel l’employeur peut mettre fin au contrat.','');
+  let h=(e&&e>=new Date(2023,8,1))?'<div class="alert">Embauche à partir du 1er septembre 2023 : le régime spécial ne s’applique pas, cet outil n’est pas adapté.</div>':'';
+  h+='<table><tr><th>Voie</th><th>Date au plus tôt</th><th>Détail</th></tr>'+rows.map(x=>'<tr><td class="'+x[3]+'">'+x[0]+'</td><td>'+(x[1]?'<span class="big">'+F(x[1])+'</span><br><small>'+AG((x[1].getFullYear()-b.getFullYear())*12+x[1].getMonth()-b.getMonth())+'</small>':'–')+'</td><td>'+x[2]+'</td></tr>').join('')+'</table>';
+  r.innerHTML=h;
+  const sel=$('voie'),cur=sel.value;
+  sel.innerHTML='<option value="">Autre date</option>'+rows.filter(x=>x[1]).map(x=>'<option value="'+ISO(x[1])+'">'+x[0]+' : '+F(x[1])+'</option>').join('');
+  sel.value=[...sel.options].some(o=>o.value===cur)?cur:'';
+  fin();
+}
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),k=(19*a+b-d-g+15)%30,i=Math.floor(c/4),j=c%4,l=(32+2*e+2*i-k-j)%7,m=Math.floor((a+11*k+22*l)/451),mo=Math.floor((k+l-7*m+114)/31),da=(k+l-7*m+114)%31+1;return new Date(y,mo-1,da)}
+function fer(y){const E=easter(y),ad=n=>new Date(E.getFullYear(),E.getMonth(),E.getDate()+n),s=new Set(),K=d=>d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate();
+  [new Date(y,0,1),ad(1),new Date(y,4,1),new Date(y,4,8),ad(39),ad(50),new Date(y,6,14),new Date(y,7,15),new Date(y,10,1),new Date(y,10,11),new Date(y,11,25)].forEach(d=>s.add(K(d)));
+  if(new Date(y,11,25).getDay()===0)s.add(K(new Date(y,11,26)));
+  if(new Date(y,0,1).getDay()===0)s.add(K(new Date(y,0,2)));
+  if($('alsace')&&$('alsace').checked){s.add(K(ad(-2)));s.add(K(new Date(y,11,26)))}
+  return d=>s.has(K(d))}
+const wd=d=>d.getDay()%6!==0&&!fer(d.getFullYear())(d);
+const PIV=[0,2,4,6,8,10,12,13,14,15,16,17,18],bj=m=>m>=12?18:m<1?0:PIV[m];
+const META={version:'3.2',regles:'décembre 2026 (courrier CNIEG du 08/12/2026)'};
+const DOCS={};
+const MOIS={janvier:0,'février':1,fevrier:1,mars:2,avril:3,mai:4,juin:5,juillet:6,'août':7,aout:7,septembre:8,octobre:9,novembre:10,'décembre':11,decembre:11};
+const pd=s=>{const m=String(s||'').match(/(\d{2})[\/.\-](\d{2})[\/.\-](\d{4})/);return m?new Date(+m[3],+m[2]-1,+m[1]):null};
+const mdif=(a,b)=>(a.getFullYear()-b.getFullYear())*12+a.getMonth()-b.getMonth();
+const mkv=s=>{const[m,y]=s.split('-');return +y*12+ +m};
+function chk(){
+  const o=$('chk'),box=$('chkc');if(!o)return;const L=[],now=new Date(),add=(l,t)=>L.push([l,t]),cs=Object.keys(C01S).sort(),r=DOCS.rel,cr=DOCS.cri,ce=DOCS.cet;
+  if(cs.length){const ix=cs.map(k=>k.charCodeAt(1)-65);for(let i=Math.min(...ix);i<=Math.max(...ix);i++)if(!ix.includes(i))add('ko','Fiche C01 manquante pour le contrat A'+String.fromCharCode(65+i)+' : la courbe du NR peut être incomplète.')}
+  const bs=new Set(cs.map(k=>C01S[k].b&&ISO(C01S[k].b)).filter(Boolean)),es=new Set(cs.map(k=>C01S[k].e&&ISO(C01S[k].e)).filter(Boolean));
+  if(bs.size>1)add('ko','Dates de naissance différentes selon les C01.');
+  if(es.size>1)add('wa','Dates d’entrée dans les IEG différentes selon les C01 (la plus ancienne est retenue).');
+  cs.forEach(k=>{const c=C01S[k],l=c.steps.slice().sort((a,b)=>mkv(b[0])-mkv(a[0]))[0];if(c.nrHead&&l&&c.nrHead!==l[1])add('wa','Contrat '+k+' : NR de l’en-tête ('+c.nrHead+') différent du dernier NR lu ('+l[1]+') ; lecture à vérifier.')});
+  const eds=cs.map(k=>C01S[k].ed).filter(Boolean).sort((a,b)=>b-a);
+  const old=(d,l,max)=>{if(d&&mdif(now,d)>max)add('wa',l+' date du '+F(d)+' (plus de '+max+' mois) : une version récente est préférable.')};
+  if(eds.length)old(eds[0],'La C01 la plus récente',12);
+  if(r){old(r.ed,'Le relevé de carrière retraite',6);
+    if(r.cn&&es.size&&ISO(r.cn)!==[...es].sort()[0])add('wa','Début de la période CNIEG du relevé ('+F(r.cn)+') différent de la date d’entrée des C01 ('+F(D([...es].sort()[0]))+').');
+    if(r.T!=null&&Math.abs(r.sum+r.bon-r.T)>0.5)add('wa','Total du relevé ('+r.T.toFixed(1)+' trim.) différent de la somme des années plus bonifications ('+(r.sum+r.bon).toFixed(1)+') : lecture à vérifier.');
+    if(r.an&&r.an<now.getFullYear()-1)add('wa','Le relevé s’arrête à '+r.an+' : les trimestres suivants sont estimés à 4 par an.')}
+  if(cr)old(cr.ed,'L’extrait GTA CRI',2);
+  if(ce)old(ce.date,'Le relevé CET',3);
+  if(cr&&cr.ed&&ce&&ce.date&&Math.abs(mdif(cr.ed,ce.date))>3)add('wa','Plus de 3 mois d’écart entre le CRI et le relevé CET : les soldes ne sont pas à la même date.');
+  const nb=D($('nais').value),en=D($('entree').value);
+  if(nb&&en&&en.getFullYear()-nb.getFullYear()<16)add('ko','Date d’entrée dans les IEG avant 16 ans : à vérifier.');
+  if($('rq').value==='oui'&&$('tx').value==='?')add('wa','RQTH déclarée mais taux d’incapacité inconnu : voie handicap non évaluable.');
+  const has=cs.length||r||cr||ce;box.hidden=!(L.length||has);
+  o.innerHTML=L.length?'<ul>'+L.map(x=>'<li><span class="'+x[0]+'">●</span> '+x[1]+'</li>').join('')+'</ul>':'<p class="ok">Aucune incohérence détectée entre les documents importés.</p>';
+}
+function exportDossier(){
+  const d=$('dossier'),now=new Date(),g=id=>$(id).value,tr=(a,b)=>'<tr><td>'+a+'</td><td>'+b+'</td></tr>';
+  const pr=[['Date de naissance',g('nais')?F(D(g('nais'))):'–'],['Date d’entrée dans les IEG',g('entree')?F(D(g('entree'))):'–'],['Années de services actifs',g('sa')||'–'],['Trimestres enregistrés (relevé)',g('T0')||'–'],['Dont bonifications services actifs',g('bon')||'0'],['Dernière année complète du relevé',g('an')],['Trimestres avant 20 ans / 21 ans',g('t20')+' / '+g('t21')],['Durée d’assurance requise',g('dar')]];
+  if($('dosH').checked)pr.push(['RQTH',g('rq')==='oui'?'oui':'non'],['Taux d’incapacité connu',{'?':'inconnu','<50':'inférieur à 50 %','>=50':'50 % ou plus'}[g('tx')]]);
+  const sc=(g('sst')||g('shd')||N('senf')>0||N('srq')>0)?'<h2>Simulateur de scénarios</h2>'+$('simres').innerHTML:'';
+  d.innerHTML='<h1>Dossier d’estimation de départ à la retraite IEG</h1><p class="m">Édité le '+F(now)+' · Moulinette retraite IEG, version '+META.version+' · règles vérifiées en '+META.regles+'. Document indicatif : il ne constitue pas un justificatif, seule la CNIEG fait foi. Il ne contient ni nom, ni numéro de sécurité sociale.</p><h2>Données retenues</h2><table>'+pr.map(x=>tr(x[0],x[1])).join('')+'</table><h2>Voies de départ</h2>'+$('res').innerHTML+'<div style="break-inside:avoid"><h2>Évolution du NR et projection</h2>'+$('nrres').innerHTML+'</div>'+sc+'<h2>Fin de carrière</h2>'+$('fin').innerHTML+'<h2>Contrôles de cohérence</h2>'+$('chk').innerHTML+'<h2>Points à confirmer</h2><ul><li>Bonifications de services actifs dans la durée cotisée (carrière longue).</li><li>Services actifs : paliers au-delà de 3 ans à tester avec le simulateur de l’espace CNIEG.</li><li>Barème handicap et prise en compte des trimestres enfants (décret 2026-700).</li><li>Étude carrière longue auprès de la CNIEG possible dès 58 ans, étude handicap dès 48 ans.</li><li>PLFSS 2027 en cours d’examen : suivre son adoption.</li><li>Bonus pré-retraite et congés générés par le CET (règles e-VD et RH).</li></ul><h2>Sources officielles</h2><ul>'+[...document.querySelectorAll('#sources a')].map(a=>'<li>'+a.textContent+' : '+a.href+'</li>').join('')+'</ul>';
+  document.body.classList.add('pd');window.print();
+}
+window.addEventListener('afterprint',()=>document.body.classList.remove('pd'));
+const C01S={};
+function reg(a){const n=a.length,sx=a.reduce((s,p)=>s+p.x,0),sy=a.reduce((s,p)=>s+p.y,0),sxy=a.reduce((s,p)=>s+p.x*p.y,0),sxx=a.reduce((s,p)=>s+p.x*p.x,0),k=(n*sxy-sx*sy)/(n*sxx-sx*sx);return{k,b:(sy-k*sx)/n}}
+function nr(){
+  const o=$('nrres');if(!o)return;const keys=Object.keys(C01S).sort();
+  if(!keys.length){o.innerHTML='<p class="note">Importez vos fiches C01 (une par contrat) pour afficher l’évolution du NR.</p>';return}
+  const b=D($('nais').value),mk=s=>{const[m,y]=s.split('-');return +y+(+m-1)/12},mp={};
+  keys.forEach(k=>C01S[k].steps.forEach(([s,v])=>{const x=mk(s),q=x.toFixed(3);if(!mp[q]||v>mp[q].y)mp[q]={x,y:v,k}}));
+  const P=Object.values(mp).sort((a,c)=>a.x-c.x),now=new Date(),nx=now.getFullYear()+now.getMonth()/12;
+  const bx=b?b.getFullYear()+(b.getMonth()+(b.getDate()-1)/30.4)/12:null,ag=bx?[60,62,64].map(a=>bx+a):[];
+  const G=reg(P),R=reg(P.filter(p=>p.x>=2013).length>2?P.filter(p=>p.x>=2013):P),gv=x=>G.k*x+G.b,rv=x=>R.k*x+R.b;
+  const x0=Math.floor(P[0].x),x1=ag.length?Math.ceil(ag[2])+1:Math.ceil(nx)+1,ys=P.map(p=>p.y).concat(ag.flatMap(x=>[gv(x),rv(x)]));
+  const y0=Math.floor(Math.min(...ys)/10)*10-10,y1=Math.ceil(Math.max(...ys)/10)*10+10,L=46,Rr=664,T=16,B=276;
+  const sx=x=>(L+(x-x0)/(x1-x0)*(Rr-L)).toFixed(1),sy=y=>(B-(y-y0)/(y1-y0)*(B-T)).toFixed(1);
+  let s='<svg viewBox="0 0 680 300" style="width:100%;height:auto;min-width:520px" role="img" aria-label="Évolution du NR issue des fiches C01 avec projection linéaire à 60, 62 et 64 ans"><title>Évolution du NR</title>';
+  keys.forEach((k,i)=>{const a=Math.min(...C01S[k].steps.map(t=>mk(t[0]))),e=i<keys.length-1?Math.min(...C01S[keys[i+1]].steps.map(t=>mk(t[0]))):nx;
+    s+='<rect x="'+sx(a)+'" y="'+T+'" width="'+Math.max(0,sx(e)-sx(a)).toFixed(1)+'" height="'+(B-T)+'" style="fill:var(--ink);opacity:'+(i%2?0.07:0.03)+'"/><text x="'+(+sx(a)+4)+'" y="'+(T+12+(i%2)*13)+'" font-size="11" style="fill:var(--mute)">'+k+'</text>'});
+  for(let v=Math.ceil(y0/30)*30;v<=y1;v+=30)s+='<line x1="'+L+'" x2="'+Rr+'" y1="'+sy(v)+'" y2="'+sy(v)+'" style="stroke:var(--line)"/><text x="'+(L-6)+'" y="'+(+sy(v)+4)+'" font-size="11" text-anchor="end" style="fill:var(--mute)">'+v+'</text>';
+  for(let v=Math.ceil(x0/5)*5;v<=x1;v+=5)s+='<text x="'+sx(v)+'" y="'+(B+16)+'" font-size="11" text-anchor="middle" style="fill:var(--mute)">'+v+'</text>';
+  s+='<text x="12" y="'+(T+4)+'" font-size="11" font-weight="700" style="fill:var(--primary)">NR</text>';
+  if(ag.length){s+='<line x1="'+sx(P[0].x)+'" y1="'+sy(gv(P[0].x))+'" x2="'+sx(ag[2])+'" y2="'+sy(gv(ag[2]))+'" stroke="#eb6834" stroke-width="2" stroke-dasharray="6 4"/>';
+    const r0=P.filter(p=>p.x>=2013).length>2?2013:P[0].x;s+='<line x1="'+sx(r0)+'" y1="'+sy(rv(r0))+'" x2="'+sx(ag[2])+'" y2="'+sy(rv(ag[2]))+'" stroke="#1baf7a" stroke-width="2" stroke-dasharray="2 3"/>'}
+  let d='M'+sx(P[0].x)+' '+sy(P[0].y);for(let i=1;i<P.length;i++)d+=' H'+sx(P[i].x)+' V'+sy(P[i].y);d+=' H'+sx(Math.max(P[P.length-1].x,nx));
+  s+='<path d="'+d+'" fill="none" stroke="#2a78d6" stroke-width="2"/>'+P.map(p=>'<circle cx="'+sx(p.x)+'" cy="'+sy(p.y)+'" r="3" fill="#2a78d6"/>').join('');
+  ag.forEach(x=>{const g=gv(x),r=rv(x);s+='<rect x="'+(sx(x)-4)+'" y="'+(sy(g)-4)+'" width="8" height="8" fill="#eb6834" transform="rotate(45 '+sx(x)+' '+sy(g)+')"/><text x="'+sx(x)+'" y="'+(+sy(g)-10)+'" font-size="11" text-anchor="middle" fill="#eb6834">'+Math.round(g)+'</text><path d="M'+sx(x)+' '+(+sy(r)-5)+' l5 9 h-10 z" fill="#1baf7a"/><text x="'+sx(x)+'" y="'+(+sy(r)+19)+'" font-size="11" text-anchor="middle" fill="#1baf7a">'+Math.round(r)+'</text>'});
+  s+='</svg>';
+  const last=P[P.length-1],lg='<div style="display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--mute);margin:6px 0"><span><b style="color:#2a78d6">━</b> NR (C01, en escalier)</span><span><b style="color:#eb6834">╍</b> projection sur toute la carrière</span><span><b style="color:#1baf7a">┅</b> projection sur les 10 dernières années</span></div>';
+  const cards=ag.length?'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0">'+[60,62,64].map((a,i)=>'<div style="background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px"><div class="note" style="margin:0">'+a+' ans</div><div style="font-size:22px;font-weight:800">NR '+Math.round(gv(ag[i]))+'</div><div class="note" style="margin:0">10 dernières années : '+Math.round(rv(ag[i]))+'</div></div>').join('')+'</div>':'<p class="note">Renseignez la date de naissance pour la projection à 60, 62 et 64 ans.</p>';
+  o.innerHTML=lg+s+cards+'<p class="note">NR actuel : '+last.y+' ('+keys.length+' contrat'+(keys.length>1?'s':'')+' enchaîné'+(keys.length>1?'s':'')+' : '+keys.map(k=>k+' '+(C01S[k].unit||'')).join(' ; ')+'). Projection linéaire indicative, la réalité ne l’est pas. Le NR n’est pas un salaire : le passage en euros demande la grille de salaires.</p>';
+}
+const CLP={1963:[[16,684],[20,720]],1964:[[16,688],[20,720]],1965:[[16,692],[18,720],[20,723]],1966:[[16,696],[18,720],[20,726]],1967:[[16,696],[18,720],[20,729],[21,756]],1968:[[16,696],[18,720],[20,732],[21,756]],1969:[[16,696],[18,720],[20,735],[21,756]],1970:[[16,696],[18,720],[20,738],[21,756]]};
+const clAge=(g,t,seuil)=>{const L=g>=1971?[[16,696],[18,720],[20,741],[21,756]]:CLP[g];if(!L)return null;const ok=L.filter(([a])=>t[a]>=seuil).map(x=>x[1]);return ok.length?Math.min(...ok):0};
+const DARG=g=>g>=1968?172:{1967:171,1966:171,1965:170,1964:170,1963:169}[g];
+const SRC=[['Congés annuels','CA','hc','#047857'],['Congés d’ancienneté','ANC','hc','#78be20'],['Réduction horaire due (RTT)','RTT','hc','#0ea5e9'],['Repos compensateurs','RC','hc','#f59e0b'],['CET','CET','hh','#8b5cf6'],['Congés annuels générés pendant le CET (estimation e-VD, à valider)','CAG','','#14b8a6'],['Bonus pré-retraite (demande de mise en inactivité)','BON','','#ef4444'],['Autres jours (saisie libre)','AUT','','#64748b']];
+const ov={};
+const C2=x=>x.toFixed(2).replace('.',',');
+function resetOv(){for(const k in ov)delete ov[k];fin()}
+function scen(p){
+  const g=p.b.getFullYear(),end=new Date(p.Y,11,31),Tc=p.T-(p.bonOK?0:p.bon)+p.enf,eb=p.e&&p.e<new Date(2009,0,1);
+  const br=(p.st&&p.tx>0&&eb)?p.tx/100*2/3:0;
+  const f=d=>Tc+4*Math.max(0,(d-end)/MS)+(p.st?br*Math.max(0,(d-p.st)/MS):0);
+  const solve=need=>{let lo=end.getTime(),hi=lo+60*MS;for(let i=0;i<50;i++){const m=(lo+hi)/2;if(f(new Date(m))>=need)hi=m;else lo=m}return new Date(hi)};
+  const r={},seuil=p.b.getMonth()>=9?4:5;
+  const am=clAge(g,{16:p.t16,18:p.t18,20:p.t20,21:p.t21},seuil)||0;
+  if(am){const ad=AM(p.b,am),rd=solve(p.dar);r.cl=ad>rd?ad:rd;r.mg=f(ad)-p.dar}
+  const a2=AM(p.b,sam(g));
+  if(g>=1975){const lgm=lg(g),tr0=p.sa>=15?5:Math.min(4,Math.floor(p.sa/3)),ao=k=>AM(p.b,k===5?sam(g):lgm-12*k);let bs=tr0>=1?ao(tr0):null;
+    if(p.st&&p.tx>0)[[1,5],[2,8],[3,11],[4,14],[5,17]].forEach(([k,need])=>{if(k<=tr0)return;const y=Math.max(0,(need-p.sa)/(p.tx/100)),rd=new Date(p.st.getTime()+y*MS),ad=ao(k),d=ad>rd?ad:rd;if(!bs||d<bs)bs=d});
+    if(bs)r.sa=bs}
+  else if(p.st&&p.tx>0){const y=Math.max(0,(17-p.sa)/(p.tx/100)),rd=new Date(p.st.getTime()+y*MS);r.sa=a2>rd?a2:rd}
+  else if(p.sa>=17)r.sa=a2;
+  if(p.hd&&p.rq>0){const a=AM(p.b,(p.hage||55)*12),rd=solve(p.rq);let d=a>rd?a:rd;if(p.hd>d)d=p.hd;r.hd=d}
+  for(const k of ['cl','sa','hd'])if(r[k])r[k]=m1(r[k]);return r;
+}
+const mois=(a,b)=>Math.round((a-b)/864e5/30.44);
+function sim(){
+  const o=$('simres');if(!o)return;const b=D($('nais').value);
+  if(!b){o.innerHTML='<p class="note">Renseignez la date de naissance.</p>';return}
+  const base={b,e:D($('entree').value),T:N('T0'),Y:N('an')||2025,bon:N('bon'),dar:N('dar')||172,bonOK:$('bonOK').checked,t16:N('t16'),t18:N('t18'),t20:N('t20'),t21:N('t21'),sa:N('sa'),st:null,tx:0,enf:N('enf'),hd:null,rq:0,hage:55};
+  const sc={...base,st:D($('sst').value),tx:N('stx'),enf:Math.max(N('enf'),N('senf')),hd:D($('shd').value),rq:N('srq'),hage:N('hage')||55};
+  const A=scen(base),B=scen(sc);
+  const best=r=>{const v=['cl','sa','hd'].map(k=>r[k]).filter(Boolean);return v.length?new Date(Math.min(...v)):null};
+  const val=(r,k)=>k==='best'?best(r):r[k];
+  const ec=(x,y)=>{if(x&&y){const m=mois(x,y);return m>0?'<span class="ok">'+m+' mois plus tôt</span>':m<0?'<span class="wa">'+(-m)+' mois plus tard</span>':'identique'}return y?'<span class="ok">nouvelle voie</span>':'–'};
+  const rows=[['Carrière longue','cl'],['Services actifs','sa'],['Handicap','hd'],['Meilleure date','best']];
+  o.innerHTML='<table><tr><th>Voie</th><th>Situation actuelle</th><th>Scénario</th><th>Écart</th></tr>'+rows.map(([n,k])=>{const x=val(A,k),y=val(B,k);return'<tr><td>'+n+'</td><td>'+(x?F(x):'–')+'</td><td>'+(y?'<b>'+F(y)+'</b>':'–')+'</td><td>'+ec(x,y)+'</td></tr>'}).join('')+(A.mg!=null?'<tr><td>Marge carrière longue (trim.)</td><td>'+C2(A.mg)+'</td><td>'+(B.mg!=null?C2(B.mg):'–')+'</td><td>'+(B.mg!=null?(B.mg>=A.mg?'+':'')+C2(B.mg-A.mg):'–')+'</td></tr>':'')+'</table>';
+}
+function fin(){
+  sim();nr();chk();
+  const o=$('fin'),dep=D($('dep').value);
+  const rec=dep?new Date(dep.getFullYear()-1,dep.getMonth()+1,dep.getDate()-1):null,dm=D($('dem').value),ds=dm||rec;
+  let BONUS=0,mdem='';
+  if(dep&&ds){const mb=(dep.getFullYear()-ds.getFullYear())*12+dep.getMonth()-ds.getMonth(),mv=Math.floor(mb+(dep.getDate()-ds.getDate())/30);if(mv<3)mdem='Date d’envoi trop tardive : la demande doit être faite au moins 3 mois avant le départ.';else BONUS=bj(mb)}
+  const cetJ=ov.CET!==undefined?ov.CET:N('CET')/(N('hh')||7),rr=2.25/20.9,CAGEN=$('cag')&&$('cag').checked?Math.round(cetJ*rr/(1-rr)*10)/10:0;
+  const L=SRC.map(([n,id,f,c])=>{const fh=f?(N(f)||(f==='hc'?7.78:7)):0,h=f?N(id):0,cj=f?h/fh:(id==='BON'?BONUS:id==='CAG'?CAGEN:0),m=ov[id]!==undefined;return{n,id,c,h,fh,cj,m,j:m?ov[id]:cj}});
+  const jours=L.reduce((s,x)=>s+x.j,0),th=L.reduce((s,x)=>s+x.h,0),mod=L.some(x=>x.m);
+  const tab='<div class="tw">'+(jours>0?'<div style="display:flex;height:14px;border-radius:7px;overflow:hidden;margin:8px 0">'+L.filter(x=>x.j>0).map(x=>'<span title="'+x.n+'" style="width:'+(100*x.j/jours)+'%;background:'+x.c+'"></span>').join('')+'</div>':'')+'<table><tr><th>Source des jours</th><th>Solde (h)</th><th>Horaire/jour</th><th>Calculé (j)</th><th>Retenu (j)</th><th>Part</th></tr>'+L.map(x=>'<tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:'+x.c+';margin-right:6px"></span>'+x.n+'</td><td>'+(x.fh?C2(x.h):'–')+'</td><td>'+(x.fh?C2(x.fh):'–')+'</td><td>'+(x.fh||x.id==='BON'||x.id==='CAG'?C2(x.cj):'–')+'</td><td><input class="ov" id="ov_'+x.id+'" type="text" inputmode="decimal" aria-label="Jours retenus : '+x.n+'" value="'+C2(x.j)+'" style="width:84px'+(x.m?';border-color:var(--flag)':'')+'"></td><td>'+(jours>0?Math.round(100*x.j/jours):0)+' %</td></tr>').join('')+'<tr><th>Total</th><th>'+C2(th)+'</th><th></th><th></th><th>'+C2(jours)+'</th><th>100 %</th></tr></table><p class="note">Modifiez les jours retenus (validez avec Entrée) ; une bordure orange signale une valeur modifiée.</p>'+(mod?'<p><button type="button" onclick="resetOv()">Réinitialiser les jours calculés</button></p>':'')+'</div>';
+  if(!dep){o.innerHTML=tab+'<p class="note">Choisissez une voie ou saisissez une date de départ.</p>';return}
+  const mm=[12,9,6,3].map(m=>'<tr><td>'+m+' mois avant</td><td>jusqu’au '+F(new Date(dep.getFullYear(),dep.getMonth()-m+1,0))+'</td><td>+'+bj(m)+' j'+(m===12?' (maximum)':'')+'</td></tr>').join('');
+  const DEM='<div class="alert" style="border-color:var(--primary);color:var(--ink)"><b>Départ en inactivité effectif : '+F(dep)+'</b> (1er du mois).<br>Demande de mise en inactivité (courrier de l’agent à son employeur, au moins 3 mois avant) : <b>envoi au plus tard le '+F(rec)+'</b> pour obtenir le bonus pré-retraite maximal de <b>18 jours</b>.'+(mdem?'<br><span class="ko">'+mdem+'</span>':'<br>Bonus retenu avec la date choisie : <b>'+C2(BONUS)+' jours</b>.')+'</div><div class="tw"><table><tr><th>Délai de la demande</th><th>Envoi</th><th>Bonus pré-retraite</th></tr>'+mm+'</table></div><p class="note">Barème e-VD : 2 jours par mois d’anticipation jusqu’à 6 mois, puis 1 jour de plus par mois, 18 jours à partir de 12 mois. La date limite est le dernier jour du mois situé 12 mois avant le départ (si un CEJR existe, elle se calcule à partir de son début). Bonus inclus dans le total ci-dessus, modifiable.</p>';
+  const sol=D($('dsol').value),ref=sol||new Date(),ry=ref.getFullYear()-(ref.getMonth()<4?1:0),en=D($('entree').value),anc=en?Math.floor((new Date(ry,4,1)-en)/MS):null;
+  const ER=[['H3 : date de départ administratif',F(dep)],['H4 : date du courrier de demande',F(dm||rec)],['D11 : soldes au',sol?F(sol):'à renseigner (date de l’extraction GTA)'],['E8 : temps de travail hebdomadaire',C2((N('hc')||7)*5)+' h'],['E14 : CET (heures)',C2(N('CET'))],['E15 : congés annuels (heures)',C2(N('CA'))],['E16 : congés d’ancienneté (heures)',C2(N('ANC'))],['E18 : ancienneté IEG au 1er mai '+ry,anc==null?'à renseigner':anc+' ans'],['E19 : cumul des autres soldes (heures)',C2(N('RTT')+N('RC'))],['O4 : case RQTH',$('rq').value==='oui'?'cochée':'non cochée'],['O3 : Alsace-Moselle',$('alsace').checked?'cochée':'non cochée']];
+  const EVD='<h3 style="margin:14px 0 6px;font-size:14px;color:var(--primary)">À reporter dans e-VD (onglet « Estimation départ Physique »)</h3><div class="tw"><table><tr><th>Cellule e-VD</th><th>Valeur</th></tr>'+ER.map(x=>'<tr><td>'+x[0]+'</td><td>'+x[1]+'</td></tr>').join('')+'</table></div><p class="note">À compléter dans e-VD : E17 (dernière dotation de congés d’ancienneté, en jours, selon la GTA) et E9 (option ARTT si temps partiel). e-VD fait foi pour la date de départ physique.</p>';
+  let n=Math.ceil(jours),l=new Date(dep);
+  while(n>0){l.setDate(l.getDate()-1);if(wd(l))n--}
+  const first=new Date(l);
+  do{l.setDate(l.getDate()-1)}while(!wd(l));
+  o.innerHTML=tab+DEM+EVD+'<p>Temps cumulé à poser : <b>'+C2(jours)+' jours</b> (environ '+C2(jours/5)+' semaines).</p>'+(jours>0?'<p>Premier jour d’absence : <b>'+F(first)+'</b></p>':'')+'<p>Dernier jour travaillé (estimation indicative) : <span class="big">'+F(l)+'</span></p><p class="note">Hypothèses : jours ouvrés du lundi au vendredi, jours fériés déduits (spécificités IEG ; Alsace-Moselle en option). e-VD fait foi pour la date de départ physique, validée par la Gestion du Contrat de Travail. Congé CET d’au moins 1 mois avec délai de prévenance égal (guide syndical Enedis, à valider auprès des RH). Sa prise en compte dans la durée d’assurance est à confirmer.</p>';
+}
+document.addEventListener('input',e=>{if(e.target.id==='dar')e.target.dataset.m='1';if(e.target.classList.contains('ov'))return;if(e.target.id==='dep')$('voie').value='';calc()});
+document.addEventListener('change',e=>{const t=e.target;if(t.classList.contains('ov')){const k=t.id.slice(3),v=parseFloat(t.value.replace(',','.'));if(isNaN(v)||!t.value.trim())delete ov[k];else ov[k]=v;fin()}});
+$('voie').addEventListener('change',e=>{if(e.target.value){$('dep').value=e.target.value;fin()}});
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const TY={c01:'Fiche carrière C01',rel:'Relevé de carrière retraite',cri:'Extrait GTA CRI',cet:'Relevé CET',mdph:'Notification MDPH'};
+const P=s=>parseFloat(String(s).replace(/\s/g,'').replace(/\.(?=\d{3}\b)/g,'').replace(',','.'));
+const D2=s=>{const[a,b,c]=s.split(/[-\/]/);return new Date(+c,b-1,+a)};
+const typ=t=>/Fiche C01|D[ée]roulement de carri[èe]re/i.test(t)?'c01':/Compte rendu individuel|l[ée]ments variables de temps/i.test(t)?'cri':/Votre situation au/i.test(t)&&/[ÉE]PARGNE\s+TEMPS/i.test(t)?'cet':/Relev[ée] de carri[èe]re/i.test(t)?'rel':/MDPH|CDAPH|Maison D[ée]partementale/i.test(t)?'mdph':'?';
+function ocr(n,p,t){const o=$('ocr');if(!n){o.hidden=true;return}o.hidden=false;$('ocrf').textContent='« '+n+' » — page '+p+' / '+t}
+async function lire(f,st){
+  const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;let t='';
+  for(let p=1;p<=pdf.numPages;p++){const c=await(await pdf.getPage(p)).getTextContent();t+=c.items.map(i=>i.str).join(' ')+'\n'}
+  if(t.replace(/\s/g,'').length>150)return{t,ocr:false};
+  if(typeof Tesseract==='undefined')throw new Error('scan : OCR indisponible (connexion requise)');
+  t='';
+  try{for(let p=1;p<=pdf.numPages;p++){st('OCR page '+p+'/'+pdf.numPages+'…');ocr(f.name,p,pdf.numPages);const pg=await pdf.getPage(p),vp=pg.getViewport({scale:2}),cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;t+=(await Tesseract.recognize(cv,'fra')).data.text+'\n'}}finally{ocr()}
+  return{t,ocr:true}
+}
+function ext(k,t,o){
+  let m;const L=re=>{const x=t.match(re);return x?P(x[x.length-1]):null};
+  if(k==='c01'){
+    if(m=t.match(/(\d{2}-\d{2}-(?:19|20)\d\d)\s+(?:\d{2,3}\s+)?Statutaire/i))o.b=D2(m[1]);
+    if(m=t.match(/(\d{2}-\d{2}-\d{4})\s+\d+\s*-\s*\d+\s+\d+\s+\d{2}-\d{4}/)){const d=D2(m[1]);if(!o.e||d<o.e)o.e=d}
+    const sfx=(t.match(/\bE\d{5}\b[^A-Za-z]{0,12}(?:[MF]\s+)?(A[A-Z])\b/)||[])[1],un=(t.match(/\b\d{4}\s+((?:[A-ZÉÈÀ’'\-]+\s+){1,6}?)\d{4}M\b/)||[])[1],steps=[],now=new Date();
+    for(const x of t.matchAll(/(?<!\d)(\d{2}-\d{4})\s+.{0,170}?\[[A-Z]\]\s+\d{4}\s+(\d{1,2})\s*-\s*(\d{2,3})\s+\d{2}\s/g)){const[mm,yy]=x[1].split('-');if(new Date(+yy,mm-1,1)<=now)steps.push([x[1],+x[3]])}
+    const bm=t.match(/(\d{2}-\d{2}-(?:19|20)\d\d)\s+(?:\d{2,3}\s+)?Statutaire/i),em=t.match(/(\d{2}-\d{2}-\d{4})\s+(\d+)\s*-\s*(\d+)\s+\d+\s+\d{2}-\d{4}/),edm=t.match(/[ée]dition du (\d{2}-\d{2}-\d{4})/i);
+    (o.c01=o.c01||[]).push({sfx:sfx||'?',unit:(un||'').trim(),steps,b:bm?D2(bm[1]):null,e:em?D2(em[1]):null,nrHead:em?+em[3]:null,ed:edm?D2(edm[1]):null});
+  }
+  if(k==='rel'){
+    if(m=t.match(/(\d+)\s*(?:trimestres\s*)?et\s*(\d+)\s*jours\s*enregistr/i)||t.match(/enregistr[ée]+\s*(\d+)\s*et\s*(\d+)\s*jours/i))o.T=+m[1]+m[2]/90;
+    o.yrs={};for(const x of t.matchAll(/\b((?:19|20)\d\d)\s+(\d)\s*trim\./g))o.yrs[x[1]]=+x[2];
+    if(m=t.match(/Bonifications services actifs\s+CNIEG\s+(\d+)\s*trim\.?\s*(?:(\d+)\s*jrs)?/i))o.bon=+m[1]+(+m[2]||0)/90;
+    let s=0;for(const x of t.matchAll(/(\d{2}\/\d{2}\/\d{4})\s+(\d{2}\/\d{2}\/\d{4})\s+([\d,]+)\s*%\s+([\d,]+)\s*%/g))s+=(D2(x[2])-D2(x[1])+864e5)/MS*P(x[4])/100;
+    if(s>0)o.sa=s;
+    const ys=Object.keys(o.yrs).map(Number);
+    (o.meta=o.meta||{}).rel={ed:pd((t.match(/Edit[ée] le (\d{2}\/\d{2}\/\d{4})/)||[])[1]),cn:pd((t.match(/AGENT TITULAIRE[^0-9]{0,40}(\d{2}\/\d{2}\/\d{4})/)||[])[1]),sum:Object.values(o.yrs).reduce((a,v)=>a+v,0),T:o.T,bon:o.bon||0,an:ys.length?Math.max(...ys):null};
+  }
+  if(k==='cri'){
+    
+    o.CA=L(/Cong[ée]s annuels\s+(-?[\d.,]+)\s+(-?[\d.,]+)\s+(-?[\d.,]+)/);
+    o.ANC=L(/Cong[ée]s d.anciennet[ée]\s+(-?[\d.,]+)\s+(-?[\d.,]+)/);
+    o.RTT=L(/R[ée]duction horaire d[ûu]\s+(-?[\d.,]+)\s+(-?[\d.,]+)\s+(-?[\d.,]+)/);
+    const r1=L(/RC HS 150%\s+(-?[\d.,]+)\s+(-?[\d.,]+)/),r2=L(/RC heures [àa] 100%\s+(-?[\d.,]+)\s+(-?[\d.,]+)/);
+    if(r1!=null||r2!=null)o.RC=(r1||0)+(r2||0);
+    (o.meta=o.meta||{}).cri={ed:pd((t.match(/[ée]dit[ée] le (\d{2}\.\d{2}\.\d{4})/i)||[])[1])};
+  }
+  if(k==='cet'){
+    const rows=[];
+    for(const x of t.matchAll(/(?=(\d+,\d\d)\s+(\d+,\d\d)\s+(\d{1,3}(?:[. ]\d{3})*,\d\d))/g)){
+      const h=P(x[1]),j=P(x[2]),e=P(x[3]);
+      if((h===0&&j===0&&e===0)||(j>0&&h/j>=4&&h/j<=12))rows.push([h,j]);
+    }
+    if(rows.length>=4){const T=rows[rows.length-1];o.CET=T[0];const r=T[0]/T[1];if(r>=4&&r<=9)o.hh=+r.toFixed(2)}
+    if(m=t.match(/(\d{1,2}\s+[A-ZÉÛÈ]+\s+20\d\d)\s+VOTRE\s+R[ÉE]CAPITULATIF/i)){o.cetDate=m[1].toLowerCase();const q=o.cetDate.match(/(\d{1,2})\s+(\S+)\s+(\d{4})/);if(q&&MOIS[q[2]]!=null)(o.meta=o.meta||{}).cet={date:new Date(+q[3],MOIS[q[2]],+q[1])}}
+  }
+  if(k==='mdph'){
+    if(/qualit[ée]\s+de\s+travailleur\s+handicap[ée]/i.test(t)&&/attribue/i.test(t))o.rq='oui';
+    if(/taux d.incapacit[ée] est\s+inf[ée]rieur\s+[àa]\s+50/i.test(t))o.tx='<50';
+  }
+}
+function appl(o){
+  const set=(id,v)=>{if(v==null||(typeof v==='number'&&isNaN(v)))return;$(id).value=typeof v==='number'?+v.toFixed(2):v;$(id).classList.add('auto')};
+  if(o.b)set('nais',ISO(o.b));if(o.e)set('entree',ISO(o.e));
+  set('T0',o.T);set('bon',o.bon);set('sa',o.sa);
+  set('hc',o.hc);set('hh',o.hh);set('CA',o.CA);set('ANC',o.ANC);set('RTT',o.RTT);set('RC',o.RC);set('CET',o.CET);
+  if(o.yrs){const ys=Object.keys(o.yrs).map(Number);if(ys.length){set('an',Math.max(...ys));const bd=D($('nais').value);
+    if(bd){const g=bd.getFullYear(),sm=n=>ys.filter(y=>y<=g+n).reduce((s,y)=>s+o.yrs[y],0);set('t16',sm(16));set('t18',sm(18));set('t20',sm(20));set('t21',sm(21))}}}
+  if(o.rq){$('rq').value=o.rq;$('rq').classList.add('auto')}
+  if(o.tx){$('tx').value=o.tx;$('tx').classList.add('auto')}
+  Object.assign(DOCS,o.meta||{});
+  (o.c01||[]).forEach(c=>{if(c.steps.length)C01S[c.sfx]=c});
+  calc();
+}
+async function imp(fs){
+  const ul=$('fl'),o={};
+  for(const f of fs){
+    const li=document.createElement('li');li.innerHTML='<span class="t">PDF</span><span class="n"></span>';const st=s=>li.querySelector('.n').textContent=f.name+' : '+s;ul.appendChild(li);st('lecture…');
+    try{
+      if(!/\.pdf$/i.test(f.name))throw new Error('PDF uniquement');
+      if(typeof pdfjsLib==='undefined')throw new Error('bibliothèque PDF indisponible (connexion requise)');
+      const r=await lire(f,st),t=r.t.replace(/\s+/g,' '),k=typ(t);
+      if(k==='?'){st('type non reconnu, à saisir à la main');continue}
+      li.querySelector('.t').textContent=TY[k];ext(k,t,o);st(TY[k]+(r.ocr?' (OCR)':'')+(k==='cet'&&o.cetDate?' au '+o.cetDate:'')+' : valeurs lues');
+    }catch(e){st('échec : '+e.message)}
+  }
+  appl(o);
+}
+const dz=$('dz'),fi=$('fi');
+['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('on')}));
+['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('on')}));
+dz.addEventListener('drop',e=>imp([...e.dataTransfer.files]));
+dz.addEventListener('click',()=>fi.click());
+dz.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click()}});
+fi.addEventListener('change',()=>{imp([...fi.files]);fi.value=''});
+document.addEventListener('input',e=>e.target.classList&&e.target.classList.remove('auto'));
+$('ver').textContent='Version '+META.version+' · règles vérifiées en '+META.regles;
+calc();
+</script></body></html>

@@ -1,0 +1,10 @@
+node_modules/
+*.pdf
+*.PDF
+*.xlsx
+*.xlsm
+*.png
+*.jpg
+documents/
+perso/
+.DS_Store

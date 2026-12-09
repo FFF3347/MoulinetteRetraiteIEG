@@ -1,0 +1,182 @@
+{
+  "_doc": "Modèle de données normalisé du moteur. Tous les extracteurs et la saisie manuelle produisent ce même objet. Chaque champ extrait porte une provenance et un niveau de confiance. Toutes les valeurs ci-dessous sont fictives.",
+  "schema": "donnees-ieg/0.1",
+  "personne": {
+    "date_naissance": {
+      "valeur": "1980-01-15",
+      "provenance": "c01",
+      "confiance": "haute"
+    },
+    "numero_secu": "NE_JAMAIS_STOCKER",
+    "enfants": [
+      {
+        "annee_naissance": 2020,
+        "handicap": false,
+        "provenance": "saisie"
+      }
+    ],
+    "rqth": {
+      "present": false,
+      "taux_incapacite_pct": null,
+      "periodes": [],
+      "provenance": "saisie"
+    },
+    "forfait_jours": false
+  },
+  "ieg": {
+    "entreprise": "Enedis",
+    "date_entree": {
+      "valeur": "2004-06-01",
+      "provenance": "c01",
+      "confiance": "haute"
+    },
+    "statut": "titulaire",
+    "emploi_actuel": {
+      "taux_activite": "sedentaire",
+      "insalubre": false,
+      "provenance": "c01"
+    },
+    "apprentissage_ou_ecole_metiers": {
+      "present": false,
+      "periodes": []
+    },
+    "tutorat": {
+      "mois": null,
+      "a_verifier": true
+    },
+    "periodes_cnieg": [
+      {
+        "debut": "2004-06-01",
+        "fin": "2007-12-31",
+        "categorie": "active",
+        "taux_activite_pct": 100,
+        "taux_service_actif_pct": 100,
+        "provenance": "releve_retraite"
+      }
+    ],
+    "evenements_carriere": [
+      {
+        "date": "2004-06",
+        "motif": "EMB. STATUTAIRE",
+        "provenance": "c01"
+      }
+    ]
+  },
+  "releve_retraite": {
+    "edite_le": "2026-10-27",
+    "derniere_annee_complete": 2025,
+    "trimestres_requis_affiches": 172,
+    "trimestres_enregistres_affiches": 110.5,
+    "par_annee": [
+      {
+        "annee": 2004,
+        "total_tous_regimes": 4,
+        "par_regime": {
+          "CNIEG": 4
+        }
+      }
+    ],
+    "bonifications": [
+      {
+        "type": "services_actifs",
+        "regime": "CNIEG",
+        "trimestres": 2.0
+      }
+    ],
+    "periodes_hors_ieg": [
+      {
+        "employeur": "…",
+        "debut": "1998-07-01",
+        "fin": "1998-08-31",
+        "regimes": [
+          "Assurance retraite",
+          "Agirc-Arrco"
+        ]
+      }
+    ],
+    "provenance": "releve_retraite"
+  },
+  "temps": {
+    "extrait_gta_cri": {
+      "detection": "présence de « Compte rendu individuel » et « Eléments variables de temps »",
+      "mois": "2026-10",
+      "edite_le": "2026-10-09",
+      "provisoire": true,
+      "unite": "heures",
+      "horaire_journalier_h": 7.78,
+      "soldes_fin_mois_h": {
+        "conges_annuels": 120.0,
+        "conges_anciennete": 60.0,
+        "reduction_horaire_du": 60.0,
+        "reunions_information": 12.0,
+        "fete_locale": 1.0,
+        "recup_trajet_htt": 45.0,
+        "rc_hs_150": 20.0,
+        "rc_100": 24.0
+      },
+      "provenance": "gta_cri",
+      "confiance": "haute"
+    },
+    "cet": {
+      "detection": "présence de « COMPTE EPARGNE TEMPS » et « Votre situation au »",
+      "situation_au": "2026-01-15",
+      "motif": "recapitulatif",
+      "compte_ouvert_le": "2020-01-01",
+      "situation_compte": "ouvert",
+      "operations": [
+        {
+          "date": "2020-01-01",
+          "libelle": "Exemple d'opération",
+          "epargne_h": 100.0,
+          "realisation_h": 0
+        }
+      ],
+      "soldes": {
+        "non_monetisable": {
+          "heures": 50.0,
+          "jours": 7.14,
+          "euros": 1200.0
+        },
+        "monetisable": {
+          "heures": 50.0,
+          "jours": 7.14,
+          "euros": 1200.0
+        },
+        "abondement": {
+          "heures": 0,
+          "jours": 0,
+          "euros": 0
+        },
+        "total": {
+          "heures": 100.0,
+          "jours": 14.29,
+          "euros": 2400.0
+        }
+      },
+      "taux_horaire_eur": 24.0,
+      "horaire_moyen_journalier_h": 7.0,
+      "plafond_volume_h": 3000,
+      "provenance": "releve_cet",
+      "confiance": "haute"
+    },
+    "_notes_extraction": [
+      "Formats numériques mixtes : virgule ou point décimal, point ou espace comme séparateur de milliers (4.070,63 ; 10 601,90).",
+      "Le CRI présente deux tableaux côte à côte (contingents et repos compensateurs) : lecture par coordonnées, pas par ligne.",
+      "Le CRI peut être provisoire et ne couvre qu'un mois ; le CET est daté de sa situation : l'outil alerte si le document est ancien."
+    ]
+  },
+  "hypotheses": {
+    "trimestres_par_an_futurs": 4,
+    "temps_partiel_futur": [],
+    "interruptions_prevues": []
+  },
+  "controle": {
+    "valeurs_validees_par_utilisateur": false,
+    "alertes_extraction": []
+  },
+  "_regles_de_confidentialite": [
+    "Aucun envoi réseau, aucun stockage par défaut.",
+    "Le numéro de sécurité sociale et le NNI sont masqués dès l'extraction et jamais exportés.",
+    "L'export JSON réimportable ne contient ni nom, ni numéro de sécurité sociale, ni NNI."
+  ]
+}
