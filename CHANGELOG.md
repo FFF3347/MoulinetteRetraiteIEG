@@ -1,5 +1,9 @@
 # Historique
 
+## 3.2.4 (décembre 2026)
+- Checklist des documents attendus (C01, relevé de carrière, CRI, CET, MDPH) cochée au fil des imports.
+- Lien « Voir les résultats ↓ » après l'import (bascule aussi en étape « Résultats » sur mobile).
+
 ## 3.2.3 (décembre 2026)
 - UX mobile : navigation par étapes (1 · Documents → 2 · Profil → 3 · Résultats), résultats accessibles en un appui.
 - Bouton de bascule clair/sombre (le thème système reste suivi par défaut).

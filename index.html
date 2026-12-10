@@ -31,6 +31,7 @@ button:hover{border-color:var(--primary);color:var(--primary)}
 #fl li{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px}
 #fl .t{background:var(--primary);color:var(--on);border-radius:5px;padding:1px 7px;font-weight:700;font-size:11px;white-space:nowrap}
 #fl .n{flex:1;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ckl{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}#ckl li{font-size:11px;font-weight:600;border:1px solid var(--line);border-radius:20px;padding:2px 10px;color:var(--mute);background:var(--panel)}#ckl li.ok{border-color:var(--ok);color:var(--ok)}
 input.auto{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok)}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 24px;background:var(--panel);border-bottom:1px solid var(--line)}.ttl{font-weight:800;font-size:15px}
 .thread{padding:24px clamp(16px,3vw,40px);display:flex;flex-direction:column;gap:18px}
@@ -69,7 +70,7 @@ details{margin-top:10px}summary{cursor:pointer;font-size:12px;font-weight:700;co
 
 <section id="s1"><h2>Importer vos documents</h2>
 <div id="dz" class="dz" tabindex="0" role="button" aria-label="Importer des fichiers PDF"><b>Glissez vos PDF ici ou cliquez</b><small>C01 (une par contrat), relevé de carrière retraite, extrait GTA CRI, relevé CET, notification MDPH. Type détecté automatiquement ; scans lus par OCR (plus lent).</small></div>
-<input type="file" id="fi" accept="application/pdf" multiple hidden><ul id="fl"></ul>
+<input type="file" id="fi" accept="application/pdf" multiple hidden><ul id="ckl"></ul><ul id="fl"></ul><p style="margin:8px 0 0"><a href="#hero" class="goRes big" style="font-size:14px">Voir les résultats ↓</a></p>
 <p class="note"><span class="q" title="Fichiers lus localement, jamais envoyés. Les bibliothèques de lecture PDF et d’OCR sont chargées depuis internet (cdnjs) : connexion requise.">?</span> Fichiers lus localement, jamais envoyés. Vérifiez les champs remplis (bordure verte).</p></section>
 
 <div id="s2">
@@ -121,7 +122,7 @@ details{margin-top:10px}summary{cursor:pointer;font-size:12px;font-weight:700;co
 <main>
 <div class="top"><span class="ttl">Résultats</span><nav class="mnav" aria-label="Étapes"><button type="button" data-s="s1" class="on">1 · Documents</button><button type="button" data-s="s2">2 · Profil</button><button type="button" data-s="s3">3 · Résultats</button></nav><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><label class="chk" style="margin:0;font-size:12px"><input type="checkbox" id="dosH"> inclure handicap</label><button type="button" id="thb" title="Basculer clair / sombre">🌗</button><button type="button" onclick="exportDossier()">Exporter le dossier</button><button type="button" onclick="window.print()">Imprimer</button></div></div>
 <div class="thread">
-<div class="msg hero"><h3>Date de départ retenue</h3><div id="herores"><p class="note">Renseignez la date de naissance.</p></div></div>
+<div class="msg hero" id="hero"><h3>Date de départ retenue</h3><div id="herores"><p class="note">Renseignez la date de naissance.</p></div></div>
 <div class="msg" id="chkc" hidden><h3>Contrôles de cohérence</h3><div id="chk"></div></div>
 <div class="msg"><h3>Voies de départ</h3><div id="res" class="tw"></div><p class="note">La CNIEG applique la date d’ouverture de droit la plus favorable (courrier du 08/12/2026) : c’est la plus précoce des voies ci-dessus.</p></div>
 <div class="msg"><h3>Évolution du NR (fiches C01) et projection</h3><div id="nrres" class="tw"></div></div>
@@ -146,7 +147,7 @@ details{margin-top:10px}summary{cursor:pointer;font-size:12px;font-weight:700;co
 <li><a href="https://www.myelectricnetwork.fr/group/enedis-ma-situation-rh" target="_blank" rel="noopener">myElectricNetwork (Enedis) : Ma situation RH → fiche carrière C01</a></li>
 <li><a href="https://pgi-ssl.edf.fr/gta/OpenhrCore/default.jsp" target="_blank" rel="noopener">GTA : extrait CRI (Mes temps → Situation → Compte rendu individuel)</a></li>
 <li><a href="https://www.myelectricnetwork.fr/group/enedis-ma-situation-rh" target="_blank" rel="noopener">myElectricNetwork (Enedis) : Ma situation RH → compte épargne temps (CET)</a></li></ul>
-<p class="note">À confirmer : barème handicap, règles CET de votre entreprise, accord handicap Enedis, prise en compte de vos trimestres enfants (décret 2026-700). PLFSS 2027 en cours d’examen. Version 3.2.3 : import automatique des PDF, valeurs à vérifier.</p></div>
+<p class="note">À confirmer : barème handicap, règles CET de votre entreprise, accord handicap Enedis, prise en compte de vos trimestres enfants (décret 2026-700). PLFSS 2027 en cours d’examen. Version 3.2.4 : import automatique des PDF, valeurs à vérifier.</p></div>
 </div></main></div>
 <div id="dossier"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -217,7 +218,7 @@ function fer(y){const E=easter(y),ad=n=>new Date(E.getFullYear(),E.getMonth(),E.
   return d=>s.has(K(d))}
 const wd=d=>d.getDay()%6!==0&&!fer(d.getFullYear())(d);
 const PIV=[0,2,4,6,8,10,12,13,14,15,16,17,18],bj=m=>m>=12?18:m<1?0:PIV[m];
-const META={version:'3.2.3',regles:'décembre 2026 (courrier CNIEG du 08/12/2026)'};
+const META={version:'3.2.4',regles:'décembre 2026 (courrier CNIEG du 08/12/2026)'};
 const DOCS={};
 const MOIS={janvier:0,'février':1,fevrier:1,mars:2,avril:3,mai:4,juin:5,juillet:6,'août':7,aout:7,septembre:8,octobre:9,novembre:10,'décembre':11,decembre:11};
 const pd=s=>{const m=String(s||'').match(/(\d{2})[\/.\-](\d{2})[\/.\-](\d{4})/);return m?new Date(+m[3],+m[2]-1,+m[1]):null};
@@ -428,8 +429,9 @@ async function imp(fs){
       li.querySelector('.t').textContent=TY[k];ext(k,t,o);st(TY[k]+(r.ocr?' (OCR)':'')+(k==='cet'&&o.cetDate?' au '+o.cetDate:'')+' : valeurs lues');
     }catch(e){st('échec : '+e.message)}
   }
-  appl(o);
+  appl(o);ckl();
 }
+function ckl(){const u=$('ckl');if(!u)return;u.innerHTML=Object.keys(TY).map(k=>{const ok=k==='c01'?Object.keys(C01S).length>0:!!DOCS[k];return '<li class="'+(ok?'ok':'')+'">'+(ok?'✅':'⬜')+' '+TY[k]+'</li>'}).join('')}
 const dz=$('dz'),fi=$('fi');
 ['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('on')}));
 ['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('on')}));
@@ -442,5 +444,6 @@ $('ver').textContent='Version '+META.version+' · règles vérifiées en '+META.
 window.addEventListener('load',()=>{if(!window.pdfjsLib||!window.Tesseract){const a=document.createElement('p');a.className='alert';a.textContent='Bibliothèques PDF/OCR indisponibles (connexion internet requise) : l’import automatique est désactivé, la saisie manuelle reste possible.';document.querySelector('aside section').appendChild(a)}});
 document.querySelectorAll('.mnav button').forEach(b=>b.addEventListener('click',()=>{document.body.dataset.step=b.dataset.s;document.querySelectorAll('.mnav button').forEach(x=>x.classList.toggle('on',x===b))}));
 $('thb').addEventListener('click',()=>{const r=document.documentElement,d=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=d;$('thb').textContent=d==='dark'?'☀️':'🌙'});
-calc();
+document.querySelectorAll('.goRes').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.body.dataset.step='s3';document.querySelectorAll('.mnav button').forEach(x=>x.classList.toggle('on',x.dataset.s==='s3'));document.getElementById('hero').scrollIntoView({behavior:'smooth'})}));
+calc();ckl();
 </script></body></html>
