@@ -147,7 +147,7 @@ details{margin-top:10px}summary{cursor:pointer;font-size:12px;font-weight:700;co
 <li><a href="https://www.myelectricnetwork.fr/group/enedis-ma-situation-rh" target="_blank" rel="noopener">myElectricNetwork (Enedis) : Ma situation RH → fiche carrière C01</a></li>
 <li><a href="https://pgi-ssl.edf.fr/gta/OpenhrCore/default.jsp" target="_blank" rel="noopener">GTA : extrait CRI (Mes temps → Situation → Compte rendu individuel)</a></li>
 <li><a href="https://www.myelectricnetwork.fr/group/enedis-ma-situation-rh" target="_blank" rel="noopener">myElectricNetwork (Enedis) : Ma situation RH → compte épargne temps (CET)</a></li></ul>
-<p class="note">À confirmer : barème handicap, règles CET de votre entreprise, accord handicap Enedis, prise en compte de vos trimestres enfants (décret 2026-700). PLFSS 2027 en cours d’examen. Version 3.2.4 : import automatique des PDF, valeurs à vérifier.</p></div>
+<p class="note">À confirmer : barème handicap, règles CET de votre entreprise, accord handicap Enedis, prise en compte de vos trimestres enfants (décret 2026-700). PLFSS 2027 en cours d’examen. Version 3.2.5 : import automatique des PDF, valeurs à vérifier.</p></div>
 </div></main></div>
 <div id="dossier"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -218,7 +218,7 @@ function fer(y){const E=easter(y),ad=n=>new Date(E.getFullYear(),E.getMonth(),E.
   return d=>s.has(K(d))}
 const wd=d=>d.getDay()%6!==0&&!fer(d.getFullYear())(d);
 const PIV=[0,2,4,6,8,10,12,13,14,15,16,17,18],bj=m=>m>=12?18:m<1?0:PIV[m];
-const META={version:'3.2.4',regles:'décembre 2026 (courrier CNIEG du 08/12/2026)'};
+const META={version:'3.2.5',regles:'décembre 2026 (courrier CNIEG du 08/12/2026)'};
 const DOCS={};
 const MOIS={janvier:0,'février':1,fevrier:1,mars:2,avril:3,mai:4,juin:5,juillet:6,'août':7,aout:7,septembre:8,octobre:9,novembre:10,'décembre':11,decembre:11};
 const pd=s=>{const m=String(s||'').match(/(\d{2})[\/.\-](\d{2})[\/.\-](\d{4})/);return m?new Date(+m[3],+m[2]-1,+m[1]):null};
@@ -386,8 +386,8 @@ function ext(k,t,o){
     o.CA=L(/Cong[ée]s annuels\s+(-?[\d.,]+)\s+(-?[\d.,]+)\s+(-?[\d.,]+)/);
     o.ANC=L(/Cong[ée]s d.anciennet[ée]\s+(-?[\d.,]+)\s+(-?[\d.,]+)/);
     o.RTT=L(/R[ée]duction horaire d[ûu]\s+(-?[\d.,]+)\s+(-?[\d.,]+)\s+(-?[\d.,]+)/);
-    const r1=L(/RC HS 150%\s+(-?[\d.,]+)\s+(-?[\d.,]+)/),r2=L(/RC heures [àa] 100%\s+(-?[\d.,]+)\s+(-?[\d.,]+)/);
-    if(r1!=null||r2!=null)o.RC=(r1||0)+(r2||0);
+    let rc=0,rcN=0;for(const x of t.matchAll(/\bRC[\s|]+(?:HS[\s|]+\d{1,3}\s?%|heures[\s|]+[àa][\s|]*100\s*%)[\s|]+((?:-?[\d.,]+[\s|]*)+)/g)){const v=x[1].trim().split(/[\s|]+/).filter(Boolean).map(P);rc+=v[v.length-1];rcN++}
+    if(rcN)o.RC=rc;
     (o.meta=o.meta||{}).cri={ed:pd((t.match(/[ée]dit[ée] le (\d{2}\.\d{2}\.\d{4})/i)||[])[1])};
   }
   if(k==='cet'){

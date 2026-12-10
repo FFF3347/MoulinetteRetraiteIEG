@@ -1,5 +1,8 @@
 # Historique
 
+## 3.2.5 (décembre 2026)
+- Correction import CRI : les repos compensateurs sont désormais **sommés sur toutes les lignes RC** (HS 150 %, 175 %, 200 %, 225 %, heures à 100 %), et non plus sur les 2 premières lignes uniquement.
+
 ## 3.2.4 (décembre 2026)
 - Checklist des documents attendus (C01, relevé de carrière, CRI, CET, MDPH) cochée au fil des imports.
 - Lien « Voir les résultats ↓ » après l'import (bascule aussi en étape « Résultats » sur mobile).
