@@ -115,7 +115,7 @@ details{margin-top:10px}summary{cursor:pointer;font-size:12px;font-weight:700;co
 <label for="RC">Repos compensateurs</label><div class="unit"><input type="number" id="RC" min="0" step="0.01" value="0"><i>h</i></div>
 <label for="CET">CET (total à poser en congé)</label><div class="unit"><input type="number" id="CET" min="0" step="0.01" value="0"><i>h</i></div>
 <label class="chk"><input type="checkbox" id="alsace"> Alsace-Moselle (Vendredi saint et 26 décembre fériés)</label>
-<label class="chk"><input type="checkbox" id="cag"> Estimer les congés annuels générés pendant le CET (2,25 j/mois, logique e-VD, à valider avec ses responsables)</label>
+<label class="chk"><input type="checkbox" id="cag" checked> Estimer les congés annuels générés pendant le CET (2,25 j/mois, logique e-VD, à valider avec ses responsables)</label>
 </details></section>
 </div>
 </aside>
@@ -148,7 +148,7 @@ details{margin-top:10px}summary{cursor:pointer;font-size:12px;font-weight:700;co
 <li><a href="https://www.myelectricnetwork.fr/group/enedis-ma-situation-rh" target="_blank" rel="noopener">myElectricNetwork (Enedis) : Ma situation RH → fiche carrière C01</a></li>
 <li><a href="https://pgi-ssl.edf.fr/gta/OpenhrCore/default.jsp" target="_blank" rel="noopener">GTA : extrait CRI (Mes temps → Situation → Compte rendu individuel)</a></li>
 <li><a href="https://www.myelectricnetwork.fr/group/enedis-ma-situation-rh" target="_blank" rel="noopener">myElectricNetwork (Enedis) : Ma situation RH → compte épargne temps (CET)</a></li></ul>
-<p class="note">À confirmer : barème handicap, règles CET de votre entreprise, accord handicap Enedis, prise en compte de vos trimestres enfants (décret 2026-700). PLFSS 2027 en cours d’examen. Version 3.2.8 : import automatique des PDF, valeurs à vérifier.</p></div>
+<p class="note">À confirmer : barème handicap, règles CET de votre entreprise, accord handicap Enedis, prise en compte de vos trimestres enfants (décret 2026-700). PLFSS 2027 en cours d’examen. Version 3.2.9 : import automatique des PDF, valeurs à vérifier.</p></div>
 </div></main></div>
 <div id="dossier"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -219,7 +219,7 @@ function fer(y){const E=easter(y),ad=n=>new Date(E.getFullYear(),E.getMonth(),E.
   return d=>s.has(K(d))}
 const wd=d=>d.getDay()%6!==0&&!fer(d.getFullYear())(d);
 const PIV=[0,2,4,6,8,10,12,13,14,15,16,17,18],bj=m=>m>=12?18:m<1?0:PIV[m];
-const META={version:'3.2.8',regles:'décembre 2026 (courrier CNIEG du 08/12/2026)'};
+const META={version:'3.2.9',regles:'décembre 2026 (courrier CNIEG du 08/12/2026)'};
 const DOCS={};
 const MOIS={janvier:0,'février':1,fevrier:1,mars:2,avril:3,mai:4,juin:5,juillet:6,'août':7,aout:7,septembre:8,octobre:9,novembre:10,'décembre':11,decembre:11};
 const pd=s=>{const m=String(s||'').match(/(\d{2})[\/.\-](\d{2})[\/.\-](\d{4})/);return m?new Date(+m[3],+m[2]-1,+m[1]):null};

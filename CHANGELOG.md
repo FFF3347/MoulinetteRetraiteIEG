@@ -1,5 +1,8 @@
 # Historique
 
+## 3.2.9 (décembre 2026)
+- Case « Estimer les congés annuels générés pendant le CET (2,25 j/mois) » cochée par défaut.
+
 ## 3.2.8 (décembre 2026)
 - Unité « h » affichée dans les champs extraits du CRI (congés annuels, ancienneté, RTT, repos compensateurs, CET).
 
