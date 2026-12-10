@@ -47,6 +47,7 @@ small{color:var(--mute)}.big{font-size:16px;font-weight:800}
 details{margin-top:10px}summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.5px}summary:hover{color:var(--primary)}
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .mnav{display:none}
+.unit{position:relative}.unit input{padding-right:30px}.unit i{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:12px;font-weight:700;font-style:normal;pointer-events:none}
 .q{display:inline-flex;width:15px;height:15px;border-radius:50%;background:var(--bg);border:1px solid var(--line);color:var(--mute);font-size:10px;font-weight:800;align-items:center;justify-content:center;cursor:help;vertical-align:-2px;margin-right:5px}
 .msg summary.st{font-size:15px;font-weight:800;color:var(--primary);margin:0 0 8px;text-transform:none;letter-spacing:0}
 @media (max-width:820px){.app{display:block}aside{box-shadow:none;border-right:0;border-bottom:1px solid var(--line)}.grid4{grid-template-columns:repeat(2,1fr)}.mnav{display:flex;gap:6px;flex-wrap:wrap}.mnav button.on{border-color:var(--primary);color:var(--primary)}body[data-step="s1"] #s2{display:none}body[data-step="s2"] #s1{display:none}body[data-step="s3"] #s1,body[data-step="s3"] #s2{display:none}body:not([data-step="s3"]) main{display:none}}
@@ -108,11 +109,11 @@ details{margin-top:10px}summary{cursor:pointer;font-size:12px;font-weight:700;co
 <details id="cetDet"><summary id="cetSum">Non renseigné</summary>
 <div class="row"><div><label for="hc">Heures par jour (congés)</label><input type="number" id="hc" value="7" step="0.01"></div><div><label for="hh">Heures par jour (CET)</label><input type="number" id="hh" value="7" step="0.01"></div></div>
 <p class="note"><span class="q" title="e-VD convertit tout à 7 h par jour (35 h ÷ 5), la GTA étant paramétrée en 5×7 pendant la période. Adaptez si votre temps de travail diffère.">?</span> Heures/jour : 7 h par défaut (logique e-VD).</p><label for="dsol">Date des soldes (extraction GTA)</label><input type="date" id="dsol">
-<label for="CA">Congés annuels</label><input type="number" id="CA" min="0" step="0.01" value="0">
-<label for="ANC">Congés d’ancienneté</label><input type="number" id="ANC" min="0" step="0.01" value="0">
-<label for="RTT">Réduction horaire due (RTT)</label><input type="number" id="RTT" min="0" step="0.01" value="0">
-<label for="RC">Repos compensateurs</label><input type="number" id="RC" min="0" step="0.01" value="0">
-<label for="CET">CET (total à poser en congé)</label><input type="number" id="CET" min="0" step="0.01" value="0">
+<label for="CA">Congés annuels</label><div class="unit"><input type="number" id="CA" min="0" step="0.01" value="0"><i>h</i></div>
+<label for="ANC">Congés d’ancienneté</label><div class="unit"><input type="number" id="ANC" min="0" step="0.01" value="0"><i>h</i></div>
+<label for="RTT">Réduction horaire due (RTT)</label><div class="unit"><input type="number" id="RTT" min="0" step="0.01" value="0"><i>h</i></div>
+<label for="RC">Repos compensateurs</label><div class="unit"><input type="number" id="RC" min="0" step="0.01" value="0"><i>h</i></div>
+<label for="CET">CET (total à poser en congé)</label><div class="unit"><input type="number" id="CET" min="0" step="0.01" value="0"><i>h</i></div>
 <label class="chk"><input type="checkbox" id="alsace"> Alsace-Moselle (Vendredi saint et 26 décembre fériés)</label>
 <label class="chk"><input type="checkbox" id="cag"> Estimer les congés annuels générés pendant le CET (2,25 j/mois, logique e-VD, à valider avec ses responsables)</label>
 </details></section>
@@ -147,7 +148,7 @@ details{margin-top:10px}summary{cursor:pointer;font-size:12px;font-weight:700;co
 <li><a href="https://www.myelectricnetwork.fr/group/enedis-ma-situation-rh" target="_blank" rel="noopener">myElectricNetwork (Enedis) : Ma situation RH → fiche carrière C01</a></li>
 <li><a href="https://pgi-ssl.edf.fr/gta/OpenhrCore/default.jsp" target="_blank" rel="noopener">GTA : extrait CRI (Mes temps → Situation → Compte rendu individuel)</a></li>
 <li><a href="https://www.myelectricnetwork.fr/group/enedis-ma-situation-rh" target="_blank" rel="noopener">myElectricNetwork (Enedis) : Ma situation RH → compte épargne temps (CET)</a></li></ul>
-<p class="note">À confirmer : barème handicap, règles CET de votre entreprise, accord handicap Enedis, prise en compte de vos trimestres enfants (décret 2026-700). PLFSS 2027 en cours d’examen. Version 3.2.7 : import automatique des PDF, valeurs à vérifier.</p></div>
+<p class="note">À confirmer : barème handicap, règles CET de votre entreprise, accord handicap Enedis, prise en compte de vos trimestres enfants (décret 2026-700). PLFSS 2027 en cours d’examen. Version 3.2.8 : import automatique des PDF, valeurs à vérifier.</p></div>
 </div></main></div>
 <div id="dossier"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -218,7 +219,7 @@ function fer(y){const E=easter(y),ad=n=>new Date(E.getFullYear(),E.getMonth(),E.
   return d=>s.has(K(d))}
 const wd=d=>d.getDay()%6!==0&&!fer(d.getFullYear())(d);
 const PIV=[0,2,4,6,8,10,12,13,14,15,16,17,18],bj=m=>m>=12?18:m<1?0:PIV[m];
-const META={version:'3.2.7',regles:'décembre 2026 (courrier CNIEG du 08/12/2026)'};
+const META={version:'3.2.8',regles:'décembre 2026 (courrier CNIEG du 08/12/2026)'};
 const DOCS={};
 const MOIS={janvier:0,'février':1,fevrier:1,mars:2,avril:3,mai:4,juin:5,juillet:6,'août':7,aout:7,septembre:8,octobre:9,novembre:10,'décembre':11,decembre:11};
 const pd=s=>{const m=String(s||'').match(/(\d{2})[\/.\-](\d{2})[\/.\-](\d{4})/);return m?new Date(+m[3],+m[2]-1,+m[1]):null};
