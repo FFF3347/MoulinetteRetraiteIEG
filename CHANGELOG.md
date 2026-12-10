@@ -1,5 +1,8 @@
 # Historique
 
+## 3.2.6 (décembre 2026)
+- Import CRI : somme des RC rendue exhaustive — **toute ligne commençant par « RC »** du tableau Soldes RC est prise en compte (nombre de lignes illimité), et non plus une liste fixe de codes.
+
 ## 3.2.5 (décembre 2026)
 - Correction import CRI : les repos compensateurs sont désormais **sommés sur toutes les lignes RC** (HS 150 %, 175 %, 200 %, 225 %, heures à 100 %), et non plus sur les 2 premières lignes uniquement.
 
