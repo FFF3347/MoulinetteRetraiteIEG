@@ -1,5 +1,11 @@
 # Historique
 
+## 3.2.3 (décembre 2026)
+- UX mobile : navigation par étapes (1 · Documents → 2 · Profil → 3 · Résultats), résultats accessibles en un appui.
+- Bouton de bascule clair/sombre (le thème système reste suivi par défaut).
+- Simulateur de scénarios repliable, rouvert automatiquement s'il est utilisé.
+- Longues notes remplacées par des bulles « ? » (texte complet au survol).
+
 ## 3.2.2 (décembre 2026)
 - UX : carte « Date de départ retenue » en tête des résultats (voie la plus précoce, âge atteint).
 - Champs avancés repliés par défaut (bonifications, trimestres avant 16–21 ans en ligne compacte, enfants, handicap, congés/CET avec résumé dynamique).
