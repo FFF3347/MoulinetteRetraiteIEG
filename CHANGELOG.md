@@ -1,5 +1,8 @@
 # Historique
 
+## 3.2.7 (décembre 2026)
+- Import CRI : correction régression RC (le texte pdf.js étant une seule ligne, la lecture « par ligne » prenait le dernier nombre de la page). Les lignes RC (libellés « RC HS xx% », « RC heures à xx% », nombre illimité) sont à nouveau sommées correctement, en sommant la dernière valeur de chaque ligne ; testé sur le CRI réel (315,19 h) en extraction pdf.js et OCR.
+
 ## 3.2.6 (décembre 2026)
 - Import CRI : somme des RC rendue exhaustive — **toute ligne commençant par « RC »** du tableau Soldes RC est prise en compte (nombre de lignes illimité), et non plus une liste fixe de codes.
 
