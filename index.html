@@ -148,11 +148,9 @@ details{margin-top:10px}summary{cursor:pointer;font-size:12px;font-weight:700;co
 <li><a href="https://www.myelectricnetwork.fr/group/enedis-ma-situation-rh" target="_blank" rel="noopener">myElectricNetwork (Enedis) : Ma situation RH → fiche carrière C01</a></li>
 <li><a href="https://pgi-ssl.edf.fr/gta/OpenhrCore/default.jsp" target="_blank" rel="noopener">GTA : extrait CRI (Mes temps → Situation → Compte rendu individuel)</a></li>
 <li><a href="https://www.myelectricnetwork.fr/group/enedis-ma-situation-rh" target="_blank" rel="noopener">myElectricNetwork (Enedis) : Ma situation RH → compte épargne temps (CET)</a></li></ul>
-<p class="note">À confirmer : barème handicap, règles CET de votre entreprise, accord handicap Enedis, prise en compte de vos trimestres enfants (décret 2026-700). PLFSS 2027 en cours d’examen. Version 3.2.9 : import automatique des PDF, valeurs à vérifier.</p></div>
+<p class="note">À confirmer : barème handicap, règles CET de votre entreprise, accord handicap Enedis, prise en compte de vos trimestres enfants (décret 2026-700). PLFSS 2027 en cours d’examen. Version 3.3.0 : import automatique des PDF (bibliothèques chargées à la demande), valeurs à vérifier.</p></div>
 </div></main></div>
 <div id="dossier"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.0.3/tesseract.min.js"></script>
 <script>
 const $=i=>document.getElementById(i),N=i=>parseFloat($(i).value)||0,D=s=>s?new Date(s+'T00:00:00'):null;
 const F=d=>d.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
@@ -219,7 +217,7 @@ function fer(y){const E=easter(y),ad=n=>new Date(E.getFullYear(),E.getMonth(),E.
   return d=>s.has(K(d))}
 const wd=d=>d.getDay()%6!==0&&!fer(d.getFullYear())(d);
 const PIV=[0,2,4,6,8,10,12,13,14,15,16,17,18],bj=m=>m>=12?18:m<1?0:PIV[m];
-const META={version:'3.2.9',regles:'décembre 2026 (courrier CNIEG du 08/12/2026)'};
+const META={version:'3.3.0',regles:'décembre 2026 (courrier CNIEG du 08/12/2026)'};
 const DOCS={};
 const MOIS={janvier:0,'février':1,fevrier:1,mars:2,avril:3,mai:4,juin:5,juillet:6,'août':7,aout:7,septembre:8,octobre:9,novembre:10,'décembre':11,decembre:11};
 const pd=s=>{const m=String(s||'').match(/(\d{2})[\/.\-](\d{2})[\/.\-](\d{4})/);return m?new Date(+m[3],+m[2]-1,+m[1]):null};
@@ -348,17 +346,22 @@ function fin(){
 document.addEventListener('input',e=>{if(e.target.id==='dar')e.target.dataset.m='1';if(e.target.classList.contains('ov'))return;if(e.target.id==='dep')$('voie').value='';calc()});
 document.addEventListener('change',e=>{const t=e.target;if(t.classList.contains('ov')){const k=t.id.slice(3),v=parseFloat(t.value.replace(',','.'));if(isNaN(v)||!t.value.trim())delete ov[k];else ov[k]=v;fin()}});
 $('voie').addEventListener('change',e=>{if(e.target.value){$('dep').value=e.target.value;fin()}});
-if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 const TY={c01:'Fiche carrière C01',rel:'Relevé de carrière retraite',cri:'Extrait GTA CRI',cet:'Relevé CET',mdph:'Notification MDPH'};
 const P=s=>parseFloat(String(s).replace(/\s/g,'').replace(/\.(?=\d{3}\b)/g,'').replace(',','.'));
 const D2=s=>{const[a,b,c]=s.split(/[-\/]/);return new Date(+c,b-1,+a)};
 const typ=t=>/Fiche C01|D[ée]roulement de carri[èe]re/i.test(t)?'c01':/Compte rendu individuel|l[ée]ments variables de temps/i.test(t)?'cri':/Votre situation au/i.test(t)&&/[ÉE]PARGNE\s+TEMPS/i.test(t)?'cet':/Relev[ée] de carri[èe]re/i.test(t)?'rel':/MDPH|CDAPH|Maison D[ée]partementale/i.test(t)?'mdph':'?';
 function ocr(n,p,t){const o=$('ocr');if(!n){o.hidden=true;return}o.hidden=false;$('ocrf').textContent='« '+n+' » — page '+p+' / '+t}
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('échec chargement '+src));document.head.appendChild(s)})}
+let pdfP=null,tessP=null,alertHS=false;
+const needPdf=()=>{if(window.pdfjsLib)return Promise.resolve();if(!pdfP)pdfP=loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js').then(()=>{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'});return pdfP};
+const needTess=()=>{if(window.Tesseract)return Promise.resolve();if(!tessP)tessP=loadScript('https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.0.3/tesseract.min.js');return tessP};
+function warnOffline(){if(alertHS)return;alertHS=true;const a=document.createElement('p');a.className='alert';a.textContent='Bibliothèques PDF/OCR indisponibles (connexion internet requise) : l’import automatique est désactivé, la saisie manuelle reste possible.';document.querySelector('aside section').appendChild(a)}
 async function lire(f,st){
+  try{await needPdf()}catch(e){warnOffline();throw new Error('bibliothèque PDF indisponible (connexion requise)')}
   const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;let t='';
   for(let p=1;p<=pdf.numPages;p++){const c=await(await pdf.getPage(p)).getTextContent();t+=c.items.map(i=>i.str).join(' ')+'\n'}
   if(t.replace(/\s/g,'').length>150)return{t,ocr:false};
-  if(typeof Tesseract==='undefined')throw new Error('scan : OCR indisponible (connexion requise)');
+  try{await needTess()}catch(e){warnOffline();throw new Error('scan : OCR indisponible (connexion requise)')}
   t='';
   try{for(let p=1;p<=pdf.numPages;p++){st('OCR page '+p+'/'+pdf.numPages+'…');ocr(f.name,p,pdf.numPages);const pg=await pdf.getPage(p),vp=pg.getViewport({scale:2}),cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;t+=(await Tesseract.recognize(cv,'fra')).data.text+'\n'}}finally{ocr()}
   return{t,ocr:true}
@@ -424,7 +427,6 @@ async function imp(fs){
     const li=document.createElement('li');li.innerHTML='<span class="t">PDF</span><span class="n"></span>';const st=s=>li.querySelector('.n').textContent=f.name+' : '+s;ul.appendChild(li);st('lecture…');
     try{
       if(!/\.pdf$/i.test(f.name))throw new Error('PDF uniquement');
-      if(typeof pdfjsLib==='undefined')throw new Error('bibliothèque PDF indisponible (connexion requise)');
       const r=await lire(f,st),t=r.t.replace(/\s+/g,' '),k=typ(t);
       if(k==='?'){st('type non reconnu, à saisir à la main');continue}
       li.querySelector('.t').textContent=TY[k];ext(k,t,o);st(TY[k]+(r.ocr?' (OCR)':'')+(k==='cet'&&o.cetDate?' au '+o.cetDate:'')+' : valeurs lues');
@@ -442,7 +444,6 @@ dz.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefa
 fi.addEventListener('change',()=>{imp([...fi.files]);fi.value=''});
 document.addEventListener('input',e=>e.target.classList&&e.target.classList.remove('auto'));
 $('ver').textContent='Version '+META.version+' · règles vérifiées en '+META.regles;
-window.addEventListener('load',()=>{if(!window.pdfjsLib||!window.Tesseract){const a=document.createElement('p');a.className='alert';a.textContent='Bibliothèques PDF/OCR indisponibles (connexion internet requise) : l’import automatique est désactivé, la saisie manuelle reste possible.';document.querySelector('aside section').appendChild(a)}});
 document.querySelectorAll('.mnav button').forEach(b=>b.addEventListener('click',()=>{document.body.dataset.step=b.dataset.s;document.querySelectorAll('.mnav button').forEach(x=>x.classList.toggle('on',x===b))}));
 $('thb').addEventListener('click',()=>{const r=document.documentElement,d=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=d;$('thb').textContent=d==='dark'?'☀️':'🌙'});
 document.querySelectorAll('.goRes').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.body.dataset.step='s3';document.querySelectorAll('.mnav button').forEach(x=>x.classList.toggle('on',x.dataset.s==='s3'));document.getElementById('hero').scrollIntoView({behavior:'smooth'})}));

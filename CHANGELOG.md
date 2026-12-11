@@ -1,5 +1,8 @@
 # Historique
 
+## 3.3.0 (décembre 2026)
+- Performance : pdf.js et Tesseract ne sont plus chargés au chargement de la page mais à la demande (premier import PDF, OCR uniquement pour un scan). L'alerte « hors connexion » s'affiche désormais en cas d'échec de chargement.
+
 ## 3.2.9 (décembre 2026)
 - Case « Estimer les congés annuels générés pendant le CET (2,25 j/mois) » cochée par défaut.
 
