@@ -1,1 +1,87 @@
-# MoulinetteRetraiteIEG
+<p align="center"><img src="assets/banner.svg" alt="Moulinette retraite IEG" width="100%"></p>
+
+<h1 align="center">Moulinette retraite IEG</h1>
+
+<p align="center">
+  <a href="https://fff3347.github.io/MoulinetteRetraiteIEG/"><img src="https://img.shields.io/badge/GitHub%20Pages-en%20ligne-brightgreen" alt="Page en ligne"></a>
+  <img src="https://img.shields.io/badge/version-3.3.0-blue" alt="Version 3.3.0">
+  <img src="https://img.shields.io/badge/100%25-client--side-047857" alt="100% côté client">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-CC--BY--NC--4.0-orange" alt="Licence CC BY-NC 4.0"></a>
+</p>
+
+Outil HTML autonome pour estimer les conditions et la date de départ à la retraite d'un agent des IEG (Industries Électriques et Gazières), à partir de ses propres documents. **Outil non officiel : seule la CNIEG fait foi.**
+
+## 🚀 Démarrage rapide
+
+👉 **[Ouvrir la moulinette en ligne](https://fff3347.github.io/MoulinetteRetraiteIEG/)** — aucune installation, ou ouvrez simplement `index.html` hors ligne.
+
+1. Glissez vos PDF (C01, relevé de carrière, CRI, CET, MDPH) : les champs se remplissent automatiquement (bordure verte = à vérifier).
+2. Complétez le profil si besoin.
+3. Lisez la **date de départ retenue** en tête de résultats, explorez les voies et testez le **simulateur de scénarios**.
+
+## 🧭 Comment ça marche
+
+<p align="center"><img src="docs/architecture.svg" alt="Schéma de fonctionnement" width="100%"></p>
+
+Tout est calculé dans votre navigateur : rien n'est envoyé ni enregistré.
+
+## ✨ Ce que fait l'outil
+- Lit des PDF (glisser-déposer, détection automatique du type, OCR pour les scans) et remplit les champs.
+- Calcule la date de départ en inactivité (1er du mois) pour chaque voie : âge légal, carrière longue (barème CNIEG), services actifs, handicap, avec la marge en trimestres — et retient la date la plus précoce (dispositif le plus favorable CNIEG).
+- Trace la courbe du NR (toutes les C01 enchaînées) avec une projection linéaire à 60, 62 et 64 ans.
+- Calcule la date d'envoi de la demande de mise en inactivité et le bonus pré-retraite, détaille les jours avant le départ (CET, congés, RTT, repos compensateurs), et fournit les valeurs à reporter dans e-VD.
+- Propose un **simulateur de scénarios** (poste en service actif à 100 %/50 %, handicap, trimestres enfants), des contrôles de cohérence entre documents et un dossier A4 exportable (sans nom ni numéro de sécurité sociale).
+
+## 📄 Documents attendus (PDF)
+| Document | Où le trouver |
+|---|---|
+| **Fiche C01** (une par contrat : AA, AB, AC…) | myElectricNetwork (Enedis) : [Ma situation RH → Consulter ma fiche carrière (C01)](https://www.myelectricnetwork.fr/group/enedis-ma-situation-rh) |
+| **Relevé de carrière tous régimes** | [Info Retraite](https://www.info-retraite.fr/portail-info/home.html) |
+| **Extrait GTA / CRI** | [GTA](https://pgi-ssl.edf.fr/gta/OpenhrCore/default.jsp) → onglet « Mes temps » → **Situation** → imprimer le **Compte rendu individuel** |
+| **Relevé CET** | myElectricNetwork (Enedis) : [Ma situation RH → Consulter mon compte épargne temps (CET)](https://www.myelectricnetwork.fr/group/enedis-ma-situation-rh) |
+| **Notification MDPH** (facultatif, voie handicap) | document personnel |
+
+## 📦 Contenu du dépôt
+- `index.html` : l'outil (un seul fichier, règles intégrées ; bibliothèques PDF/OCR chargées à la demande depuis cdnjs).
+- `data/rules.json` : documentation des règles utilisées, avec sources et indicateur de vérification. **Non lu par l'outil**, il sert de référence lors des mises à jour.
+- `data/modele-donnees.json` : modèle de données normalisé (valeurs fictives).
+- `docs/architecture.svg` : schéma de fonctionnement.
+- `CHANGELOG.md` : historique des versions.
+
+## ❓ FAQ
+
+**L'outil est-il officiel ?** Non. Seule la CNIEG fait foi ; toutes les estimations sont indicatives.
+
+**Mes documents sont-ils envoyés quelque part ?** Non. Tout est lu et calculé dans votre navigateur ; rien n'est envoyé ni enregistré. Seules les bibliothèques techniques (pdf.js, Tesseract) sont chargées depuis internet, à la demande.
+
+**Que signifient les bordures vertes ?** Ce sont les champs remplis automatiquement à partir de vos PDF : vérifiez-les avant de vous fier aux résultats.
+
+**Quels documents importer ?** Voir le tableau « Documents attendus » ci-dessus. La checklist sous la zone de dépôt vous indique lesquels sont déjà reconnus.
+
+**Pourquoi le total des repos compensateurs (RC) change selon les CRI ?** Le CRI peut comporter plusieurs lignes RC (HS 150 %, 175 %, 200 %, 225 %…). La moulinette somme **toutes** les lignes du tableau « Soldes RC ».
+
+**En quoi diffère-t-elle d'e-VD ?** e-VD ne propose pas de simulateur de scénarios : ici, vous comparez votre situation à une hypothèse (poste en service actif, handicap, trimestres enfants) et voyez immédiatement l'impact sur la date de départ.
+
+**« Exporter le dossier » ou « Imprimer » ?** « Imprimer » imprime la page écran ; « Exporter le dossier » génère un dossier A4 propre, complet et anonymisé (sans nom ni n° de sécurité sociale), imprimable ou enregistrable en PDF.
+
+**Puis-je l'utiliser hors ligne ?** Oui : ouvrez `index.html` localement. L'import PDF/OCR nécessite toutefois une connexion (chargement des bibliothèques).
+
+**Le barème handicap est-il intégré ?** Oui : le simulateur pré-remplit les trimestres cotisés requis selon l'âge visé (formule A−(61+10×(âge−55)), circulaire CNIEG 2024/13, à compter du 01/01/2025) ; la valeur reste modifiable.
+
+**Comment signaler un bug ou une incohérence ?** Via les *Issues* de ce dépôt, en précisant la voie de départ concernée et les documents utilisés (anonymisés).
+
+## ⚠️ Limites connues
+Durée cotisée en situation de handicap non connue du relevé (le barème CNIEG est pré-rempli dans le simulateur, circ. 2024/13) ; prise en compte des bonifications de services actifs dans la durée cotisée et des trimestres enfants (décret n° 2026-700) à confirmer auprès de la CNIEG ; règles CET et bonus pré-retraite issues de documents internes, à valider avec les RH ; pas de calcul du montant de la pension ni de la décote.
+
+## 🔒 Confidentialité
+Tout est calculé dans le navigateur : **rien n'est envoyé ni enregistré** (hors chargement à la demande des bibliothèques depuis cdnjs). Ne saisissez ni nom ni numéro de sécurité sociale. Ne déposez jamais de documents personnels dans ce dépôt (voir `.gitignore`) ; les captures et exemples doivent être anonymisés.
+
+## 📚 Sources officielles (cliquables)
+- **CNIEG** : [âge légal](https://www.cnieg.fr/accueil/information/reforme-retraite/reforme-age-depart.html) · [carrière longue](https://www.cnieg.fr/accueil/actif/age-depart/depart-anticipe-carriere-longue.html) · [services actifs](https://www.cnieg.fr/accueil/actif/age-depart/depart-anticipe-service-actif.html) · [durée d'assurance requise](https://www.cnieg.fr/accueil/information/reforme-retraite/reforme-montant-retraite.html) · [ouverture du droit](https://www.cnieg.fr/accueil/reglementation/particulier/droit-retraite/ouverture-droit.html) · [handicap](https://www.cnieg.fr/accueil/reglementation/particulier/droit-retraite/ouverture-droit/depart-anticipe-lie-handicap.html) · [circulaire 2024/13 (PDF)](https://www.cnieg.fr/files/live/sites/portail/files/documents/Juridique/circulaire2024/J-Circulaire2024_13_Depart_salarie_situation_handicap.pdf) ([copie locale](docs/sources/circulaire-2024-13-depart-handicap.pdf)) · [tableau cotisée handicap](https://www.cnieg.fr/accueil/reglementation/particulier/droit-retraite/ouverture-droit/depart-anticipe-lie-handicap/tabeau-duree-assurance-handicap.html) · [actualités](https://www.cnieg.fr/accueil/actualites.html)
+- **Légifrance** : [statut national du personnel des IEG](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000689892) · [décret n° 2026-700 (trimestres enfants, effet 01/09/2026)](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054569123)
+- **Info Retraite** : [relevé de carrière tous régimes](https://www.info-retraite.fr/portail-info/home.html)
+- **Service-public** : [actualité bonifications enfants 2026](https://www.service-public.gouv.fr/particuliers/actualites/A19025)
+- **SGE des IEG** : [accords de branche](https://sgeieg.fr/) (site temporairement en maintenance au 10/12/2026)
+
+## 📜 Licence
+[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) — partage autorisé avec attribution, **usage non commercial uniquement** (texte intégral dans [LICENSE](LICENSE)). © 2026 FFF3347.

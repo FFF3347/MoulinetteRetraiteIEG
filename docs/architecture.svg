@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360" role="img" aria-label="Architecture de la moulinette">
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#047857"/>
+    </marker>
+    <style>
+      .box{fill:#fff;stroke:#047857;stroke-width:2;rx:12}
+      .t{font:700 17px 'Segoe UI',Arial,sans-serif;fill:#047857}
+      .s{font:400 13px 'Segoe UI',Arial,sans-serif;fill:#5b6a7d}
+      .arrow{stroke:#047857;stroke-width:2;fill:none;marker-end:url(#a)}
+    </style>
+  </defs>
+  <rect width="1100" height="360" fill="#f4f7fb" rx="16"/>
+  <text x="550" y="42" text-anchor="middle" class="t" font-size="20">Fonctionnement — tout se passe dans le navigateur</text>
+
+  <rect x="30" y="90" width="180" height="90" class="box"/>
+  <text x="120" y="128" text-anchor="middle" class="t">📄 Vos PDF</text>
+  <text x="120" y="152" text-anchor="middle" class="s">C01 · relevé · CRI · CET · MDPH</text>
+  <line x1="210" y1="135" x2="250" y2="135" class="arrow"/>
+
+  <rect x="255" y="90" width="180" height="90" class="box"/>
+  <text x="345" y="128" text-anchor="middle" class="t">🔍 Extraction locale</text>
+  <text x="345" y="152" text-anchor="middle" class="s">pdf.js · OCR Tesseract si scan</text>
+  <line x1="435" y1="135" x2="475" y2="135" class="arrow"/>
+
+  <rect x="480" y="90" width="180" height="90" class="box"/>
+  <text x="570" y="128" text-anchor="middle" class="t">📐 Règles IEG</text>
+  <text x="570" y="152" text-anchor="middle" class="s">CNIEG, sources vérifiées</text>
+  <line x1="660" y1="135" x2="700" y2="135" class="arrow"/>
+
+  <rect x="705" y="90" width="180" height="90" class="box"/>
+  <text x="795" y="128" text-anchor="middle" class="t">🧮 Calcul</text>
+  <text x="795" y="152" text-anchor="middle" class="s">voies, NR, simulateur, CET</text>
+  <line x1="885" y1="135" x2="925" y2="135" class="arrow"/>
+
+  <rect x="930" y="90" width="140" height="90" class="box"/>
+  <text x="1000" y="128" text-anchor="middle" class="t">📋 Résultat</text>
+  <text x="1000" y="152" text-anchor="middle" class="s">date retenue + dossier A4</text>
+
+  <rect x="30" y="230" width="1040" height="90" fill="#e8f5ee" stroke="#78be20" stroke-width="2" rx="12"/>
+  <text x="550" y="268" text-anchor="middle" class="t">🔒 Confidentialité</text>
+  <text x="550" y="296" text-anchor="middle" class="s">Aucun envoi réseau (hors chargement des bibliothèques à la demande) · aucun stockage · ni nom ni n° de sécurité sociale · .gitignore protecteur</text>
+</svg>
