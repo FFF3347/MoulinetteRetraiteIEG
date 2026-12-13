@@ -1,5 +1,9 @@
 # Historique
 
+## 3.3.5 (décembre 2026)
+- Import du relevé de carrière : extraction auto des majorations/bonifications enfants (plafonnées à 2, décret 2026-700) dans le champ « trimestres enfants réputés cotisés » ; alerte de cohérence si aucune ligne enfants trouvée (souvent absente du relevé avant liquidation).
+
+
 ## 3.3.4 (décembre 2026)
 - Champ « trimestres enfants réputés cotisés (0 à 2) » : bulle d'aide indiquant où lire la valeur (relevé de carrière, majoration/bonification enfants, plafond 2 trim., décret 2026-700) + entrée FAQ.
 
