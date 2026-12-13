@@ -1,5 +1,9 @@
 # Historique
 
+## 3.3.4 (décembre 2026)
+- Champ « trimestres enfants réputés cotisés (0 à 2) » : bulle d'aide indiquant où lire la valeur (relevé de carrière, majoration/bonification enfants, plafond 2 trim., décret 2026-700) + entrée FAQ.
+
+
 ## 3.3.3 (décembre 2026)
 - Backups locaux des PDF cités (circulaires CNIEG 2024/10, 2024/11, 2024/13) dans `docs/sources/` avec liens « copie locale » dans l'outil, le dossier exporté et le README ; exception `!docs/sources/*.pdf` au .gitignore.
 

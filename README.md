@@ -66,6 +66,8 @@ Tout est calculé dans votre navigateur : rien n'est envoyé ni enregistré.
 
 **Puis-je l'utiliser hors ligne ?** Oui : ouvrez `index.html` localement. L'import PDF/OCR nécessite toutefois une connexion (chargement des bibliothèques).
 
+**Comment connaître la valeur 0/1/2 des trimestres enfants réputés cotisés ?** Sur votre relevé de carrière (info-retraite.fr), ligne « majoration / bonification pour enfants » : retenir **au plus 2 trimestres** (décret n° 2026-700, effet au 01/09/2026, application automatique). La date de naissance de l'enfant ne compte pas ici.
+
 **Le barème handicap est-il intégré ?** Oui : le simulateur pré-remplit les trimestres cotisés requis selon l'âge visé (formule A−(61+10×(âge−55)), circulaire CNIEG 2024/13, à compter du 01/01/2025) ; la valeur reste modifiable.
 
 **Comment signaler un bug ou une incohérence ?** Via les *Issues* de ce dépôt, en précisant la voie de départ concernée et les documents utilisés (anonymisés).

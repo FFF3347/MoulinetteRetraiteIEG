@@ -93,7 +93,7 @@ details{margin-top:10px}summary{cursor:pointer;font-size:12px;font-weight:700;co
 <div><label for="t20">20 ans</label><input type="number" id="t20" min="0" step="1" value="0"></div>
 <div><label for="t21">21 ans</label><input type="number" id="t21" min="0" step="1" value="0"></div>
 </div>
-<label for="enf">Trimestres enfants réputés cotisés (carrière longue, 0 à 2)</label><input type="number" id="enf" min="0" max="2" step="1" value="0">
+<label for="enf">Trimestres enfants réputés cotisés (carrière longue, 0 à 2) <span class="q" title="À lire sur votre relevé de carrière (info-retraite.fr), ligne « majoration / bonification pour enfants » : retenir au plus 2 trimestres (décret n° 2026-700, effet au 01/09/2026). Application automatique, aucune démarche. La date de naissance de l’enfant ne compte pas ici.">?</span></label><input type="number" id="enf" min="0" max="2" step="1" value="0">
 <label class="chk"><input type="checkbox" id="bonOK" checked> Simulateur : compter les bonifications de services actifs dans la durée cotisée (le tableau des voies affiche les deux cas)</label>
 </details>
 <p class="note"><span class="q" title="Relevé à télécharger sur info-retraite.fr. 4 trimestres maximum par année civile. Durée requise renseignée automatiquement selon la génération (CNIEG), modifiable. Trimestres enfants : décret 2026-700, à confirmer pour votre cas.">?</span> Relevé sur info-retraite.fr ; durée requise auto (CNIEG).</p></section>
@@ -154,7 +154,7 @@ details{margin-top:10px}summary{cursor:pointer;font-size:12px;font-weight:700;co
 <li><a href="https://www.cnieg.fr/files/live/sites/portail/files/documents/Juridique/circulaire2024/J-Circulaire2024_10_Depart_ant_trois_enfants.pdf" target="_blank" rel="noopener">CNIEG : circulaire 2024/10 (départ anticipé, 3 enfants et +)</a> — <a href="docs/sources/circulaire-2024-10-trois-enfants.pdf" target="_blank" rel="noopener">copie locale</a></li>
 <li><a href="https://www.cnieg.fr/files/live/sites/portail/files/documents/Juridique/circulaire2024/J-Circulaire2024_11_Depart_ant_un_deux_enfants.pdf" target="_blank" rel="noopener">CNIEG : circulaire 2024/11 (départ anticipé, 1 ou 2 enfants)</a> — <a href="docs/sources/circulaire-2024-11-un-deux-enfants.pdf" target="_blank" rel="noopener">copie locale</a></li>
 <li><a href="https://www.service-public.gouv.fr/particuliers/actualites/A19025" target="_blank" rel="noopener">Service-public : actualité bonifications enfants (décrets 2026-699/700)</a></li></ul>
-<p class="note">À confirmer : règles CET de votre entreprise, accord handicap Enedis, prise en compte de vos trimestres enfants (décret 2026-700). PLFSS 2027 en cours d’examen. Version 3.3.3 : import automatique des PDF (bibliothèques chargées à la demande), valeurs à vérifier.</p></div>
+<p class="note">À confirmer : règles CET de votre entreprise, accord handicap Enedis, prise en compte de vos trimestres enfants (décret 2026-700). PLFSS 2027 en cours d’examen. Version 3.3.4 : import automatique des PDF (bibliothèques chargées à la demande), valeurs à vérifier.</p></div>
 </div></main></div>
 <div id="dossier"></div>
 <script>
@@ -224,7 +224,7 @@ function fer(y){const E=easter(y),ad=n=>new Date(E.getFullYear(),E.getMonth(),E.
   return d=>s.has(K(d))}
 const wd=d=>d.getDay()%6!==0&&!fer(d.getFullYear())(d);
 const PIV=[0,2,4,6,8,10,12,13,14,15,16,17,18],bj=m=>m>=12?18:m<1?0:PIV[m];
-const META={version:'3.3.3',regles:'décembre 2026 (courrier CNIEG du 08/12/2026, circ. 2024/13, décret 2026-700)'};
+const META={version:'3.3.4',regles:'décembre 2026 (courrier CNIEG du 08/12/2026, circ. 2024/13, décret 2026-700)'};
 const DOCS={};
 const MOIS={janvier:0,'février':1,fevrier:1,mars:2,avril:3,mai:4,juin:5,juillet:6,'août':7,aout:7,septembre:8,octobre:9,novembre:10,'décembre':11,decembre:11};
 const pd=s=>{const m=String(s||'').match(/(\d{2})[\/.\-](\d{2})[\/.\-](\d{4})/);return m?new Date(+m[3],+m[2]-1,+m[1]):null};
