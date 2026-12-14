@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://fff3347.github.io/MoulinetteRetraiteIEG/"><img src="https://img.shields.io/badge/GitHub%20Pages-en%20ligne-brightgreen" alt="Page en ligne"></a>
-  <img src="https://img.shields.io/badge/version-3.3.0-blue" alt="Version 3.3.0">
+  <img src="https://img.shields.io/badge/version-3.3.5-blue" alt="Version 3.3.5">
   <img src="https://img.shields.io/badge/100%25-client--side-047857" alt="100% côté client">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-CC--BY--NC--4.0-orange" alt="Licence CC BY-NC 4.0"></a>
 </p>
@@ -26,7 +26,8 @@ Outil HTML autonome pour estimer les conditions et la date de départ à la retr
 Tout est calculé dans votre navigateur : rien n'est envoyé ni enregistré.
 
 ## ✨ Ce que fait l'outil
-- Lit des PDF (glisser-déposer, détection automatique du type, OCR pour les scans) et remplit les champs.
+- Lit des PDF (glisser-déposer, détection automatique du type, OCR pour les scans, bibliothèques chargées à la demande) et remplit les champs : trimestres, bonifications, **trimestres enfants réputés cotisés extraits du relevé (plafond 2, décret 2026-700)**, **repos compensateurs sommés sur toutes les lignes RC du CRI**, soldes congés/CET.
+- Barème handicap **pré-rempli** dans le simulateur selon l'âge visé (circulaire CNIEG 2024/13 : cotisée = A − (61 + 10×(âge−55))).
 - Calcule la date de départ en inactivité (1er du mois) pour chaque voie : âge légal, carrière longue (barème CNIEG), services actifs, handicap, avec la marge en trimestres — et retient la date la plus précoce (dispositif le plus favorable CNIEG).
 - Trace la courbe du NR (toutes les C01 enchaînées) avec une projection linéaire à 60, 62 et 64 ans.
 - Calcule la date d'envoi de la demande de mise en inactivité et le bonus pré-retraite, détaille les jours avant le départ (CET, congés, RTT, repos compensateurs), et fournit les valeurs à reporter dans e-VD.

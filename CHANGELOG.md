@@ -2,6 +2,7 @@
 
 ## 3.3.5 (décembre 2026)
 - Import du relevé de carrière : extraction auto des majorations/bonifications enfants (plafonnées à 2, décret 2026-700) dans le champ « trimestres enfants réputés cotisés » ; alerte de cohérence si aucune ligne enfants trouvée (souvent absente du relevé avant liquidation).
+- Documentation : badge version à jour (3.3.5), README complété (extraction auto enfants/RC, barème handicap pré-rempli).
 
 
 ## 3.3.4 (décembre 2026)
