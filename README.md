@@ -46,8 +46,10 @@ Tout est calculé dans votre navigateur : rien n'est envoyé ni enregistré.
 - `index.html` : l'outil (un seul fichier, règles intégrées ; bibliothèques PDF/OCR chargées à la demande depuis cdnjs).
 - `data/rules.json` : documentation des règles utilisées, avec sources et indicateur de vérification. **Non lu par l'outil**, il sert de référence lors des mises à jour.
 - `data/modele-donnees.json` : modèle de données normalisé (valeurs fictives).
+- `assets/banner.svg` : bannière du README.
 - `docs/architecture.svg` : schéma de fonctionnement.
-- `CHANGELOG.md` : historique des versions.
+- `docs/sources/` : copies locales des circulaires CNIEG citées (liens « copie locale » dans l'outil et le README).
+- `CHANGELOG.md` : historique des versions (1.0 → 3.3.5).
 
 ## ❓ FAQ
 
@@ -84,7 +86,7 @@ Tout est calculé dans le navigateur : **rien n'est envoyé ni enregistré** (ho
 - **Légifrance** : [statut national du personnel des IEG](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000689892) · [décret n° 2026-700 (trimestres enfants, effet 01/09/2026)](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054569123)
 - **Info Retraite** : [relevé de carrière tous régimes](https://www.info-retraite.fr/portail-info/home.html)
 - **Service-public** : [actualité bonifications enfants 2026](https://www.service-public.gouv.fr/particuliers/actualites/A19025)
-- **SGE des IEG** : [accords de branche](https://sgeieg.fr/) (site temporairement en maintenance au 10/12/2026)
+- **SGE des IEG** : [accords de branche](https://sgeieg.fr/)
 
 ## 📜 Licence
 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) — partage autorisé avec attribution, **usage non commercial uniquement** (texte intégral dans [LICENSE](LICENSE)). © 2026 FFF3347.
