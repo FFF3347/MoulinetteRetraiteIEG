@@ -1,0 +1,12 @@
+Eléments variables de temps Compte rendu individuel Mois de Décembre 2026 édité le 10.12.2026 (fixture fictif)
+Horaire de travail J J J
+HDU Heure due 7.78 7.78 54,46
+Soldes Contingents Soldes RC
+Congés annuels 117,83 117,83 RC HS 150% 135,96 135,96
+Congés d'ancienneté 127,72 127,72 RC HS 175% 51,75 51,75
+Cumul absences avec impact RTT 46,68 46,68 RC HS 200% 25,75 25,75
+Réduction horaire dû 24,94 -7,78 17,16 RC HS 225% 101,73 101,73
+Cumul heures dues théoriques 1442,75 1491,75
+Primes et indemnités Décembre 2026
+T23 Séjour ZHT FORFAIT total (mnt) EUR 43,62
+Y53 Séjour ZHT FORFAIT part S (mnt) EUR 2,83 613

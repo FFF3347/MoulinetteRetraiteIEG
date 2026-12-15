@@ -94,7 +94,13 @@
         ]
       }
     ],
-    "provenance": "releve_retraite"
+    "provenance": "releve_retraite",
+    "trimestres_enfants_reputes_cotises": {
+      "max": 2,
+      "effet": "pensions prenant effet à compter du 01/09/2026",
+      "source": "decret_2026-700",
+      "note": "Majoration/bonification enfants déjà attribuée, plafonnée à 2 ; souvent absente du relevé avant liquidation (saisie manuelle alors)."
+    }
   },
   "temps": {
     "extrait_gta_cri": {

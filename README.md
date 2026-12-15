@@ -4,9 +4,10 @@
 
 <p align="center">
   <a href="https://fff3347.github.io/MoulinetteRetraiteIEG/"><img src="https://img.shields.io/badge/GitHub%20Pages-en%20ligne-brightgreen" alt="Page en ligne"></a>
-  <img src="https://img.shields.io/badge/version-3.3.5-blue" alt="Version 3.3.5">
+  <img src="https://img.shields.io/badge/version-3.3.6-blue" alt="Version 3.3.6">
   <img src="https://img.shields.io/badge/100%25-client--side-047857" alt="100% côté client">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-CC--BY--NC--4.0-orange" alt="Licence CC BY-NC 4.0"></a>
+  <a href="https://github.com/FFF3347/MoulinetteRetraiteIEG/actions/workflows/ci.yml"><img src="https://github.com/FFF3347/MoulinetteRetraiteIEG/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 </p>
 
 Outil HTML autonome pour estimer les conditions et la date de départ à la retraite d'un agent des IEG (Industries Électriques et Gazières), à partir de ses propres documents. **Outil non officiel : seule la CNIEG fait foi.**
@@ -49,7 +50,9 @@ Tout est calculé dans votre navigateur : rien n'est envoyé ni enregistré.
 - `assets/banner.svg` : bannière du README.
 - `docs/architecture.svg` : schéma de fonctionnement.
 - `docs/sources/` : copies locales des circulaires CNIEG citées (liens « copie locale » dans l'outil et le README).
-- `CHANGELOG.md` : historique des versions (1.0 → 3.3.5).
+- `CHANGELOG.md` : historique des versions (1.0 → 3.3.6).
+- `tests/` : tests de non-régression du moteur (`node tests/run-tests.js`) + validation statique (`python3 tests/validate.py`), exécutés en CI (`.github/workflows/ci.yml`).
+- `.github/` : workflow CI + template de bug. `CONTRIBUTING.md` : procédure de contribution (tests obligatoires, confidentialité, bump de version).
 
 ## ❓ FAQ
 

@@ -1,0 +1,22 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Tests du moteur (extraction PDF, barèmes)
+        run: node tests/run-tests.js
+      - name: Syntaxe JS embarquée
+        run: |
+          python3 tests/validate.py
+          node --check /tmp/_app_check.js
+      - name: Validation HTML/JSON/SVG + cohérence
+        run: python3 tests/validate.py

@@ -1,5 +1,11 @@
 # Historique
 
+## 3.3.6 (décembre 2026)
+- Tests de non-régression (`tests/run-tests.js` + fixtures synthétiques) et CI GitHub Actions (validation HTML/JSON/SVG, cohérence des versions, tests moteur).
+- CONTRIBUTING.md + template de bug. Accessibilité : bulles « ? » focusables au clavier. Pied de page : version générée depuis META.
+- Correction extraction CRI : congés annuels/ancienneté/RTT lus même quand seules 2 valeurs figurent sur la ligne (dernier nombre = solde fin de mois) ; regex enfants resserrée (exige « majoration/bonification » avant « enfants »). Vérifié sur CRI et relevé réels.
+
+
 ## 3.3.5 (décembre 2026)
 - Import du relevé de carrière : extraction auto des majorations/bonifications enfants (plafonnées à 2, décret 2026-700) dans le champ « trimestres enfants réputés cotisés » ; alerte de cohérence si aucune ligne enfants trouvée (souvent absente du relevé avant liquidation).
 - Documentation : badge version à jour (3.3.5), README complété (extraction auto enfants/RC, barème handicap pré-rempli).
