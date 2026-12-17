@@ -1,5 +1,9 @@
 # Historique
 
+## 3.3.7 (décembre 2026)
+- Nouvelle page d'accueil `accueil.html` (même charte que le README : bannière, badges, utilité, fonctionnalités, utilisation, confidentialité, sources, FAQ), liée depuis le README et le pied de page de l'outil.
+
+
 ## 3.3.6 (décembre 2026)
 - Tests de non-régression (`tests/run-tests.js` + fixtures synthétiques) et CI GitHub Actions (validation HTML/JSON/SVG, cohérence des versions, tests moteur).
 - CONTRIBUTING.md + template de bug. Accessibilité : bulles « ? » focusables au clavier. Pied de page : version générée depuis META.

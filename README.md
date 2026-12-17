@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://fff3347.github.io/MoulinetteRetraiteIEG/"><img src="https://img.shields.io/badge/GitHub%20Pages-en%20ligne-brightgreen" alt="Page en ligne"></a>
-  <img src="https://img.shields.io/badge/version-3.3.6-blue" alt="Version 3.3.6">
+  <img src="https://img.shields.io/badge/version-3.3.7-blue" alt="Version 3.3.7">
   <img src="https://img.shields.io/badge/100%25-client--side-047857" alt="100% côté client">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-CC--BY--NC--4.0-orange" alt="Licence CC BY-NC 4.0"></a>
   <a href="https://github.com/FFF3347/MoulinetteRetraiteIEG/actions/workflows/ci.yml"><img src="https://github.com/FFF3347/MoulinetteRetraiteIEG/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
@@ -14,7 +14,7 @@ Outil HTML autonome pour estimer les conditions et la date de départ à la retr
 
 ## 🚀 Démarrage rapide
 
-👉 **[Ouvrir la moulinette en ligne](https://fff3347.github.io/MoulinetteRetraiteIEG/)** — aucune installation, ou ouvrez simplement `index.html` hors ligne.
+👉 **[Ouvrir la moulinette en ligne](https://fff3347.github.io/MoulinetteRetraiteIEG/)** · 🏠 **[Page d'accueil du projet](accueil.html)** — aucune installation, ou ouvrez simplement `index.html` hors ligne.
 
 1. Glissez vos PDF (C01, relevé de carrière, CRI, CET, MDPH) : les champs se remplissent automatiquement (bordure verte = à vérifier).
 2. Complétez le profil si besoin.
