@@ -14,7 +14,7 @@ Outil HTML autonome pour estimer les conditions et la date de départ à la retr
 
 ## 🚀 Démarrage rapide
 
-👉 **[Ouvrir la moulinette en ligne](https://fff3347.github.io/MoulinetteRetraiteIEG/)** · 🏠 **[Page d'accueil du projet](accueil.html)** — aucune installation, ou ouvrez simplement `index.html` hors ligne.
+👉 **[Ouvrir la moulinette en ligne](https://fff3347.github.io/MoulinetteRetraiteIEG/)** · 🏠 **[Page d'accueil du projet](accueil.html)** — aucune installation, ou téléchargez le fichier unique `index.html` (bouton « ⬇️ Télécharger l'outil » sur la [page d'accueil](accueil.html)) pour l'utiliser hors ligne.
 
 1. Glissez vos PDF (C01, relevé de carrière, CRI, CET, MDPH) : les champs se remplissent automatiquement (bordure verte = à vérifier).
 2. Complétez le profil si besoin.
