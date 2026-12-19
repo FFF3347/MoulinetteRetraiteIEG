@@ -1,0 +1,1004 @@
+{
+  "meta": {
+    "projet": "Moulinette retraite IEG",
+    "version_analysee": "3.3.6",
+    "commit_reference": "25916a9",
+    "date_analyse": "2026-12-13",
+    "auteur": "Cartographie manuelle + inventaire auto (docs/data-map/inventory.py)",
+    "legende_exploitation": {
+      "vert": "🟢 exploitée (fonctionnellement utilisée)",
+      "orange": "🟠 sous-exploitée (potentiel partiellement utilisé)",
+      "rouge": "🔴 non exploitée (aucun usage fonctionnel identifié)",
+      "violet": "🟣 manquante (absente, à forte valeur ajoutée)",
+      "blanc": "⚪ à qualifier (usage/pertinence à confirmer)"
+    },
+    "marqueur_strategique": "★ = donnée clé / stratégique"
+  },
+  "familles": [
+    {
+      "id": "profil",
+      "nom": "Profil de l'agent",
+      "couleur": "#0ea5e9",
+      "noeuds": [
+        {
+          "id": "nais",
+          "nom": "Date de naissance",
+          "libelle": "Âge légal, générations, DAR",
+          "source": "Saisie + C01 (b) + relevé",
+          "fichier": "index.html#nais",
+          "type": "date ISO",
+          "unite": "-",
+          "valeurs": "1940-2010",
+          "maj": "par saisie/import",
+          "exploitation": "vert",
+          "strategique": true,
+          "consommateurs": [
+            "calc()",
+            "AM()",
+            "lg()",
+            "clAge()",
+            "DARG()"
+          ],
+          "relations": [
+            "-> dar (auto)",
+            "-> toutes les voies"
+          ],
+          "regles": "D2(), AM() (âge en mois)",
+          "qualite": "haute si importée, vérifiée en cohérence (chk)",
+          "sensibilite": "donnée personnelle (jamais stockée ni exportée)",
+          "potentiel": "croisement avec barèmes générationnels fins",
+          "reco": "conserver hors stockage permanent"
+        },
+        {
+          "id": "entree",
+          "nom": "Date d'entrée dans les IEG",
+          "libelle": "Début de carrière IEG",
+          "source": "Saisie + C01 (e) + relevé",
+          "fichier": "index.html#entree",
+          "type": "date ISO",
+          "exploitation": "vert",
+          "strategique": true,
+          "consommateurs": [
+            "calc()",
+            "voie services actifs"
+          ],
+          "relations": [
+            "-> bonifications"
+          ],
+          "sensibilite": "personnelle"
+        },
+        {
+          "id": "sa",
+          "nom": "Années de services actifs",
+          "libelle": "Durée services actifs/insalubres",
+          "source": "Saisie + relevé (calcul % SA)",
+          "fichier": "index.html#sa",
+          "type": "nombre (années)",
+          "exploitation": "vert",
+          "consommateurs": [
+            "voie services actifs (sam)"
+          ],
+          "relations": [
+            "<-> bon"
+          ]
+        },
+        {
+          "id": "rq",
+          "nom": "RQTH",
+          "libelle": "Reconnaissance travailleur handicapé",
+          "source": "Saisie (MDPH)",
+          "fichier": "index.html#rq",
+          "type": "enum non/oui",
+          "exploitation": "vert",
+          "consommateurs": [
+            "voie handicap (gate)"
+          ],
+          "regles": "RQTH seule insuffisante (circ. 2024/13)"
+        },
+        {
+          "id": "tx",
+          "nom": "Taux d'incapacité",
+          "libelle": "Seuil 50 % pour la voie handicap",
+          "source": "Saisie (MDPH)",
+          "fichier": "index.html#tx",
+          "type": "enum <50 / >=50 / inconnu",
+          "exploitation": "vert",
+          "consommateurs": [
+            "voie handicap"
+          ]
+        },
+        {
+          "id": "enf",
+          "nom": "Trimestres enfants réputés cotisés",
+          "libelle": "0 à 2 trimestres pour la carrière longue (décret 2026-700)",
+          "source": "Saisie + relevé (auto si ligne majoration enfants)",
+          "fichier": "index.html#enf",
+          "type": "entier 0-2",
+          "exploitation": "vert",
+          "consommateurs": [
+            "voie carrière longue (cl)",
+            "simulateur (senf)"
+          ],
+          "regles": "plafond 2 (décret 2026-700, effet 01/09/2026)"
+        },
+        {
+          "id": "bonOK",
+          "nom": "Compter les bonifications dans la durée cotisée",
+          "libelle": "Hypothèse simulateur carrière longue",
+          "source": "Saisie (case)",
+          "fichier": "index.html#bonOK",
+          "type": "booléen",
+          "exploitation": "orange",
+          "potentiel": "proposer les 2 variantes automatiquement dans le tableau des voies"
+        }
+      ]
+    },
+    {
+      "id": "carriere",
+      "nom": "Carrière & trimestres",
+      "couleur": "#047857",
+      "noeuds": [
+        {
+          "id": "T0",
+          "nom": "Trimestres enregistrés (tous régimes)",
+          "libelle": "Durée d'assurance totale connue",
+          "source": "Relevé (auto) + saisie",
+          "fichier": "index.html#T0",
+          "type": "nombre (trimestres + jours/90)",
+          "exploitation": "vert",
+          "strategique": true,
+          "consommateurs": [
+            "calc()",
+            "marge trimestres",
+            "chk()"
+          ],
+          "relations": [
+            "-> marge vs dar",
+            "-> cohérence relevé"
+          ]
+        },
+        {
+          "id": "an",
+          "nom": "Dernière année complète du relevé",
+          "libelle": "Point de départ des projections",
+          "source": "Relevé (auto depuis années)",
+          "fichier": "index.html#an",
+          "type": "entier (année)",
+          "exploitation": "orange",
+          "consommateurs": [
+            "projection NR"
+          ],
+          "potentiel": "utiliser tout l'historique annuel (o.yrs) pour la courbe"
+        },
+        {
+          "id": "dar",
+          "nom": "Durée d'assurance requise",
+          "libelle": "Trimestres requis pour le taux plein",
+          "source": "Auto DARG(génération) ou relevé ou saisie",
+          "fichier": "index.html#dar",
+          "type": "entier 150-172",
+          "exploitation": "vert",
+          "strategique": true,
+          "consommateurs": [
+            "taux plein",
+            "décote",
+            "chk()"
+          ],
+          "relations": [
+            "<- nais (DARG)",
+            "-> marge"
+          ]
+        },
+        {
+          "id": "bon",
+          "nom": "Bonifications services actifs",
+          "libelle": "Trimestres gratuits SA (CNIEG)",
+          "source": "Relevé (auto) + saisie",
+          "fichier": "index.html#bon",
+          "type": "nombre",
+          "exploitation": "vert",
+          "consommateurs": [
+            "voie carrière longue",
+            "simulateur bonOK"
+          ]
+        },
+        {
+          "id": "t16",
+          "nom": "Trimestres avant fin année des 16 ans",
+          "libelle": "Palier 16 ans (carrière longue)",
+          "source": "Saisie",
+          "fichier": "index.html#t16",
+          "type": "0-5",
+          "exploitation": "vert",
+          "consommateurs": [
+            "clAge() palier 16"
+          ]
+        },
+        {
+          "id": "t18",
+          "nom": "Trimestres avant fin année des 18 ans",
+          "libelle": "Palier 18 ans",
+          "source": "Saisie",
+          "fichier": "index.html#t18",
+          "type": "0-5",
+          "exploitation": "vert",
+          "consommateurs": [
+            "clAge() palier 18"
+          ]
+        },
+        {
+          "id": "t20",
+          "nom": "Trimestres avant fin année des 20 ans",
+          "libelle": "Palier 20 ans",
+          "source": "Saisie",
+          "fichier": "index.html#t20",
+          "type": "0-5",
+          "exploitation": "vert",
+          "consommateurs": [
+            "clAge() palier 20"
+          ]
+        },
+        {
+          "id": "t21",
+          "nom": "Trimestres avant fin année des 21 ans",
+          "libelle": "Palier 21 ans",
+          "source": "Saisie",
+          "fichier": "index.html#t21",
+          "type": "0-5",
+          "exploitation": "vert",
+          "consommateurs": [
+            "clAge() palier 21"
+          ]
+        },
+        {
+          "id": "yrs",
+          "nom": "Trimestres par année (relevé)",
+          "libelle": "Historique annuel complet",
+          "source": "Relevé (o.yrs)",
+          "fichier": "index.html ext() rel",
+          "type": "objet année->trimestres",
+          "exploitation": "orange",
+          "consommateurs": [
+            "an (max)",
+            "meta.rel.sum"
+          ],
+          "potentiel": "courbe de carrière annuelle, détection d'années incomplètes",
+          "reco": "exposer dans un graphique"
+        }
+      ]
+    },
+    {
+      "id": "temps",
+      "nom": "Congés, RTT, RC & CET (heures)",
+      "couleur": "#f59e0b",
+      "noeuds": [
+        {
+          "id": "hc",
+          "nom": "Heures/jour (congés)",
+          "libelle": "Conversion h -> jours (congés)",
+          "source": "Saisie (défaut 7, logique e-VD)",
+          "fichier": "index.html#hc",
+          "type": "nombre",
+          "exploitation": "vert",
+          "consommateurs": [
+            "fin() calcul jours"
+          ]
+        },
+        {
+          "id": "hh",
+          "nom": "Heures/jour (CET)",
+          "libelle": "Conversion h -> jours (CET)",
+          "source": "Saisie (défaut 7)",
+          "fichier": "index.html#hh",
+          "type": "nombre",
+          "exploitation": "vert",
+          "consommateurs": [
+            "fin() CET"
+          ]
+        },
+        {
+          "id": "dsol",
+          "nom": "Date des soldes (CRI)",
+          "libelle": "Fraîcheur des soldes extraits",
+          "source": "CRI (auto)",
+          "fichier": "index.html#dsol",
+          "type": "date",
+          "exploitation": "orange",
+          "consommateurs": [
+            "chk() (alerte document ancien)"
+          ],
+          "potentiel": "projection des soldes à la date de départ estimée"
+        },
+        {
+          "id": "CA",
+          "nom": "Congés annuels (solde)",
+          "libelle": "Solde fin de mois (h)",
+          "source": "CRI (auto, dernier solde)",
+          "fichier": "index.html#CA",
+          "type": "nombre (h)",
+          "exploitation": "vert",
+          "strategique": true,
+          "consommateurs": [
+            "fin() jours avant départ",
+            "export"
+          ]
+        },
+        {
+          "id": "ANC",
+          "nom": "Congés d'ancienneté (solde)",
+          "libelle": "Solde (h)",
+          "source": "CRI (auto)",
+          "fichier": "index.html#ANC",
+          "type": "nombre (h)",
+          "exploitation": "vert",
+          "consommateurs": [
+            "fin()"
+          ]
+        },
+        {
+          "id": "RTT",
+          "nom": "Réduction horaire due (solde)",
+          "libelle": "Solde (h)",
+          "source": "CRI (auto)",
+          "fichier": "index.html#RTT",
+          "type": "nombre (h)",
+          "exploitation": "vert",
+          "consommateurs": [
+            "fin()"
+          ]
+        },
+        {
+          "id": "RC",
+          "nom": "Repos compensateurs (total)",
+          "libelle": "Somme de TOUTES les lignes RC du CRI",
+          "source": "CRI (auto, somme multi-lignes)",
+          "fichier": "index.html#RC",
+          "type": "nombre (h)",
+          "exploitation": "vert",
+          "strategique": true,
+          "consommateurs": [
+            "fin()"
+          ],
+          "regles": "dernière valeur de chaque ligne RC, somme"
+        },
+        {
+          "id": "CET",
+          "nom": "CET total à poser en congé",
+          "libelle": "Solde CET (h)",
+          "source": "CRI/relevé CET (auto) + saisie",
+          "fichier": "index.html#CET",
+          "type": "nombre (h)",
+          "exploitation": "vert",
+          "strategique": true,
+          "consommateurs": [
+            "fin()",
+            "CAG (2,25 j/mois)"
+          ]
+        },
+        {
+          "id": "alsace",
+          "nom": "Alsace-Moselle",
+          "libelle": "Vendredi saint + 26 décembre fériés",
+          "source": "Saisie (case)",
+          "fichier": "index.html#alsace",
+          "type": "booléen",
+          "exploitation": "vert",
+          "consommateurs": [
+            "fer() jours fériés"
+          ]
+        },
+        {
+          "id": "cag",
+          "nom": "Estimer congés annuels générés pendant le CET",
+          "libelle": "2,25 j/mois, logique e-VD (cochée par défaut)",
+          "source": "Saisie (case)",
+          "fichier": "index.html#cag",
+          "type": "booléen",
+          "exploitation": "vert",
+          "consommateurs": [
+            "fin() CAG"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scenario",
+      "nom": "Simulateur de scénarios",
+      "couleur": "#8b5cf6",
+      "noeuds": [
+        {
+          "id": "sst",
+          "nom": "Début poste en service actif (scénario)",
+          "libelle": "Hypothèse SA",
+          "source": "Saisie",
+          "fichier": "index.html#sst",
+          "type": "date",
+          "exploitation": "vert",
+          "consommateurs": [
+            "sim()"
+          ]
+        },
+        {
+          "id": "stx",
+          "nom": "Taux de service actif (scénario)",
+          "libelle": "Aucun/100%/50%",
+          "source": "Saisie",
+          "fichier": "index.html#stx",
+          "type": "enum",
+          "exploitation": "vert",
+          "consommateurs": [
+            "sim()"
+          ]
+        },
+        {
+          "id": "senf",
+          "nom": "Trimestres enfants (scénario)",
+          "libelle": "0-2",
+          "source": "Saisie",
+          "fichier": "index.html#senf",
+          "type": "0-2",
+          "exploitation": "vert",
+          "consommateurs": [
+            "sim()"
+          ]
+        },
+        {
+          "id": "shd",
+          "nom": "Taux ≥50% reconnu à partir de (scénario)",
+          "libelle": "Date de reconnaissance handicap",
+          "source": "Saisie",
+          "fichier": "index.html#shd",
+          "type": "date",
+          "exploitation": "orange",
+          "consommateurs": [
+            "sim() voie hd"
+          ],
+          "potentiel": "calculer la durée cotisée en situation de handicap depuis cette date"
+        },
+        {
+          "id": "hage",
+          "nom": "Âge d'ouverture handicap visé",
+          "libelle": "55-59 ans",
+          "source": "Saisie (select)",
+          "fichier": "index.html#hage",
+          "type": "enum 55-59",
+          "exploitation": "vert",
+          "consommateurs": [
+            "HBAR() -> srq auto"
+          ]
+        },
+        {
+          "id": "srq",
+          "nom": "Trimestres cotisés requis (barème handicap)",
+          "libelle": "Pré-rempli A-(61+10x(age-55)), circ. CNIEG 2024/13",
+          "source": "Auto HBAR() ou saisie",
+          "fichier": "index.html#srq",
+          "type": "entier",
+          "exploitation": "vert",
+          "consommateurs": [
+            "sim() voie hd",
+            "solve()"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "nom": "Départ & fin de carrière",
+      "couleur": "#ef4444",
+      "noeuds": [
+        {
+          "id": "voie",
+          "nom": "Voie retenue",
+          "libelle": "Choix de la voie de départ",
+          "source": "Saisie (select)",
+          "fichier": "index.html#voie",
+          "type": "enum",
+          "exploitation": "vert",
+          "consommateurs": [
+            "fin()",
+            "export"
+          ]
+        },
+        {
+          "id": "dep",
+          "nom": "Départ en inactivité envisagé",
+          "libelle": "Date de départ souhaitée",
+          "source": "Saisie",
+          "fichier": "index.html#dep",
+          "type": "date",
+          "exploitation": "vert",
+          "strategique": true,
+          "consommateurs": [
+            "fin()",
+            "bonus",
+            "demande"
+          ]
+        },
+        {
+          "id": "dem",
+          "nom": "Envoi de la demande",
+          "libelle": "Date d'envoi (vide = recommandé = 3 mois avant)",
+          "source": "Saisie",
+          "fichier": "index.html#dem",
+          "type": "date",
+          "exploitation": "vert",
+          "consommateurs": [
+            "fin() bonus pré-retraite, alerte délai"
+          ]
+        },
+        {
+          "id": "ov",
+          "nom": "Jours retenus (surcharges manuelles)",
+          "libelle": "Retenu (j) modifiable par source",
+          "source": "Saisie tableau fin()",
+          "fichier": "index.html fin()",
+          "type": "objet source->jours",
+          "exploitation": "vert",
+          "consommateurs": [
+            "fin()",
+            "export"
+          ],
+          "note": "marqué visuellement (bordure orange) quand modifié"
+        }
+      ]
+    },
+    {
+      "id": "documents",
+      "nom": "Documents importés & métadonnées",
+      "couleur": "#14b8a6",
+      "noeuds": [
+        {
+          "id": "DOCS",
+          "nom": "Registre des documents importés",
+          "libelle": "Meta par type (rel/cri/cet/c01/mdph) : dates édition, totaux, confiance",
+          "source": "ext()/appl() après lecture PDF",
+          "fichier": "index.html DOCS",
+          "type": "objet",
+          "exploitation": "vert",
+          "strategique": true,
+          "consommateurs": [
+            "chk() cohérence",
+            "ckl() checklist"
+          ],
+          "sensibilite": "métadonnées de documents personnels (jamais persisté)"
+        },
+        {
+          "id": "C01S",
+          "nom": "Fiches C01 indexées",
+          "libelle": "Par contrat : steps NR, dates début/fin, unité, nrHead",
+          "source": "ext('c01')",
+          "fichier": "index.html C01S",
+          "type": "objet contrat->données",
+          "exploitation": "vert",
+          "strategique": true,
+          "consommateurs": [
+            "nr() courbe NR + projection 60/62/64",
+            "calc() b/e"
+          ],
+          "potentiel": "détection de ruptures de contrat, tendance NR"
+        },
+        {
+          "id": "rel.meta",
+          "nom": "Métadonnées relevé",
+          "libelle": "ed, cn, sum, T, bon, an, enfAbsent",
+          "source": "ext('rel')",
+          "fichier": "index.html o.meta.rel",
+          "type": "objet",
+          "exploitation": "orange",
+          "consommateurs": [
+            "chk()",
+            "enfAbsent alerte"
+          ],
+          "potentiel": "sum vs T (écart = trimestres non détaillés)",
+          "qualite": "sum parfois incomplet (dernières années)"
+        },
+        {
+          "id": "ckl",
+          "nom": "Checklist documents",
+          "libelle": "Types détectés (⬜/✅)",
+          "source": "ckl() depuis DOCS",
+          "fichier": "index.html#ckl",
+          "type": "liste",
+          "exploitation": "vert",
+          "consommateurs": [
+            "UI import"
+          ]
+        },
+        {
+          "id": "fl",
+          "nom": "Liste des fichiers déposés",
+          "libelle": "Noms + statut de lecture",
+          "source": "imp()",
+          "fichier": "index.html#fl",
+          "type": "liste",
+          "exploitation": "vert",
+          "consommateurs": [
+            "UI"
+          ],
+          "sensibilite": "noms de fichiers personnels affichés localement uniquement"
+        }
+      ]
+    },
+    {
+      "id": "regles",
+      "nom": "Règles, paramètres & référentiels",
+      "couleur": "#64748b",
+      "noeuds": [
+        {
+          "id": "META",
+          "nom": "Version & date des règles",
+          "libelle": "3.3.6, règles décembre 2026",
+          "source": "Code (index.html)",
+          "fichier": "index.html META",
+          "type": "objet",
+          "exploitation": "vert",
+          "strategique": true,
+          "consommateurs": [
+            "ver",
+            "vfoot",
+            "exportDossier",
+            "tests"
+          ]
+        },
+        {
+          "id": "DARG",
+          "nom": "DAR par génération",
+          "libelle": "150-172 trimestres",
+          "source": "Code (table)",
+          "fichier": "index.html DARG",
+          "type": "fonction",
+          "exploitation": "vert",
+          "strategique": true,
+          "consommateurs": [
+            "auto dar",
+            "HBAR()"
+          ]
+        },
+        {
+          "id": "HBAR",
+          "nom": "Barème handicap cotisée",
+          "libelle": "A-(61+10x(age-55)), circ. 2024/13",
+          "source": "Code",
+          "fichier": "index.html HBAR",
+          "type": "fonction",
+          "exploitation": "vert",
+          "strategique": true,
+          "consommateurs": [
+            "srq auto"
+          ]
+        },
+        {
+          "id": "tables_legales",
+          "nom": "Tables légales (lg, clAge, sam, mi, PIV, CLP, fer)",
+          "libelle": "Âges légaux, paliers CL, services actifs, majorations, jours fériés",
+          "source": "Code (tables)",
+          "fichier": "index.html",
+          "type": "tables",
+          "exploitation": "vert",
+          "strategique": true,
+          "consommateurs": [
+            "calc() toutes voies",
+            "fin()"
+          ]
+        },
+        {
+          "id": "rules.json",
+          "nom": "Référentiel documentaire des règles",
+          "libelle": "20 sections, sources, verifie true/false",
+          "source": "data/rules.json",
+          "fichier": "data/rules.json",
+          "type": "JSON",
+          "exploitation": "blanc",
+          "strategique": true,
+          "consommateurs": [
+            "humains (doc)",
+            "jamais lu par l'outil"
+          ],
+          "note": "doc de référence volontaire ; controle_sources 2026-12-10"
+        },
+        {
+          "id": "modele",
+          "nom": "Modèle de données normalisé",
+          "libelle": "Schéma donnees-ieg/0.1 (valeurs fictives)",
+          "source": "data/modele-donnees.json",
+          "fichier": "data/modele-donnees.json",
+          "type": "JSON",
+          "exploitation": "blanc",
+          "consommateurs": [
+            "humains (doc)"
+          ],
+          "note": "documentaire, non consommé par le code"
+        }
+      ]
+    },
+    {
+      "id": "resultats",
+      "nom": "Résultats calculés & restitutions",
+      "couleur": "#ec4899",
+      "noeuds": [
+        {
+          "id": "herores",
+          "nom": "Date de départ retenue",
+          "libelle": "Date la plus précoce des voies (dispositif le plus favorable)",
+          "source": "calc()",
+          "fichier": "index.html#herores",
+          "type": "date + libellé",
+          "exploitation": "vert",
+          "strategique": true,
+          "consommateurs": [
+            "UI hero",
+            "export",
+            "fin()"
+          ]
+        },
+        {
+          "id": "res",
+          "nom": "Tableau des voies",
+          "libelle": "Âge légal / CL / SA / handicap + marge trimestres",
+          "source": "calc() add()",
+          "fichier": "index.html#res",
+          "type": "lignes",
+          "exploitation": "vert",
+          "strategique": true,
+          "consommateurs": [
+            "UI",
+            "export"
+          ]
+        },
+        {
+          "id": "nrres",
+          "nom": "Courbe NR + projection",
+          "libelle": "NR historique C01, projection linéaire 60/62/64",
+          "source": "nr() reg()",
+          "fichier": "index.html#nrres",
+          "type": "SVG",
+          "exploitation": "vert",
+          "consommateurs": [
+            "UI",
+            "export"
+          ],
+          "potentiel": "intervalle de confiance de la projection"
+        },
+        {
+          "id": "simres",
+          "nom": "Résultats du simulateur",
+          "libelle": "Voies situation actuelle vs scénario + écarts",
+          "source": "sim()",
+          "fichier": "index.html#simres",
+          "type": "tableau",
+          "exploitation": "vert",
+          "consommateurs": [
+            "UI",
+            "export"
+          ]
+        },
+        {
+          "id": "fin",
+          "nom": "Fin de carrière",
+          "libelle": "Jours par source (h -> j), CAG, bonus pré-retraite, demande",
+          "source": "fin()",
+          "fichier": "index.html#fin",
+          "type": "tableau",
+          "exploitation": "vert",
+          "strategique": true,
+          "consommateurs": [
+            "UI",
+            "export",
+            "e-VD"
+          ]
+        },
+        {
+          "id": "chk",
+          "nom": "Contrôles de cohérence",
+          "libelle": "Alertes entre documents (dates, totaux, enfAbsent...)",
+          "source": "chk()",
+          "fichier": "index.html#chk",
+          "type": "liste alertes",
+          "exploitation": "vert",
+          "strategique": true,
+          "consommateurs": [
+            "UI",
+            "export"
+          ]
+        },
+        {
+          "id": "dossier",
+          "nom": "Dossier A4 exporté",
+          "libelle": "Impression/export anonymisé (ni nom ni NIR)",
+          "source": "exportDossier()",
+          "fichier": "index.html#dossier",
+          "type": "HTML imprimable",
+          "exploitation": "vert",
+          "consommateurs": [
+            "print()"
+          ],
+          "sensibilite": "conçu anonymisé par défaut"
+        }
+      ]
+    },
+    {
+      "id": "manquantes",
+      "nom": "Données manquantes à forte valeur ajoutée",
+      "couleur": "#a855f7",
+      "noeuds": [
+        {
+          "id": "m_enfants_dates",
+          "nom": "Dates de naissance des enfants",
+          "libelle": "Majoration pension 3 enfants (élevé 9 ans avant 20 ans), régime pré/post-2010",
+          "source": "absent",
+          "type": "dates",
+          "exploitation": "violet",
+          "potentiel": "calculer la majoration de pension enfants (10%+) et les seuils d'anticipation parent",
+          "reco": "saisie optionnelle, jamais stockée"
+        },
+        {
+          "id": "m_hd_duree",
+          "nom": "Trimestres cotisés EN situation de handicap",
+          "libelle": "Durée cotisée couverte par IP>=50% (voie handicap réelle)",
+          "source": "absent (relevé ne le détaille pas)",
+          "type": "entier",
+          "exploitation": "violet",
+          "strategique": true,
+          "potentiel": "calculer la date d'ouverture handicap au lieu du scénario âge fixe",
+          "reco": "saisie ou relevé CNIEG détaillé"
+        },
+        {
+          "id": "m_hd_periodes",
+          "nom": "Périodes de reconnaissance RQTH/IP",
+          "libelle": "Justificatifs MDPH date à date",
+          "source": "absent",
+          "type": "intervalles",
+          "exploitation": "violet",
+          "potentiel": "reconstituer la durée en situation de handicap"
+        },
+        {
+          "id": "m_sam",
+          "nom": "Salaire annuel moyen / NR mensuel détaillé",
+          "libelle": "Pour estimer le montant de la pension (hors périmètre actuel)",
+          "source": "C01 donne NR ponctuels",
+          "type": "série",
+          "exploitation": "violet",
+          "potentiel": "estimation du montant de pension (taux 75% x SAM)",
+          "risque": "hors périmètre déclaré de l'outil"
+        },
+        {
+          "id": "m_cet_detail",
+          "nom": "Détail CET (non monétisable/monétisable/abondement)",
+          "libelle": "Règles de pose du CET selon l'accord entreprise",
+          "source": "relevé CET partiel",
+          "type": "objet",
+          "exploitation": "violet",
+          "potentiel": "préciser quels soldes sont posables en congé"
+        },
+        {
+          "id": "m_plfss2027",
+          "nom": "Évolutions PLFSS 2027",
+          "libelle": "Barèmes susceptibles d'évoluer",
+          "source": "veille externe",
+          "type": "règles",
+          "exploitation": "violet",
+          "reco": "point de veille, mise à jour rules.json à l'adoption"
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "nais",
+      "to": "dar",
+      "type": "calcul",
+      "detail": "DARG(génération) auto"
+    },
+    {
+      "from": "nais",
+      "to": "res",
+      "type": "calcul",
+      "detail": "âge légal lg(), paliers clAge()"
+    },
+    {
+      "from": "T0",
+      "to": "res",
+      "type": "calcul",
+      "detail": "marge en trimestres vs dar"
+    },
+    {
+      "from": "DOCS",
+      "to": "chk",
+      "type": "contrôle",
+      "detail": "cohérence dates/totaux entre documents"
+    },
+    {
+      "from": "C01S",
+      "to": "nrres",
+      "type": "calcul",
+      "detail": "courbe NR + régression linéaire"
+    },
+    {
+      "from": "CRI (CA,ANC,RTT,RC,CET)",
+      "to": "fin",
+      "type": "transformation",
+      "detail": "h vers jours via hc/hh, CAG via cag"
+    },
+    {
+      "from": "hage",
+      "to": "srq",
+      "type": "calcul",
+      "detail": "HBAR() pré-remplit le barème handicap"
+    },
+    {
+      "from": "res/herores",
+      "to": "fin",
+      "type": "dépendance",
+      "detail": "voie retenue pilote le bonus et la demande"
+    },
+    {
+      "from": "rules.json",
+      "to": "tables_legales",
+      "type": "gouvernance",
+      "detail": "doc de référence des règles codées (manuel)"
+    },
+    {
+      "from": "META",
+      "to": "dossier",
+      "type": "traçabilité",
+      "detail": "version citée dans l'export"
+    }
+  ],
+  "flux": [
+    {
+      "etape": "Source",
+      "items": [
+        "PDF C01 / relevé / CRI / CET / MDPH",
+        "saisie manuelle"
+      ]
+    },
+    {
+      "etape": "Acquisition",
+      "items": [
+        "lire() pdf.js (lazy) + OCR Tesseract si scan",
+        "imp() détection type (typ())"
+      ]
+    },
+    {
+      "etape": "Validation",
+      "items": [
+        "ext() regex par type",
+        "chk() cohérence croisée",
+        "bordures vertes (auto)"
+      ]
+    },
+    {
+      "etape": "Transformation",
+      "items": [
+        "P() parsing nombres FR",
+        "LN/L sommes (RC, soldes)",
+        "D2/AM dates/âges",
+        "HBAR/DARG barèmes"
+      ]
+    },
+    {
+      "etape": "Stockage",
+      "items": [
+        "mémoire uniquement : DOCS, C01S, champs DOM — aucun localStorage/cookies/réseau"
+      ]
+    },
+    {
+      "etape": "Exploitation",
+      "items": [
+        "calc() voies",
+        "fin() jours",
+        "sim() scénarios",
+        "nr() courbe"
+      ]
+    },
+    {
+      "etape": "Restitution",
+      "items": [
+        "UI (herores/res/nrres/simres/fin/chk)",
+        "exportDossier() A4 anonymisé",
+        "tests/ CI"
+      ]
+    }
+  ]
+}
