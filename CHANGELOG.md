@@ -1,0 +1,94 @@
+# Historique
+
+## 3.3.8 (décembre 2026)
+- Courbe NR : la projection « récente » passe d'un seuil fixe (2013) à une **fenêtre glissante de 10 ans** (ex. 2016→2026 aujourd'hui).
+
+
+## 3.3.7 (décembre 2026)
+- Nouvelle page d'accueil `accueil.html` (même charte que le README : bannière, badges, utilité, fonctionnalités, utilisation, confidentialité, sources, FAQ), liée depuis le README et le pied de page de l'outil.
+
+
+## 3.3.6 (décembre 2026)
+- Tests de non-régression (`tests/run-tests.js` + fixtures synthétiques) et CI GitHub Actions (validation HTML/JSON/SVG, cohérence des versions, tests moteur).
+- CONTRIBUTING.md + template de bug. Accessibilité : bulles « ? » focusables au clavier. Pied de page : version générée depuis META.
+- Correction extraction CRI : congés annuels/ancienneté/RTT lus même quand seules 2 valeurs figurent sur la ligne (dernier nombre = solde fin de mois) ; regex enfants resserrée (exige « majoration/bonification » avant « enfants »). Vérifié sur CRI et relevé réels.
+
+
+## 3.3.5 (décembre 2026)
+- Import du relevé de carrière : extraction auto des majorations/bonifications enfants (plafonnées à 2, décret 2026-700) dans le champ « trimestres enfants réputés cotisés » ; alerte de cohérence si aucune ligne enfants trouvée (souvent absente du relevé avant liquidation).
+- Documentation : badge version à jour (3.3.5), README complété (extraction auto enfants/RC, barème handicap pré-rempli).
+
+
+## 3.3.4 (décembre 2026)
+- Champ « trimestres enfants réputés cotisés (0 à 2) » : bulle d'aide indiquant où lire la valeur (relevé de carrière, majoration/bonification enfants, plafond 2 trim., décret 2026-700) + entrée FAQ.
+
+
+## 3.3.3 (décembre 2026)
+- Backups locaux des PDF cités (circulaires CNIEG 2024/10, 2024/11, 2024/13) dans `docs/sources/` avec liens « copie locale » dans l'outil, le dossier exporté et le README ; exception `!docs/sources/*.pdf` au .gitignore.
+
+
+## 3.3.2 (décembre 2026)
+- Sources cliquables enrichies dans l'outil (reprises dans le dossier exporté), le README et rules.json : décret 2026-700 (Légifrance), circulaires CNIEG 2024/10, 2024/11, 2024/13, tableau cotisée handicap, Service-public.
+- Contrôles de cohérence web effectués le 10/12/2026 : âge légal, carrière longue (paliers 16/18/20/21, 61 a 9 m gén. 1971+), services actifs, durée requise, ouverture du droit, décret 2026-700 (2 trimestres enfants réputés cotisés, effet 01/09/2026) — conformes à l'implémentation.
+- rules.json : section parent complétée (décret 2026-700 vérifié).
+
+
+## 3.3.1 (décembre 2026)
+- Barème handicap intégré : le simulateur pré-remplit les trimestres cotisés requis selon l'âge visé (formule A−(61+10×(âge−55)), circ. CNIEG 2024/13, à compter du 01/01/2025) ; modifiable manuellement.
+- Textes mis à jour (voie handicap, points à confirmer, FAQ/README).
+
+## 3.3.0 (décembre 2026)
+- Performance : pdf.js et Tesseract ne sont plus chargés au chargement de la page mais à la demande (premier import PDF, OCR uniquement pour un scan). L'alerte « hors connexion » s'affiche désormais en cas d'échec de chargement.
+
+## 3.2.9 (décembre 2026)
+- Case « Estimer les congés annuels générés pendant le CET (2,25 j/mois) » cochée par défaut.
+
+## 3.2.8 (décembre 2026)
+- Unité « h » affichée dans les champs extraits du CRI (congés annuels, ancienneté, RTT, repos compensateurs, CET).
+
+## 3.2.7 (décembre 2026)
+- Import CRI : correction régression RC (le texte pdf.js étant une seule ligne, la lecture « par ligne » prenait le dernier nombre de la page). Les lignes RC (libellés « RC HS xx% », « RC heures à xx% », nombre illimité) sont à nouveau sommées correctement, en sommant la dernière valeur de chaque ligne ; testé sur le CRI réel (315,19 h) en extraction pdf.js et OCR.
+
+## 3.2.6 (décembre 2026)
+- Import CRI : somme des RC rendue exhaustive — **toute ligne commençant par « RC »** du tableau Soldes RC est prise en compte (nombre de lignes illimité), et non plus une liste fixe de codes.
+
+## 3.2.5 (décembre 2026)
+- Correction import CRI : les repos compensateurs sont désormais **sommés sur toutes les lignes RC** (HS 150 %, 175 %, 200 %, 225 %, heures à 100 %), et non plus sur les 2 premières lignes uniquement.
+
+## 3.2.4 (décembre 2026)
+- Checklist des documents attendus (C01, relevé de carrière, CRI, CET, MDPH) cochée au fil des imports.
+- Lien « Voir les résultats ↓ » après l'import (bascule aussi en étape « Résultats » sur mobile).
+
+## 3.2.3 (décembre 2026)
+- UX mobile : navigation par étapes (1 · Documents → 2 · Profil → 3 · Résultats), résultats accessibles en un appui.
+- Bouton de bascule clair/sombre (le thème système reste suivi par défaut).
+- Simulateur de scénarios repliable, rouvert automatiquement s'il est utilisé.
+- Longues notes remplacées par des bulles « ? » (texte complet au survol).
+
+## 3.2.2 (décembre 2026)
+- UX : carte « Date de départ retenue » en tête des résultats (voie la plus précoce, âge atteint).
+- Champs avancés repliés par défaut (bonifications, trimestres avant 16–21 ans en ligne compacte, enfants, handicap, congés/CET avec résumé dynamique).
+
+## 3.2.1 (décembre 2026)
+- Correction de la note de version dans les sources (3.2.1).
+- Liens des portails internes ajoutés aux sources : C01 et CET (myElectricNetwork, Ma situation RH), extrait CRI (GTA).
+- Message explicite si les bibliothèques PDF/OCR ne peuvent pas être chargées (hors connexion) : saisie manuelle toujours possible.
+- Licence CC BY-NC 4.0 (fichier LICENSE).
+
+## 3.2 (décembre 2026)
+- Services actifs : paliers de 1 an par tranche de 3 ans pour les générations 1975 et suivantes (palier 1 confirmé par la CNIEG), simulateur adapté.
+- La CNIEG applique la date d'ouverture de droit la plus favorable.
+
+## 3.1 (novembre 2026)
+- Barème de la carrière longue conforme au tableau CNIEG (paliers 16, 18, 20 et 21 ans, 61 ans et 9 mois pour la génération 1971 et suivantes).
+- Durée requise renseignée selon la génération ; trimestres enfants (décret n° 2026-700).
+- Contrôle des sources du 27/11/2026.
+
+## 3.0
+- Contrôles de cohérence entre documents, dossier A4 exportable, numéro de version et date de vérification des règles.
+
+## 2.x
+- Import automatique des PDF (détection du type, OCR), départ au 1er du mois, bonus pré-retraite (barème e-VD), jours fériés, courbe du NR avec projection, simulateur de scénarios.
+
+## 1.0
+- Saisie guidée, voies de départ, fin de carrière.
