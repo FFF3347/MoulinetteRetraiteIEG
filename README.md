@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://fff3347.github.io/MoulinetteRetraiteIEG/"><img src="https://img.shields.io/badge/GitHub%20Pages-en%20ligne-brightgreen" alt="Page en ligne"></a>
-  <img src="https://img.shields.io/badge/version-3.5.8-blue" alt="Version 3.5.8">
+  <img src="https://img.shields.io/badge/version-3.5.8-candidate-orange" alt="Version 3.5.8">
   <img src="https://img.shields.io/badge/100%25-client--side-047857" alt="100% côté client">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-CC--BY--NC--4.0-orange" alt="Licence CC BY-NC 4.0"></a>
   <a href="https://github.com/FFF3347/MoulinetteRetraiteIEG/actions/workflows/ci.yml"><img src="https://github.com/FFF3347/MoulinetteRetraiteIEG/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
@@ -14,7 +14,7 @@ Outil HTML autonome pour estimer les conditions et la date de départ à la retr
 
 ## 🚀 Démarrage rapide
 
-👉 **[Ouvrir la moulinette en ligne](https://fff3347.github.io/MoulinetteRetraiteIEG/)** · 🏠 **[Page d'accueil du projet](accueil.html)** — aucune installation, ou téléchargez le fichier unique `index.html` (bouton « ⬇️ Télécharger l'outil » sur la [page d'accueil](accueil.html)) pour l'utiliser hors ligne.
+👉 **[Version de production (V3.5.7)](https://fff3347.github.io/MoulinetteRetraiteIEG/)** · **[Préversion V3.5.8](https://fff3347.github.io/MoulinetteRetraiteIEG/preview/)** · 🏠 **[Page d'accueil du projet](accueil.html)**. La V3.5.8 est en cours de validation dans la PR #9 ; elle n'est pas encore la version de production.
 
 1. Glissez vos PDF (C01, relevé de carrière, CRI, CET, MDPH) : les champs se remplissent automatiquement (bordure verte = à vérifier).
 2. Complétez le profil si besoin.
@@ -52,8 +52,8 @@ Tout est calculé dans votre navigateur : rien n'est envoyé ni enregistré.
 - `assets/banner.svg` : bannière du README.
 - `docs/architecture.svg` : schéma de fonctionnement.
 - `docs/sources/` : copies locales des circulaires CNIEG citées (liens « copie locale » dans l'outil et le README).
-- `docs/audit-2026-12-17.md` : audit initial ; `docs/audit-2026-12-21.md` : audit de fiabilisation V3.4.0 ; `docs/audit-2026-12-21-v3.5.6.md` : audit métier de la V3.5.6. `docs/cartographie-donnees.md` : cartographie reconstruite depuis le code de la V3.5.7 (documents, champs, extractions, calculs, limites et priorités).
-- `CHANGELOG.md` : historique des versions (1.0 → 3.4.0).
+- `docs/audit-2026-12-17.md` : audit initial ; `docs/audit-2026-12-21.md` : audit de fiabilisation V3.4.0 ; `docs/audit-2026-12-21-v3.5.6.md` : audit métier V3.5.6 ; `docs/audit-2026-12-21-v3.5.8.md` : audit carrière longue, services actifs et état de validation V3.5.8. `docs/cartographie-donnees.md` : cartographie reconstruite depuis le code de la V3.5.7 (documents, champs, extractions, calculs, limites et priorités).
+- `CHANGELOG.md` : historique des versions (1.0 → 3.5.8).
 - `tests/` : tests de non-régression du moteur (`node tests/run-tests.js`) + validation statique (`python3 tests/validate.py`), exécutés en CI (`.github/workflows/ci.yml`).
 - `.github/` : workflow CI + template de bug. `CONTRIBUTING.md` : procédure de contribution (tests obligatoires, confidentialité, bump de version).
 
@@ -78,7 +78,7 @@ Le simulateur permet de comparer une situation de référence à une hypothèse 
 
 **Puis-je l'utiliser hors ligne ?** Oui : ouvrez `index.html` localement. L'import PDF/OCR nécessite toutefois une connexion (chargement des bibliothèques).
 
-**Comment connaître la valeur 0/1/2 des trimestres enfants réputés cotisés ?** Sur votre relevé de carrière (info-retraite.fr), ligne « majoration / bonification pour enfants » : retenir **au plus 2 trimestres** (décret n° 2026-700, effet au 01/09/2026, application automatique). La date de naissance de l'enfant ne compte pas ici.
+**Comment renseigner les trimestres enfants réputés cotisés ?** La détection d'une ligne « majoration / bonification pour enfants » dans un PDF ne préremplit plus ce champ. Vérifiez que les trimestres vous sont personnellement attribués, qu'ils sont admissibles au titre de la carrière longue et qu'ils ne sont pas déjà compris dans T0. Saisissez uniquement le nombre justifié, dans la limite de **2 trimestres** pour les pensions prenant effet à compter du 01/09/2026 (décret n° 2026-700). La déclaration d'un enfant ou les droits attribués à l'autre parent ne suffisent pas.
 
 **Le barème handicap est-il intégré ?** Oui : le simulateur pré-remplit le nombre de trimestres requis selon l'âge visé (circulaire CNIEG 2024/13). Il faut aussi saisir séparément les trimestres effectivement cotisés pendant une période de handicap reconnue ; le total de carrière tous régimes ne suffit pas. La projection future suppose 4 trimestres cotisés par an. Le résultat détaille séparément la date d'âge minimal, l'atteinte de la durée cotisée et la date finalement retenue ; 55 ans est un seuil d'ouverture, pas une garantie de départ à cet âge.
 
