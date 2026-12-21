@@ -248,7 +248,7 @@ function calc(){
   const rq=$('rq').value,tx=$('tx').value;
   if(rq==='non')add('Handicap',null,'Non concerné.','ko');
   else if(tx==='<50')add('Handicap',null,'Probablement fermée : un taux d’incapacité d’au moins 50 % est requis, la RQTH seule ne suffit pas. À confirmer auprès de la CNIEG.','ko');
-  else if(tx==='>=50')add('Handicap',null,'À instruire : départ possible entre 55 et 59 ans ; barème cotisée = A−(61+10×(âge−55)), circ. CNIEG 2024/13.','wa');
+  else if(tx==='>=50')add('Handicap',null,'À instruire : départ possible entre 55 et 59 ans ; barème variable selon la génération et l’âge (tableau CNIEG 2024/13).','wa');
   else add('Handicap',null,'À documenter : taux d’incapacité d’au moins 50 % requis.','wa');
   add('Mise en inactivité par l’employeur',AM(b,mi(g)),'Âge à partir duquel l’employeur peut mettre fin au contrat.','');
   let h=(e&&e>=new Date(2023,8,1))?'<div class="alert">Embauche à partir du 1er septembre 2023 : le régime spécial ne s’applique pas, cet outil n’est pas adapté.</div>':'';
