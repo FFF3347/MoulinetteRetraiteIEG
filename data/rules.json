@@ -50,26 +50,30 @@
       "page_lue_le": "2026-12-10"
     },
     "cnieg_famille": {
-      "titre": "CNIEG – Départ anticipé lié à la situation familiale",
-      "url": "https://www.cnieg.fr/accueil/information/reforme-retraite/reforme-situation-familiale.html",
-      "verifie": false
+      "titre": "CNIEG – Départ anticipé au titre de la situation familiale",
+      "url": "https://www.cnieg.fr/accueil/actif/age-depart/depart-anticipe-famille.html",
+      "verifie": true,
+      "page_lue_le": "2026-12-21"
     },
     "cnieg_circulaire_1_2_enfants": {
       "titre": "CNIEG – Circulaire 2024/11 (un ou deux enfants)",
       "url": "https://www.cnieg.fr/files/live/sites/portail/files/documents/Juridique/circulaire2024/J-Circulaire2024_11_Depart_ant_un_deux_enfants.pdf",
-      "verifie": false,
-      "copie_locale": "docs/sources/circulaire-2024-11-un-deux-enfants.pdf"
+      "verifie": true,
+      "copie_locale": "docs/sources/circulaire-2024-11-un-deux-enfants.pdf",
+      "page_lue_le": "2026-12-21"
     },
     "cnieg_circulaire_3_enfants": {
       "titre": "CNIEG – Circulaire 2024/10 (trois enfants)",
       "url": "https://www.cnieg.fr/files/live/sites/portail/files/documents/Juridique/circulaire2024/J-Circulaire2024_10_Depart_ant_trois_enfants.pdf",
-      "verifie": false,
-      "copie_locale": "docs/sources/circulaire-2024-10-trois-enfants.pdf"
+      "verifie": true,
+      "copie_locale": "docs/sources/circulaire-2024-10-trois-enfants.pdf",
+      "page_lue_le": "2026-12-21"
     },
     "cnieg_decote_surcote": {
       "titre": "CNIEG – La décote et la surcote",
       "url": "https://www.cnieg.fr/accueil/actif/montant-retraite/decote-surcote.html",
-      "verifie": false
+      "verifie": true,
+      "page_lue_le": "2026-12-21"
     },
     "cnieg_actualites_lfss2026": {
       "titre": "CNIEG – Actualités : la suspension de la réforme (LFSS 2026) ne concerne pas les IEG",
@@ -168,6 +172,30 @@
     "cnieg_calcul_retraite": {
       "titre": "CNIEG – Le calcul de ma retraite",
       "url": "https://www.cnieg.fr/accueil/actif/montant-retraite/calcul-retraite.html",
+      "verifie": true,
+      "page_lue_le": "2026-12-21"
+    },
+    "cnieg_decote_detaillee": {
+      "titre": "CNIEG – Décote : méthode de calcul et plafonds",
+      "url": "https://www.cnieg.fr/accueil/reglementation/particulier/droit-retraite/calcul/decote.html",
+      "verifie": true,
+      "page_lue_le": "2026-12-21"
+    },
+    "cnieg_age_annulation_decote": {
+      "titre": "CNIEG – Âge d'annulation de la décote",
+      "url": "https://www.cnieg.fr/accueil/reglementation/particulier/droit-retraite/calcul/decote/age-annulation-decote.html",
+      "verifie": true,
+      "page_lue_le": "2026-12-21"
+    },
+    "cnieg_taux_decote": {
+      "titre": "CNIEG – Taux de décote",
+      "url": "https://www.cnieg.fr/accueil/reglementation/particulier/droit-retraite/calcul/decote/coefficient.html",
+      "verifie": true,
+      "page_lue_le": "2026-12-21"
+    },
+    "cnieg_circulaire_2024_15": {
+      "titre": "CNIEG – Circulaire n° 2024/15 du 30/10/2024 : décote",
+      "url": "https://www.cnieg.fr/files/live/sites/portail/files/documents/Juridique/circulaire2024/J_Circulaire2024_15_Decote.pdf",
       "verifie": true,
       "page_lue_le": "2026-12-21"
     }
@@ -659,34 +687,81 @@
     }
   },
   "parent": {
-    "description": "Anticipation parent. Condition commune : 15 ans de services dans les IEG. Dispositif en extinction selon la génération.",
+    "description": "Anticipations familiales transitoires pour parents d'un ou deux enfants (selon génération et dates butoirs) et dispositif ancien des parents de trois enfants ou plus. Les conditions d'ancienneté/services, d'enfant et d'interruption ou réduction d'activité sont cumulatives.",
     "anciennete_ieg_minimale_mois": 180,
     "un_enfant": {
       "generation_maximale": 1963,
-      "note": "La génération 1963 part à 62 ans ; à partir de 1964 : plus d'anticipation."
+      "ages_ouverture_mois": {
+        "1957": 708,
+        "1958": 714,
+        "1959": 720,
+        "1960": 726,
+        "1961": 732,
+        "1962": 738,
+        "1963": 744,
+        "1956_et_avant": 708
+      },
+      "date_butoir_conditions": "2022-12-31",
+      "date_extinction": "2023-01-01",
+      "note": "Pour les générations jusqu'à 1963, le départ est possible selon le tableau sous réserve des conditions cumulatives ; pour les générations 1964 et après, pas d'anticipation parent d'un enfant."
     },
     "deux_enfants": {
       "generation_maximale": 1966,
-      "departs": {
-        "1965": "62 ans",
-        "1966": "62 ans et 10 mois"
+      "ages_ouverture_mois": {
+        "1957": 684,
+        "1958": 684,
+        "1959": 684,
+        "1960": 694,
+        "1961": 704,
+        "1962": 714,
+        "1963": 724,
+        "1964": 734,
+        "1965": 744,
+        "1966": 754,
+        "1956_et_avant": 684
       },
-      "note": "À partir de 1967 : plus d'anticipation."
+      "date_butoir_conditions_par_generation": {
+        "1965": "2022-12-31",
+        "1966": "2023-12-31"
+      },
+      "date_extinction": "2024-01-01",
+      "note": "Pour les générations jusqu'à 1966, le départ est possible selon le tableau sous réserve des conditions cumulatives ; à partir de 1967, pas d'anticipation parent de deux enfants."
     },
     "trois_enfants_et_plus": {
-      "note": "Voir circulaire CNIEG 2024/10 (non détaillée ici)."
+      "conditions_a_reunir_avant": "2017-01-01",
+      "anciennete_ieg_minimale_mois": 180,
+      "conditions": [
+        "Être parent d'au moins trois enfants au 01/01/2017",
+        "Avoir au moins 15 ans de services selon l'annexe III",
+        "Avoir interrompu ou réduit l'activité pour chaque enfant dans les conditions CNIEG"
+      ],
+      "enfants_pris_en_compte": "Enfants biologiques ou adoptés pléniers ; adoptés simples ou enfants recueillis à compter du 01/07/2008 sous condition d'éducation d'au moins 9 ans avant la fin de charge",
+      "sources": [
+        "cnieg_circulaire_3_enfants"
+      ],
+      "verifie": true,
+      "limite": "La voie n'est pas calculée automatiquement ; les paramètres de pension et la décote peuvent dépendre de la date de liquidation."
     },
     "sources": [
       "cnieg_famille",
       "cnieg_circulaire_1_2_enfants",
-      "cnieg_circulaire_3_enfants",
-      "decret_2026_700"
+      "cnieg_circulaire_3_enfants"
     ],
-    "verifie": false,
+    "verifie": true,
     "trimestres_enfants_reputes_cotises_carriere_longue": {
       "max": 2,
       "effet": "pensions prenant effet à compter du 01/09/2026",
       "source": "decret_2026_700",
+      "verifie": true
+    },
+    "conditions_un_deux_enfants": {
+      "anciennete_ieg_minimale_mois": 180,
+      "enfants_avant": "2008-07-01",
+      "condition_interruption_reduction": "Interruption totale ou réduction de plus de 10 % pendant l'équivalent de 2 mois dans les 3 ans suivant l'arrivée de chaque enfant",
+      "sources": [
+        "cnieg_famille",
+        "cnieg_circulaire_1_2_enfants"
+      ],
       "verifie": true
     }
   },
@@ -714,11 +789,32 @@
     "verifie": true
   },
   "decote_surcote": {
-    "statut": "a_completer",
+    "statut": "documente_non_calcule",
     "sources": [
-      "cnieg_decote_surcote"
+      "cnieg_decote_surcote",
+      "cnieg_decote_detaillee",
+      "cnieg_age_annulation_decote",
+      "cnieg_taux_decote",
+      "cnieg_circulaire_2024_15"
     ],
-    "verifie": false
+    "verifie": true,
+    "decote": {
+      "principe": "Double calcul : nombre de trimestres jusqu'à l'âge d'annulation de la décote, et nombre de trimestres manquants pour atteindre la durée d'assurance requise, avec plafond réglementaire. Retenir le plus petit résultat après arrondi à l'entier supérieur.",
+      "taux_par_trimestre": "Le taux applicable dépend de la date à laquelle les conditions d'ouverture du droit sont réunies ; 1,25 % par trimestre à compter du 01/07/2019.",
+      "plafond_trimestres": 20,
+      "second_calcul_plafond": "Différence entre la durée d'assurance requise et 150 trimestres, diminuée éventuellement des trimestres cotisés et effectués au-delà de la date au plus tôt d'ouverture du droit.",
+      "age_annulation_depuis_2025": "Âge minimum d'ouverture du droit + 3 ans, sous réserve des exceptions prévues par les textes.",
+      "avertissement": "Le calcul nécessite la date d'ouverture du droit au plus tôt, la date d'effet de la pension, la durée d'assurance tous régimes à la liquidation, la durée requise applicable, et les exceptions (notamment parent de 3 enfants)."
+    },
+    "surcote": {
+      "taux": "1,25 % par trimestre supplémentaire travaillé à temps plein",
+      "conditions": [
+        "Activité poursuivie au-delà de l'âge légal de la génération",
+        "Durée d'assurance requise atteinte, sans être inférieure à 160 trimestres"
+      ],
+      "avertissement": "La surcote est une majoration du montant de pension ; elle ne change pas la date d'ouverture du droit."
+    },
+    "note": "Ne pas coder une simple multiplication des trimestres manquants par 1,25 % : la CNIEG impose un double calcul et retient le plus favorable, avec âge d'annulation et plafond."
   },
   "cet_et_conges": {
     "statut": "premier_jet",
