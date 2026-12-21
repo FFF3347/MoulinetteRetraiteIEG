@@ -1,8 +1,8 @@
 # Cartographie des données — Moulinette retraite IEG
 
-- **Version applicative analysée :** 3.5.4
-- **Branche :** `main`
-- **Commit de référence :** `fa418f9ed56d6462cea068b6737bb0d30ca3de04`
+- **Version applicative analysée :** 3.5.5
+- **Branche :** `fix/3.5.5-handicap-ocr-fiabilisation`
+- **Commit de référence :** branche de correction 3.5.5 (commit final à renseigner après validation CI)
 - **Date de reconstruction :** 21 décembre 2026
 - **Méthode :** ré-inventaire direct du HTML, des identifiants de champs, des fonctions JavaScript, des extracteurs PDF/OCR, des flux de calcul, des tests, du référentiel métier et du modèle JSON. La cartographie décrit le comportement réellement exécuté, pas le comportement souhaité.
 - **Périmètre :** données lues, saisies, transformées, calculées, affichées et exportées. Cette cartographie n'est pas une validation juridique des règles de retraite.
@@ -14,7 +14,7 @@
 Le moteur est une application statique, sans serveur métier ni base de données. Le flux réel est :
 
 1. **Entrée** — l'utilisateur dépose des PDF ou renseigne directement les champs de l'interface.
-2. **Lecture locale** — PDF.js extrait le texte des pages. Si le texte exploitable est insuffisant, le navigateur charge Tesseract.js et réalise un OCR page par page.
+2. **Lecture locale** — PDF.js extrait le texte de chaque page. `needsOcrPage()` compte les caractères alphanumériques ; sous 40 caractères, la page est classée comme probablement scannée. Si au moins une page est concernée, Tesseract.js est chargé et ne traite que ces pages. Les pages textuelles sont conservées sans OCR inutile.
 3. **Typage** — `typ()` classe le document en C01, relevé de carrière, CRI, CET ou MDPH. Un type inconnu n'est pas exploité.
 4. **Extraction** — `ext(type, texte, objetTemporaire)` applique des motifs propres à chaque document.
 5. **Application** — `appl()` reporte les valeurs disponibles dans les champs HTML, leur ajoute une classe visuelle `auto`, complète les métadonnées `DOCS` et les séquences C01 `C01S`.
@@ -100,10 +100,11 @@ Ces méthodes sont dépendantes de la mise en page et des libellés des document
 | `sst` | Date de début du futur poste testé | Saisie | Début de période projetée |
 | `stx` | Taux de services actifs du futur poste (0, 50 ou 100 %) | Saisie | Pondération de la période future |
 | `senf` | Trimestres enfants supplémentaires (0 à 2) | Saisie | Hypothèse alternative de carrière longue |
-| `shd` | Date de reconnaissance d'un taux ≥50 % | Saisie | Début de période handicap reconnue dans le scénario |
+| `shd` | Date de début de reconnaissance d'un taux ≥50 % | Saisie | Début de période handicap reconnue dans le scénario |
+| `she` | Date de fin de reconnaissance ≥50 % | Saisie facultative | Limite la projection de trimestres cotisés à la période reconnue ; vide = continuité supposée |
 | `shq` | Trimestres déjà cotisés pendant une période de handicap reconnue | Saisie manuelle | Base de durée cotisée handicap |
 | `hage` | Âge minimal handicap testé | Sélecteur | Seuil d'âge |
-| `srq` | Trimestres cotisés requis selon barème | Pré-rempli selon âge/génération, modifiable | Seuil de durée handicap |
+| `srq` | Trimestres cotisés requis selon barème | Pré-rempli uniquement si `DARG()` couvre la génération ; sinon vide et avertissement | Seuil de durée handicap |
 | `hstart` | Début connu des difficultés de santé | Saisie | Analyse informative d'une éventuelle étude rétroactive |
 | `hrqth` | Début de RQTH | Saisie | Analyse informative, notamment RQTH seule après 2016 |
 | `hevidence` | Disponibilité de justificatifs médicaux anciens | Saisie | Oriente les messages d'accompagnement |
@@ -174,7 +175,7 @@ Une option de scénario n'est proposée que si le scénario concerné dispose ef
 
 ### Handicap — `shq`
 
-Le nombre de trimestres cotisés pendant une période de handicap reconnue reste manuel. Le code ne le déduit ni de `T0`, ni des lignes annuelles, ni des trimestres avant 16–21 ans. Il faut croiser :
+Le nombre de trimestres cotisés pendant une période de handicap reconnue reste manuel. Le code ne le déduit ni de `T0`, ni des lignes annuelles, ni des trimestres avant 16–21 ans. La date de fin `she` est facultative : si elle est renseignée, `handicapDetail()` bloque le calcul lorsque la durée cotisée projetée ne peut pas être atteinte avant cette fin. Si elle est vide, la poursuite de la reconnaissance pendant la projection est une hypothèse explicitement affichée. Les générations hors barème intégré reçoivent `null` via `HBAR()` : aucun fallback à 172 trimestres n'est utilisé. Il faut croiser :
 - les périodes administrativement reconnues ;
 - les périodes réellement cotisées ;
 - les justificatifs et relevés disponibles.
@@ -205,9 +206,9 @@ Ce fichier est un modèle conceptuel normalisé avec des exemples fictifs : pers
 
 - `tests/run-tests.js` exécute des tests moteur sans navigateur complet, avec des stubs DOM et des fixtures synthétiques.
 - Les fixtures présentes couvrent notamment un exemple CRI, un relevé de carrière avec enfants et un relevé sans ligne enfants.
-- Les tests vérifient les barèmes, extractions, projections, services actifs, handicap, analyse de rétroactivité, comparaison des scénarios, navigation mobile et depuis la V3.5.4 les options de « Voie retenue » issues des scénarios et la déduplication des dates.
+- Les tests vérifient les barèmes, extractions, projections, services actifs, handicap, analyse de rétroactivité, comparaison des scénarios, navigation mobile, options de « Voie retenue », périodes handicap bornées, générations hors barème et détection du besoin d'OCR par page.
 - `tests/validate.py` contrôle la structure HTML, les JSON, SVG, versions, liens locaux et quelques invariants d'interface.
-- Les documents PDF sont lus localement. Les scripts PDF.js/Tesseract sont téléchargés depuis cdnjs à la demande ; aucune transmission des PDF vers un service d'extraction n'est prévue.
+- Les documents PDF sont lus localement. Les scripts PDF.js/Tesseract sont téléchargés depuis cdnjs à la demande ; Tesseract ne traite que les pages dont le texte extrait compte moins de 40 caractères alphanumériques. Aucune transmission des PDF vers un service d'extraction n'est prévue.
 - Aucun stockage applicatif persistant n'est implémenté. Le dépôt ne doit pas recevoir de documents personnels.
 
 ## 8. Lacunes et priorités de fiabilisation
