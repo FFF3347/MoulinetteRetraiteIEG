@@ -9,7 +9,7 @@ const mkEl=()=>({value:'',checked:false,dataset:{},classList:{add(){},remove(){}
 const els={};
 global.document={getElementById:id=>els[id]||(els[id]=mkEl()),createElement:()=>mkEl(),querySelector:()=>mkEl(),querySelectorAll:()=>[],addEventListener(){},body:mkEl(),documentElement:mkEl()};
 global.window={addEventListener(){}};
-eval(js+';globalThis.__T={DARG,HBAR,ext,typ,nr,C01S};');
+eval(js+';globalThis.__T={DARG,HBAR,ext,typ,nr,C01S,reg,scen,minIEGDate};');
 const T=globalThis.__T;
 
 let ok=0,fail=0;
@@ -65,6 +65,34 @@ t('nr() : SVG généré avec projection 60/62/64', svg.includes('<svg') && svg.i
 // 8. Scan général : aucun cutoff d'année en dur sur des coordonnées (classe du bug 2013)
 const cutoffs=[...js.matchAll(/\.x\s*>=\s*((?:19|20)\d\d)/g)].map(m=>m[1]);
 t('aucun cutoff année en dur sur coordonnées .x', cutoffs.length===0, cutoffs.join(','));
+
+
+// 9. Robustesse de la régression NR
+const one=T.reg([{x:2020,y:5}]);
+t('Régression NR : un seul point ne produit pas NaN', one.k===0 && one.b===5, JSON.stringify(one));
+const same=T.reg([{x:2020,y:5},{x:2020,y:7}]);
+t('Régression NR : abscisses identiques protégées', same.k===0 && same.b===6, JSON.stringify(same));
+T.C01S['AB']={steps:[['2024-01',120]],b:null,e:null,unit:1,ed:null};
+T.nr();
+t('nr() : un seul point affiche une explication au lieu de projeter', els['nrres'].innerHTML.includes('deux points C01'));
+delete T.C01S['AB'];
+
+// 10. Services actifs : ne pas extrapoler les paliers 3–12 ans après 1975
+const activeBase={b:new Date(1975,0,1),e:new Date(2010,0,1),T:120,Y:2025,bon:0,dar:172,bonOK:true,t16:0,t18:0,t20:0,t21:0,sa:9,st:null,tx:0,enf:0,hd:null,hq:null,rq:0,hage:55};
+const active=T.scen(activeBase);
+t('Services actifs : 9 ans ne déclenchent pas un palier spéculatif pour génération 1975+', !active.sa, JSON.stringify(active.sa));
+const minDate=T.minIEGDate(new Date(2002,5,1));
+t('Services actifs : relèvement de l’ancienneté IEG à 15 ans et 4 mois en 2017', minDate.getFullYear()===2017 && minDate.getMonth()===9, minDate.toISOString());
+
+// 11. Handicap : ne jamais réutiliser les trimestres globaux tous régimes
+const handicapBase={...activeBase,hd:new Date(2020,0,1),hq:null,rq:50,hage:55,T:200};
+const noQualifying=T.scen(handicapBase);
+t('Handicap : aucun calcul si les trimestres cotisés en situation de handicap ne sont pas saisis', !noQualifying.hd, JSON.stringify(noQualifying.hd));
+const handicapWithQuarters=T.scen({...handicapBase,hq:0});
+t('Handicap : projection basée sur les seuls trimestres handicap saisis, pas sur T0', handicapWithQuarters.hd && handicapWithQuarters.hd.getFullYear()>=2038, handicapWithQuarters.hd&&handicapWithQuarters.hd.toISOString());
+
+// 12. Navigation mobile persistante
+t('Navigation mobile placée hors de main (accessible quand main est masqué)', html.indexOf('class="mnav"')>=0 && html.indexOf('class="mnav"')<html.indexOf('<main>'));
 
 console.log(`\n${ok} OK, ${fail} échecs`);
 process.exit(fail?1:0);
