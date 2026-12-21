@@ -1,10 +1,10 @@
 {
   "meta": {
     "schema": "rules-ieg/0.1",
-    "genere_le": "2026-11-10",
+    "genere_le": "2026-12-21",
     "avertissement": "Outil non officiel. Seule la CNIEG fait foi. Chaque règle porte sa source et un indicateur de vérification : verifie=true (lue sur la page officielle), verifie=false (à confirmer avant mise en production).",
     "convention_ages": "Les âges sont exprimés en mois (ex. 62 ans et 9 mois = 753) sauf mention contraire.",
-    "controle_sources": "2026-12-10"
+    "controle_sources": "2026-12-21"
   },
   "sources": {
     "cnieg_age_legal": {
@@ -281,22 +281,22 @@
       "cnieg_carriere_longue",
       "decret_2026_700"
     ],
-    "verifie": true
+    "verifie": true,
+    "limitation_calcul_v3_4": "Le simulateur utilise le total tous régimes comme proxy de durée cotisée, avec une variante sans bonifications et jusqu'à 2 trimestres enfants réputés cotisés. Il ne reconstitue pas encore toutes les catégories et plafonds de périodes réputées cotisées : la durée carrière longue doit être confirmée auprès de la CNIEG."
   },
   "services_actifs": {
     "description": "Anticipation au titre des services actifs, insalubres et militaires. Taux de service actif < 100 % : la période est ramenée proportionnellement à du 100 %.",
     "anciennete_ieg_minimale_mois_par_annee_ou_15_ans_totalises": {
-      "2016_au_plus_tard": 180,
       "2017": 184,
       "2018": 188,
       "2019": 192,
       "2020": 196,
       "2021": 200,
+      "2016_au_plus_tard": 180,
       "2022_et_apres": 204
     },
     "plus_de_15_ans_services_actifs": {
       "ouverture_mois": {
-        "1961_et_avant": 660,
         "1962": 664,
         "1963": 668,
         "1964": 672,
@@ -310,6 +310,7 @@
         "1972": 699,
         "1973": 702,
         "1974": 705,
+        "1961_et_avant": 660,
         "1975_et_apres": 708
       }
     },
@@ -321,12 +322,6 @@
         12
       ],
       "ouverture_texte": {
-        "avant_1957": [
-          "59 ans",
-          "58 ans",
-          "57 ans",
-          "56 ans"
-        ],
         "1957": [
           null,
           null,
@@ -435,6 +430,12 @@
           null,
           "60 ans"
         ],
+        "avant_1957": [
+          "59 ans",
+          "58 ans",
+          "57 ans",
+          "56 ans"
+        ],
         "1975_et_apres": [
           null,
           null,
@@ -507,13 +508,13 @@
     ],
     "verifie": true,
     "duree_requise_plus_de_15_ans": {
-      "description": "Durée de services actifs requise selon la date d'atteinte des 15 ans de services actifs.",
-      "avant_2017": "15 ans",
       "2017": "15 ans 4 mois",
       "2018": "15 ans 8 mois",
       "2019": "16 ans",
       "2020": "16 ans 4 mois",
       "2021": "16 ans 8 mois",
+      "description": "Durée de services actifs requise selon la date d'atteinte des 15 ans de services actifs.",
+      "avant_2017": "15 ans",
       "2022_ou_apres": "17 ans",
       "source": "la-retraite-en-clair.fr (régimes spéciaux IEG), à confirmer sur la page CNIEG",
       "verifie": false
@@ -528,7 +529,7 @@
       "verifie": true
     },
     "paliers_generations_1975_et_apres": {
-      "description": "Ouverture anticipée de 1 an par tranche de 3 ans de services actifs (palier 1 confirmé par la CNIEG ; paliers 2 à 4 à confirmer) ; au moins 15 ans : 59 ans.",
+      "description": "Un cas individuel confirmé par la CNIEG le 08/12/2026 (génération 1979, environ 3,6 ans de services actifs à 100 %) bénéficie d'un an d'anticipation. Ce retour ne suffit pas à généraliser les paliers 2 à 4 à toutes les situations.",
       "reduction_annees_par_palier": {
         "3_ans": 1,
         "6_ans": 2,
@@ -545,6 +546,11 @@
       },
       "correction": "Une version antérieure concluait à tort à l'absence d'anticipation en dessous de 15 ans pour la génération 1975 et suivantes.",
       "verifie": false
+    },
+    "limitation_calcul_v3_4": {
+      "calcul_automatique": "Pour éviter une date prématurée, l'outil ne calcule pas les paliers inférieurs à 17 ans de services actifs sans chronologie de totalisation vérifiable. Les durées minimales de services IEG sont estimées depuis la date d'entrée, en supposant une continuité ; les interruptions ne sont pas modélisées.",
+      "cas_individuel": "La confirmation CNIEG du 08/12/2026 concernant une génération 1979 avec environ 3,6 ans de services actifs et un an d'anticipation est conservée comme cas individuel, sans extrapolation automatique.",
+      "a_faire": "Ajouter l'import ou la saisie des périodes actives avec dates, taux et interruptions, puis faire valider les paliers par la CNIEG."
     }
   },
   "handicap": {
@@ -578,7 +584,13 @@
       "cnieg_circulaire_2024_13",
       "cnieg_tableau_cotisee_handicap"
     ],
-    "verifie": true
+    "verifie": true,
+    "modele_calcul_v3_4": {
+      "trimestres_cotises_en_situation_de_handicap": "Saisie distincte obligatoire dans le simulateur ; ne jamais reprendre le total des trimestres tous régimes.",
+      "projection_future": "Projection indicative de 4 trimestres cotisés par an à partir de la date la plus tardive entre la fin de la dernière année complète et la date de reconnaissance renseignée.",
+      "condition_concomitance": "Les périodes retenues doivent être couvertes par un taux d'incapacité d'au moins 50 % ou une situation équivalente, conformément à la circulaire CNIEG 2024/13.",
+      "verifie": true
+    }
   },
   "parent": {
     "description": "Anticipation parent. Condition commune : 15 ans de services dans les IEG. Dispositif en extinction selon la génération.",
