@@ -9,7 +9,7 @@
 :root[data-theme="dark"]{--primary:#34d399;--on:#052e22;--bg:#0b0f19;--panel:#151d2a;--ink:#f1f5f9;--mute:#9aa9ba;--line:#222e3e;--flag:#f5a524;--ok:#34d399;--ko:#f87171;color-scheme:dark}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}html,body{margin:0}
 body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.55}
-.app{display:grid;grid-template-columns:360px 1fr;min-height:100vh}
+.app{display:grid;grid-template-columns:var(--sidebar-width,360px) minmax(0,1fr);min-height:100vh;position:relative;transition:grid-template-columns .18s ease}.app.sidebar-collapsed{grid-template-columns:0 minmax(0,1fr)}.app.sidebar-collapsed>aside{width:0;min-width:0;padding:0;border:0;overflow:hidden;opacity:0;pointer-events:none}.sidebar-resizer{position:absolute;z-index:5;top:0;bottom:0;left:calc(var(--sidebar-width,360px) - 4px);width:8px;cursor:col-resize;touch-action:none}.sidebar-resizer:hover,.sidebar-resizer:focus-visible{background:color-mix(in srgb,var(--primary) 22%,transparent);outline:0}.app.sidebar-collapsed .sidebar-resizer{display:none}.side-toggle{white-space:nowrap}
 aside{background:var(--panel);border-right:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--shadow)}
 main{display:flex;flex-direction:column;min-width:0}
 .brand{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:2px dashed var(--line)}
@@ -51,7 +51,7 @@ details{margin-top:10px}summary{cursor:pointer;font-size:12px;font-weight:700;co
 .q{display:inline-flex;width:15px;height:15px;border-radius:50%;background:var(--bg);border:1px solid var(--line);color:var(--mute);font-size:10px;font-weight:800;align-items:center;justify-content:center;cursor:help;vertical-align:-2px;margin-right:5px}.q:focus{outline:2px solid var(--primary);outline-offset:1px}
 .msg summary.st{font-size:15px;font-weight:800;color:var(--primary);margin:0 0 8px;text-transform:none;letter-spacing:0}
 .scenario-section{border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0;background:var(--bg)}.scenario-section h4{margin:0 0 5px;font-size:14px;font-weight:800;color:var(--primary)}.scenario-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}.scenario-fields>div{min-width:0}.scenario-section .note{margin:4px 0 10px}
-@media (max-width:820px){.scenario-fields{grid-template-columns:1fr}.app{display:block}aside{box-shadow:none;border-right:0;border-bottom:1px solid var(--line)}.grid4{grid-template-columns:repeat(2,1fr)}.mnav{display:flex;gap:6px;flex-wrap:wrap}.mnav button.on{border-color:var(--primary);color:var(--primary)}body[data-step="s1"] #s2{display:none}body[data-step="s2"] #s1{display:none}body[data-step="s3"] #s1,body[data-step="s3"] #s2{display:none}body:not([data-step="s3"]) main{display:none}}
+@media (max-width:820px){.scenario-fields{grid-template-columns:1fr}.app,.app.sidebar-collapsed{display:block}.app>aside{width:auto;opacity:1;pointer-events:auto}.sidebar-resizer{display:none}.side-toggle{display:none}aside{box-shadow:none;border-right:0;border-bottom:1px solid var(--line)}.grid4{grid-template-columns:repeat(2,1fr)}.mnav{display:flex;gap:6px;flex-wrap:wrap}.mnav button.on{border-color:var(--primary);color:var(--primary)}body[data-step="s1"] #s2{display:none}body[data-step="s2"] #s1{display:none}body[data-step="s3"] #s1,body[data-step="s3"] #s2{display:none}body:not([data-step="s3"]) main{display:none}}
 @media print{aside,.top{display:none}.app{display:block}body{background:#fff;color:#000}.msg{box-shadow:none;break-inside:avoid;max-width:none}}
 #ocr{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:50;pointer-events:none;padding:16px}
 #ocr[hidden]{display:none}
@@ -121,9 +121,10 @@ details{margin-top:10px}summary{cursor:pointer;font-size:12px;font-weight:700;co
 </details></section>
 </div>
 </aside>
+<div class="sidebar-resizer" id="sidebarResizer" role="separator" aria-label="Redimensionner le panneau latéral" aria-orientation="vertical" aria-valuemin="240" aria-valuemax="620" tabindex="0"></div>
 
 <main>
-<div class="top"><span class="ttl">Résultats</span><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><label class="chk" style="margin:0;font-size:12px"><input type="checkbox" id="dosH"> inclure handicap</label><button type="button" id="thb" title="Basculer clair / sombre">🌗</button><button type="button" onclick="exportDossier()">Exporter le dossier</button><button type="button" onclick="window.print()">Imprimer</button></div></div>
+<div class="top"><span class="ttl">Résultats</span><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button type="button" class="side-toggle" id="sideToggle" aria-expanded="true" title="Replier ou déployer le panneau gauche">◀ Réduire le panneau</button><label class="chk" style="margin:0;font-size:12px"><input type="checkbox" id="dosH"> inclure handicap</label><button type="button" id="thb" title="Basculer clair / sombre">🌗</button><button type="button" onclick="exportDossier()">Exporter le dossier</button><button type="button" onclick="window.print()">Imprimer</button></div></div>
 <div class="thread">
 <div class="msg hero" id="hero"><h3>Date de départ retenue</h3><div id="herores"><p class="note">Renseignez la date de naissance.</p></div></div>
 <div class="msg" id="chkc" hidden><h3>Contrôles de cohérence</h3><div id="chk"></div></div>
@@ -548,6 +549,18 @@ fi.addEventListener('change',()=>{imp([...fi.files]);fi.value=''});
 document.addEventListener('input',e=>e.target.classList&&e.target.classList.remove('auto'));
 $('ver').textContent='Version '+META.version+' · règles vérifiées en '+META.regles;$('vfoot').textContent='Version '+META.version+' :';
 document.querySelectorAll('.mnav button').forEach(b=>b.addEventListener('click',()=>{document.body.dataset.step=b.dataset.s;document.querySelectorAll('.mnav button').forEach(x=>x.classList.toggle('on',x===b))}));
+const app=document.querySelector('.app'),sideToggle=$('sideToggle'),resizer=$('sidebarResizer');
+let sideWidth=360,dragging=false;
+function setSideWidth(v){sideWidth=Math.max(240,Math.min(620,v));app.style.setProperty('--sidebar-width',sideWidth+'px');resizer.setAttribute('aria-valuenow',String(sideWidth))}
+function setSideCollapsed(v){app.classList.toggle('sidebar-collapsed',v);sideToggle.setAttribute('aria-expanded',String(!v));sideToggle.textContent=v?'▶ Déployer le panneau':'◀ Réduire le panneau';sideToggle.title=v?'Déployer le panneau gauche':'Replier le panneau gauche'}
+sideToggle.addEventListener('click',()=>setSideCollapsed(!app.classList.contains('sidebar-collapsed')));
+resizer.addEventListener('pointerdown',e=>{if(window.innerWidth<=820)return;dragging=true;resizer.setPointerCapture(e.pointerId);document.body.style.cursor='col-resize';document.body.style.userSelect='none'});
+resizer.addEventListener('pointermove',e=>{if(!dragging)return;setSideWidth(e.clientX-app.getBoundingClientRect().left)});
+function stopResize(){dragging=false;document.body.style.cursor='';document.body.style.userSelect=''}
+resizer.addEventListener('pointerup',stopResize);resizer.addEventListener('pointercancel',stopResize);
+resizer.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();setSideWidth(sideWidth+(e.key==='ArrowRight'?20:-20))}});
+setSideWidth(sideWidth);
+
 $('thb').addEventListener('click',()=>{const r=document.documentElement,d=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=d;$('thb').textContent=d==='dark'?'☀️':'🌙'});
 document.querySelectorAll('.goRes').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.body.dataset.step='s3';document.querySelectorAll('.mnav button').forEach(x=>x.classList.toggle('on',x.dataset.s==='s3'));document.getElementById('hero').scrollIntoView({behavior:'smooth'})}));
 calc();ckl();
