@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://fff3347.github.io/MoulinetteRetraiteIEG/"><img src="https://img.shields.io/badge/GitHub%20Pages-en%20ligne-brightgreen" alt="Page en ligne"></a>
-  <img src="https://img.shields.io/badge/version-3.3.8-blue" alt="Version 3.3.8">
+  <img src="https://img.shields.io/badge/version-3.4.0-blue" alt="Version 3.4.0">
   <img src="https://img.shields.io/badge/100%25-client--side-047857" alt="100% côté client">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-CC--BY--NC--4.0-orange" alt="Licence CC BY-NC 4.0"></a>
   <a href="https://github.com/FFF3347/MoulinetteRetraiteIEG/actions/workflows/ci.yml"><img src="https://github.com/FFF3347/MoulinetteRetraiteIEG/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
@@ -29,7 +29,7 @@ Tout est calculé dans votre navigateur : rien n'est envoyé ni enregistré.
 ## ✨ Ce que fait l'outil
 - Lit des PDF (glisser-déposer, détection automatique du type, OCR pour les scans, bibliothèques chargées à la demande) et remplit les champs : trimestres, bonifications, **trimestres enfants réputés cotisés extraits du relevé (plafond 2, décret 2026-700)**, **repos compensateurs sommés sur toutes les lignes RC du CRI**, soldes congés/CET.
 - Barème handicap **pré-rempli** dans le simulateur selon l'âge visé (circulaire CNIEG 2024/13 : cotisée = A − (61 + 10×(âge−55))).
-- Calcule la date de départ en inactivité (1er du mois) pour chaque voie : âge légal, carrière longue (barème CNIEG), services actifs, handicap, avec la marge en trimestres — et retient la date la plus précoce (dispositif le plus favorable CNIEG).
+- Calcule les voies âge légal et carrière longue ; encadre les services actifs lorsque les dates de totalisation et la durée minimale IEG sont disponibles. Le scénario handicap exige les trimestres cotisés pendant les périodes reconnues (le total tous régimes n'est pas réutilisé). La date la plus précoce reste indicative et doit être confirmée par la CNIEG.
 - Trace la courbe du NR (toutes les C01 enchaînées) avec une projection linéaire à 60, 62 et 64 ans.
 - Calcule la date d'envoi de la demande de mise en inactivité et le bonus pré-retraite, détaille les jours avant le départ (CET, congés, RTT, repos compensateurs), et fournit les valeurs à reporter dans e-VD.
 - Propose un **simulateur de scénarios** (poste en service actif à 100 %/50 %, handicap, trimestres enfants), des contrôles de cohérence entre documents et un dossier A4 exportable (sans nom ni numéro de sécurité sociale).
@@ -52,7 +52,7 @@ Tout est calculé dans votre navigateur : rien n'est envoyé ni enregistré.
 - `docs/architecture.svg` : schéma de fonctionnement.
 - `docs/sources/` : copies locales des circulaires CNIEG citées (liens « copie locale » dans l'outil et le README).
 - `docs/audit-2026-12-17.md` : dernier audit global du projet.
-- `CHANGELOG.md` : historique des versions (1.0 → 3.3.6).
+- `CHANGELOG.md` : historique des versions (1.0 → 3.4.0).
 - `tests/` : tests de non-régression du moteur (`node tests/run-tests.js`) + validation statique (`python3 tests/validate.py`), exécutés en CI (`.github/workflows/ci.yml`).
 - `.github/` : workflow CI + template de bug. `CONTRIBUTING.md` : procédure de contribution (tests obligatoires, confidentialité, bump de version).
 
@@ -76,12 +76,12 @@ Tout est calculé dans votre navigateur : rien n'est envoyé ni enregistré.
 
 **Comment connaître la valeur 0/1/2 des trimestres enfants réputés cotisés ?** Sur votre relevé de carrière (info-retraite.fr), ligne « majoration / bonification pour enfants » : retenir **au plus 2 trimestres** (décret n° 2026-700, effet au 01/09/2026, application automatique). La date de naissance de l'enfant ne compte pas ici.
 
-**Le barème handicap est-il intégré ?** Oui : le simulateur pré-remplit les trimestres cotisés requis selon l'âge visé (formule A−(61+10×(âge−55)), circulaire CNIEG 2024/13, à compter du 01/01/2025) ; la valeur reste modifiable.
+**Le barème handicap est-il intégré ?** Oui : le simulateur pré-remplit le nombre de trimestres requis selon l'âge visé (circulaire CNIEG 2024/13). Il faut aussi saisir séparément les trimestres effectivement cotisés pendant une période de handicap reconnue ; le total de carrière tous régimes ne suffit pas. La projection future suppose 4 trimestres cotisés par an.
 
 **Comment signaler un bug ou une incohérence ?** Via les *Issues* de ce dépôt, en précisant la voie de départ concernée et les documents utilisés (anonymisés).
 
 ## ⚠️ Limites connues
-Durée cotisée en situation de handicap non connue du relevé (le barème CNIEG est pré-rempli dans le simulateur, circ. 2024/13) ; prise en compte des bonifications de services actifs dans la durée cotisée et des trimestres enfants (décret n° 2026-700) à confirmer auprès de la CNIEG ; règles CET et bonus pré-retraite issues de documents internes, à valider avec les RH ; pas de calcul du montant de la pension ni de la décote.
+Durée cotisée en situation de handicap à saisir manuellement ; durée de services actifs et ancienneté IEG à confirmer sur le relevé CNIEG (les dates de totalisation ne sont pas toutes modélisées) ; palier 1 pour les générations 1975+ confirmé dans un cas individuel mais non généralisé automatiquement ; catégories/plafonds de trimestres réputés cotisés carrière longue à vérifier ; bonifications services actifs et trimestres enfants à confirmer selon le dossier ; règles CET et bonus pré-retraite issues de documents internes, à valider avec les RH ; pas de calcul du montant de la pension ni de la décote.
 
 ## 🔒 Confidentialité
 Tout est calculé dans le navigateur : **rien n'est envoyé ni enregistré** (hors chargement à la demande des bibliothèques depuis cdnjs). Ne saisissez ni nom ni numéro de sécurité sociale. Ne déposez jamais de documents personnels dans ce dépôt (voir `.gitignore`) ; les captures et exemples doivent être anonymisés.
