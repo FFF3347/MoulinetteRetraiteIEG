@@ -1,220 +1,240 @@
 # Cartographie des données — Moulinette retraite IEG
 
-- **État analysé :** branche `main`, version applicative **3.5.3**
-- **Commit de référence :** `f016f3b38feddc08446a8cbaf35c83b7878bfa5b`
-- **Date de l'analyse :** 21 décembre 2026
-- **Méthode :** inventaire direct du code `index.html`, des champs HTML, des extracteurs PDF, des fonctions de calcul, des tests, de `data/rules.json`, de `data/modele-donnees.json` et de la documentation existante.
-- **Périmètre :** cartographie fonctionnelle et technique de ce que la version 3.5.3 fait réellement. Ce document ne constitue pas une validation juridique des règles de retraite.
+- **Version applicative analysée :** 3.5.4
+- **Branche :** `main`
+- **Commit de référence :** `fa418f9ed56d6462cea068b6737bb0d30ca3de04`
+- **Date de reconstruction :** 21 décembre 2026
+- **Méthode :** ré-inventaire direct du HTML, des identifiants de champs, des fonctions JavaScript, des extracteurs PDF/OCR, des flux de calcul, des tests, du référentiel métier et du modèle JSON. La cartographie décrit le comportement réellement exécuté, pas le comportement souhaité.
+- **Périmètre :** données lues, saisies, transformées, calculées, affichées et exportées. Cette cartographie n'est pas une validation juridique des règles de retraite.
 
-> **Règle de lecture.** « Automatique » signifie qu'une valeur est effectivement extraite ou calculée par le code actuel. La présence d'un champ dans le modèle JSON ou dans le référentiel métier ne prouve pas qu'il est utilisé par l'application.
+> **Convention essentielle :** une donnée « automatique » est effectivement extraite ou calculée par le code. Une donnée présente dans `data/modele-donnees.json` ou `data/rules.json` n'est pas nécessairement utilisée par le moteur.
 
-## 1. Architecture réelle des données
+## 1. Architecture réelle et circulation des données
 
-Le fonctionnement observé est le suivant :
+Le moteur est une application statique, sans serveur métier ni base de données. Le flux réel est :
 
-1. L'utilisateur importe un ou plusieurs PDF.
-2. Le navigateur extrait le texte avec PDF.js. Si le texte exploitable est insuffisant, Tesseract réalise un OCR après rendu des pages.
-3. `typ()` identifie un type parmi C01, relevé de carrière, CRI, CET et notification MDPH.
-4. `ext()` applique des expressions régulières propres au type de document et alimente un objet temporaire d'import.
-5. `appl()` reporte une partie de ces valeurs dans les champs HTML, marque les champs auto-remplis et conserve des métadonnées dans `DOCS` et des séquences C01 dans `C01S`.
-6. `calc()`, `sim()`, `nr()`, `chk()` et `fin()` calculent les résultats, contrôles et estimations.
-7. Les résultats peuvent être imprimés ou exportés dans un dossier A4.
+1. **Entrée** — l'utilisateur dépose des PDF ou renseigne directement les champs de l'interface.
+2. **Lecture locale** — PDF.js extrait le texte des pages. Si le texte exploitable est insuffisant, le navigateur charge Tesseract.js et réalise un OCR page par page.
+3. **Typage** — `typ()` classe le document en C01, relevé de carrière, CRI, CET ou MDPH. Un type inconnu n'est pas exploité.
+4. **Extraction** — `ext(type, texte, objetTemporaire)` applique des motifs propres à chaque document.
+5. **Application** — `appl()` reporte les valeurs disponibles dans les champs HTML, leur ajoute une classe visuelle `auto`, complète les métadonnées `DOCS` et les séquences C01 `C01S`.
+6. **Calculs** — `calc()`, `sim()`, `nr()`, `chk()` et `fin()` produisent les voies de départ, comparaisons, courbes, alertes et estimations de fin de carrière.
+7. **Sortie** — affichage, impression ou génération d'un dossier A4 anonymisé via `exportDossier()`.
 
-**Important :** le modèle `data/modele-donnees.json` décrit un modèle normalisé souhaité/indicatif. Le moteur de la V3.5.3 ne construit pas cet objet complet : il utilise principalement des variables de formulaire, `DOCS`, `C01S` et des objets locaux. Le JSON de modèle n'est pas chargé par `index.html`.
+### Stockage runtime effectivement observé
+
+| Structure | Contenu | Durée / rôle |
+|---|---|---|
+| Champs DOM | Profil, hypothèses, paramètres, soldes et dates | Source de vérité pendant la session |
+| Objet temporaire d'import | Valeurs extraites d'un ou plusieurs PDF | Agrège les résultats avant `appl()` |
+| `DOCS` | Métadonnées par document : dates, totaux et alertes d'extraction | Contrôles de cohérence |
+| `C01S` | Fiches C01 indexées par contrat, points NR et métadonnées | Courbe NR et contrôles |
+| `ov` | Corrections manuelles des jours calculés, indexées par source | Recalcul de fin de carrière |
+| `voieBaseRows` / `scenarioVoies` | Options de départ issues du calcul de référence et des scénarios | Construction dynamique de « Voie retenue » |
+
+**Il n'existe pas d'objet carrière normalisé unique alimentant tous les calculs.** Le code travaille surtout avec les champs du formulaire et quelques objets JavaScript. Les documents ne sont pas envoyés à un serveur et aucune persistance applicative n'est implémentée. Les bibliothèques PDF/OCR sont toutefois chargées depuis un CDN à la demande.
 
 ## 2. Inventaire des documents et des extractions
 
-| Document | Détection | Données effectivement extraites | Destination / utilisation | Limites constatées |
+| Document | Détection par `typ()` | Valeurs extraites par `ext()` | Affectation / usage | Limites réelles |
 |---|---|---|---|---|
-| Fiche carrière C01 | « Fiche C01 » ou « Déroulement de carrière » | Date de naissance ; date d'entrée IEG ; code de contrat ; unité/affectation textuelle ; points NR datés ; NR de l'en-tête ; date d'édition | `nais`, `entree`, `C01S`; courbe NR et contrôles croisés | Les fonctions d'extraction ne reconstituent pas un historique exhaustif des emplois, taux de service actif, interruptions, motifs et quotités. La donnée « unité » est conservée dans la séquence mais peu exploitée. |
-| Relevé de carrière tous régimes | « Relevé de carrière » | Total trimestres + jours ; trimestres par année ; bonifications services actifs CNIEG ; majorations/bonifications enfants ; périodes datées avec taux pour estimation des services actifs ; dates d'édition et début d'affiliation | `T0`, `an`, `t16/t18/t20/t21`, `bon`, `enf`, `sa`, `DOCS.rel` | Le relevé n'est pas interprété comme une carrière détaillée par nature de trimestre. Les lignes annuelles ne distinguent pas de façon fiable cotisés, assimilés et réputés cotisés. |
-| Extrait GTA / CRI | « Compte rendu individuel » ou « Éléments variables de temps » | Soldes fin de mois de congés annuels, congés d'ancienneté, RTT/dû ; lignes RC détectées et sommées ; date d'édition | `CA`, `ANC`, `RTT`, `RC`, `DOCS.cri`; calcul des jours avant départ et contrôles de fraîcheur | Le CRI peut être provisoire et daté d'un mois précis. L'extracteur retient le dernier nombre d'une suite pour certains soldes. Les autres rubriques du CRI ne sont pas toutes modélisées. |
-| Relevé CET | « Votre situation au » et « ÉPARGNE TEMPS » | Solde heures/jours repéré dans les séquences numériques ; horaire journalier estimé à partir du ratio heures/jours ; date de situation si format reconnu | `CET`, `hh`, `DOCS.cet`; calcul de fin de carrière | Pas de reconstitution fiable de toutes les opérations, sous-comptes, monétisable/non monétisable/abondement ni valorisation en euros, malgré leur présence dans le modèle JSON. |
-| Notification MDPH | « MDPH », « CDAPH » ou « Maison Départementale » | Détection d'une attribution de RQTH ; détection d'une mention explicite de taux inférieur à 50 % | `rq`, `tx` | Ne lit pas de façon générale les dates de validité, le taux ≥50 %, les périodes successives ou les décisions détaillées. La date de reconnaissance ≥50 % reste à saisir. |
+| Fiche carrière C01 | « Fiche C01 » ou « Déroulement de carrière » | Date de naissance, date d'entrée IEG, suffixe contrat, unité textuelle, points NR datés, NR d'en-tête, date d'édition | `nais`, `entree`, `C01S`; courbe NR et cohérence | Ne reconstitue pas l'historique complet des emplois, catégories, taux actifs, interruptions ou quotités. |
+| Relevé de carrière tous régimes | « Relevé de carrière » | Total trimestres + jours ; trimestres par année ; bonifications services actifs CNIEG ; majorations/bonifications enfants ; périodes datées avec taux ; dates d'édition et d'affiliation | `T0`, `an`, `t16/t18/t20/t21`, `bon`, `enf`, `sa`, `DOCS.rel` | Les lignes annuelles ne ventilent pas de façon fiable les trimestres cotisés, assimilés et réputés cotisés. |
+| Extrait GTA / CRI | « Compte rendu individuel » ou « Éléments variables de temps » | Soldes fin de mois CA, ancienneté, RTT ; lignes RC reconnues et sommées ; date d'édition | `CA`, `ANC`, `RTT`, `RC`, `DOCS.cri` | Extraction par motifs textuels ; le document peut être provisoire et ne représente qu'un mois. |
+| Relevé CET | « Votre situation au » et « ÉPARGNE TEMPS » | Dernière ligne numérique candidate heures/jours ; ratio horaire ; date de situation si format reconnu | `CET`, `hh`, `DOCS.cet` | Pas de reconstitution fiable des compartiments, opérations, abondements, montants en euros ou règles de monétisation. |
+| Notification MDPH | « MDPH », « CDAPH » ou « Maison Départementale » | Détection d'une attribution de RQTH ; détection d'un taux explicitement inférieur à 50 % | `rq`, `tx` | Les dates de validité et le taux ≥50 % ne sont pas extraits de manière générale. La date de reconnaissance ≥50 % reste à saisir. |
 
-### 2.1 Détail des extractions C01
+### 2.1 C01 — contenu conservé
 
-Les C01 importées sont stockées dans `C01S`, indexées par code de contrat. Les points NR sont des couples période/valeur. Les C01 sont ensuite fusionnées chronologiquement pour tracer le NR, en retenant la valeur la plus élevée si plusieurs points tombent sur la même période.
+Chaque C01 est ajouté à `C01S` avec son suffixe de contrat, son unité textuelle, ses dates, son NR d'en-tête et ses points NR. Les points sont fusionnés chronologiquement. Si plusieurs valeurs sont présentes pour une même période, le code conserve la plus élevée.
 
-La courbe affiche une tendance globale et une tendance récente (fenêtre glissante de dix ans), projetées à 60, 62 et 64 ans. Elle exige au moins deux points datés distincts. Elle ne constitue pas une projection RH contractuelle.
+La courbe NR :
+- nécessite au moins deux points datés distincts ;
+- trace l'historique consolidé ;
+- calcule une tendance générale et une tendance récente sur une fenêtre glissante de dix ans ;
+- projette ces tendances à 60, 62 et 64 ans.
 
-### 2.2 Détail des extractions du relevé de carrière
+La projection est mathématique et indicative, pas un engagement RH.
 
-- Le total enregistré est converti en trimestres décimaux : trimestres + jours / 90.
-- Les lignes annuelles « AAAA N trim. » alimentent un dictionnaire par année.
-- Les cumuls avant 16, 18, 20 et 21 ans sont calculés à partir de ces seules lignes annuelles et de la date de naissance.
-- Les bonifications services actifs sont isolées dans `bon`.
-- Les lignes de majoration/bonification enfants sont additionnées puis plafonnées à deux trimestres pour le champ carrière longue.
-- Les périodes datées contenant des taux sont exploitées pour estimer les années de services actifs pondérées.
+### 2.2 Relevé de carrière — transformations
 
-**Point critique :** le nombre annuel de trimestres ne donne pas, à lui seul, la nature juridique de chaque trimestre. Il ne permet donc pas de déduire les trimestres cotisés pendant une période de handicap reconnue.
+- Le total « trimestres et jours » est converti en trimestres décimaux : trimestres + jours / 90.
+- Les motifs annuels `AAAA N trim.` alimentent un dictionnaire `yrs`.
+- Les cumuls avant 16, 18, 20 et 21 ans sont reconstruits à partir des seules lignes annuelles et de la date de naissance.
+- Les bonifications de services actifs sont isolées dans `bon`.
+- Les lignes enfants repérées par les mots « majoration/bonification » et « enfants » sont additionnées, puis plafonnées à deux trimestres dans `enf`.
+- Les périodes avec deux dates et deux taux en pourcentage alimentent une estimation de `sa`, pondérée par le taux extrait.
 
-### 2.3 Détail des extractions GTA / CET
+**Limite déterminante :** l'année et le nombre de trimestres ne disent pas, à eux seuls, si les trimestres sont cotisés, assimilés ou réputés cotisés. Le moteur ne sait donc pas déduire `shq` du relevé annuel.
 
-Les soldes GTA sont des heures. La conversion en jours utilise un horaire journalier saisi (par défaut 7 h pour les congés, 7 h pour le CET). Les RC sont sommés sur les lignes reconnues par le motif d'extraction. Le CET est converti en jours avec l'horaire CET.
+### 2.3 CRI et CET — transformations
 
-Le code calcule ensuite les congés générés pendant la prise du CET selon une hypothèse e-VD, ainsi que le bonus pré-retraite. Ces résultats sont des estimations dépendantes des paramètres et hypothèses, pas des soldes directement extraits.
+- Pour CA, ancienneté et RTT, le parseur retient le dernier nombre de la séquence reconnue comme solde de fin de mois.
+- Les lignes RC qui correspondent au motif d'extraction sont parcourues et leur dernière valeur numérique est additionnée.
+- Le CET est recherché dans les séquences numériques heures/jours/montant. Le dernier triplet admissible est retenu ; le ratio heures/jours peut alimenter `hh` si sa valeur est comprise dans l'intervalle prévu par le code.
+- Les heures sont converties en jours lors du calcul de fin de carrière avec les paramètres horaires.
+
+Ces méthodes sont dépendantes de la mise en page et des libellés des documents. Une extraction verte doit être vérifiée par l'utilisateur.
 
 ## 3. Dictionnaire des champs de saisie
 
 ### 3.1 Profil et durée d'assurance
 
-| ID technique | Libellé / sens | Origine actuelle | Rôle |
+| ID | Libellé / sens | Origine | Utilisation |
 |---|---|---|---|
 | `nais` | Date de naissance | C01 ou saisie | Génération, âges et barèmes |
-| `entree` | Date d'entrée dans les IEG | C01 ou saisie | Ancienneté IEG, contrôles et services actifs |
-| `T0` | Trimestres enregistrés tous régimes | Relevé ou saisie | Base de durée d'assurance |
-| `an` | Dernière année complète du relevé | Relevé ou saisie | Date d'arrêt des données et projection |
-| `dar` | Durée d'assurance requise | Valeur issue du barème générationnel, modifiable | Taux plein / durée requise |
+| `entree` | Date d'entrée IEG | C01 ou saisie | Ancienneté IEG, services actifs et contrôles |
+| `sa` | Années de services actifs | Estimation du relevé ou saisie | Voie services actifs |
+| `T0` | Trimestres enregistrés tous régimes | Relevé ou saisie | Durée d'assurance et projections |
+| `an` | Dernière année complète du relevé | Relevé ou saisie | Arrêt des données et projections |
+| `dar` | Durée d'assurance requise | Barème générationnel, modifiable | Seuil de durée |
 | `bon` | Bonifications services actifs | Relevé ou saisie | Variante avec/sans bonifications |
-| `bonOK` | Inclure les bonifications dans la variante | Case cochée par défaut | Modifie la durée utilisée dans les scénarios |
-| `t16`, `t18`, `t20`, `t21` | Trimestres acquis avant les âges repères | Cumul automatique des lignes annuelles, sinon saisie | Condition de début précoce carrière longue |
+| `bonOK` | Inclure les bonifications dans la variante | Case cochée par défaut | Hypothèse de calcul |
+| `t16`, `t18`, `t20`, `t21` | Trimestres avant âges repères | Cumul automatique des lignes annuelles ou saisie | Début précoce carrière longue |
 | `enf` | Trimestres enfants réputés cotisés (0 à 2) | Extraction du relevé ou saisie | Ajout à la durée carrière longue |
 
-### 3.2 Services actifs et scénarios
+### 3.2 Scénarios
 
-| ID technique | Libellé / sens | Origine actuelle | Rôle |
+| ID | Libellé / sens | Origine | Utilisation |
 |---|---|---|---|
-| `sa` | Années de services actifs | Estimation des périodes du relevé ou saisie | Détermination prudente de la voie services actifs |
-| `sst` | Date de début du poste testé | Saisie scénario | Projection d'une période future |
-| `stx` | Taux de service actif du poste testé | Saisie scénario | Pondération de la période future |
-| `senf` | Trimestres enfants supplémentaires du scénario | Saisie scénario | Test d'une hypothèse alternative |
-| `dosH` | Option de dossier/export lié au handicap | Saisie UI | Paramètre d'affichage/export ; ne remplace pas les justificatifs |
-
-### 3.3 Handicap
-
-| ID technique | Libellé / sens | Origine actuelle | Rôle |
-|---|---|---|---|
-| `rq` | RQTH présente | Détection MDPH ou saisie | Contrôle d'information |
-| `tx` | Taux d'incapacité connu (<50 %, ≥50 %, inconnu) | Détection partielle MDPH ou saisie | Qualification de la voie handicap |
-| `shd` | Date de reconnaissance ≥50 % | Saisie | Date de reconnaissance retenue dans le scénario |
-| `hstart` | Début connu des difficultés de santé | Saisie | Alerte sur une éventuelle étude rétroactive |
+| `sst` | Date de début du futur poste testé | Saisie | Début de période projetée |
+| `stx` | Taux de services actifs du futur poste (0, 50 ou 100 %) | Saisie | Pondération de la période future |
+| `senf` | Trimestres enfants supplémentaires (0 à 2) | Saisie | Hypothèse alternative de carrière longue |
+| `shd` | Date de reconnaissance d'un taux ≥50 % | Saisie | Début de période handicap reconnue dans le scénario |
+| `shq` | Trimestres déjà cotisés pendant une période de handicap reconnue | Saisie manuelle | Base de durée cotisée handicap |
+| `hage` | Âge minimal handicap testé | Sélecteur | Seuil d'âge |
+| `srq` | Trimestres cotisés requis selon barème | Pré-rempli selon âge/génération, modifiable | Seuil de durée handicap |
+| `hstart` | Début connu des difficultés de santé | Saisie | Analyse informative d'une éventuelle étude rétroactive |
 | `hrqth` | Début de RQTH | Saisie | Analyse informative, notamment RQTH seule après 2016 |
-| `hevidence` | Disponibilité des justificatifs médicaux anciens | Saisie | Qualifie les conseils de démarche |
-| `shq` | Trimestres cotisés pendant les périodes de handicap reconnues | Saisie manuelle | Condition indispensable au calcul handicap |
-| `hage` | Âge minimal testé (55 à 64 ans selon options) | Saisie / valeur par défaut | Âge d'ouverture testé |
-| `srq` | Trimestres cotisés requis selon barème CNIEG | Pré-rempli selon âge et génération, modifiable | Seuil de durée cotisée handicap |
+| `hevidence` | Disponibilité de justificatifs médicaux anciens | Saisie | Oriente les messages d'accompagnement |
+| `hevolution` | Zone de restitution de l'analyse handicap | Calcul | Messages d'information, sans décision administrative |
+| `dosH` | Inclure les éléments handicap dans le dossier exporté | Case d'affichage | Contrôle du contenu exporté |
 
-**Non-automatisation volontaire :** `shq` n'est pas déduit du total `T0`, des trimestres annuels ou des trimestres avant 16–21 ans. Il faut rapprocher les périodes administrativement reconnues et les périodes réellement cotisées. La date de début des difficultés médicales ne vaut pas reconnaissance administrative rétroactive. La V3.5.3 propose de solliciter une étude CNIEG mais n'ajoute aucun trimestre ancien automatiquement.
+### 3.3 Temps et fin de carrière
 
-### 3.4 Fin de carrière et temps
-
-| ID technique | Libellé / sens | Origine actuelle | Rôle |
+| ID | Libellé / sens | Origine | Utilisation |
 |---|---|---|---|
 | `hc` | Heures par jour pour congés | Valeur par défaut / saisie | Conversion heures en jours |
-| `hh` | Heures par jour pour CET | Estimation du relevé CET ou saisie | Conversion CET en jours |
-| `dsol` | Date des soldes GTA | Saisie | Référence des soldes |
-| `CA` | Congés annuels (heures) | CRI ou saisie | Jours à poser |
-| `ANC` | Congés d'ancienneté (heures) | CRI ou saisie | Jours à poser |
-| `RTT` | Réduction horaire due (heures) | CRI ou saisie | Jours à poser |
-| `RC` | Repos compensateurs (heures) | CRI ou saisie | Jours à poser |
-| `CET` | CET total à poser (heures) | CET ou saisie | Jours à poser |
-| `alsace` | Option jours fériés Alsace-Moselle | Case | Calendrier de jours ouvrés |
+| `hh` | Heures par jour pour CET | Estimation CET ou saisie | Conversion CET en jours |
+| `dsol` | Date des soldes GTA | Saisie | Date de référence des soldes |
+| `CA` | Congés annuels en heures | CRI ou saisie | Jours à poser |
+| `ANC` | Congés d'ancienneté en heures | CRI ou saisie | Jours à poser |
+| `RTT` | Réduction horaire due en heures | CRI ou saisie | Jours à poser |
+| `RC` | Repos compensateurs en heures | CRI ou saisie | Jours à poser |
+| `CET` | CET total à poser en heures | CET ou saisie | Jours à poser |
+| `alsace` | Calendrier Alsace-Moselle | Case | Jours fériés supplémentaires |
 | `cag` | Estimer les congés générés pendant le CET | Case cochée par défaut | Estimation complémentaire |
-| `voie` | Voie de départ sélectionnée | Résultat calculé / choix | Alimente la date envisagée |
-| `dep` | Date de départ en inactivité envisagée | Sélection ou saisie | Calcul fin de carrière |
-| `dem` | Date d'envoi de la demande | Saisie ou date recommandée | Calcul du bonus pré-retraite |
-| `ov_*` | Jours retenus par source | Saisie dynamique | Permet de corriger les jours calculés |
+| `voie` | Voie/date sélectionnée | Calcul de référence + scénarios + choix utilisateur | Alimente la date de départ |
+| `dep` | Départ en inactivité envisagé | Sélection ou saisie | Calendrier de fin de carrière |
+| `dem` | Date d'envoi de la demande | Saisie ou date recommandée | Bonus pré-retraite |
+| `ov_*` | Jours retenus par source | Saisie dynamique | Correction manuelle des jours calculés |
 
-## 4. Données calculées et flux de dépendances
+### 3.4 Paramètres et éléments d'interface notables
 
-| Résultat / donnée calculée | Dépendances principales | Fonction / traitement | Niveau d'automatisation |
+| ID | Rôle |
+|---|---|
+| `fi`, `dz`, `fl`, `ckl` | Import PDF, zone de dépôt, liste des fichiers et checklist |
+| `s1`, `s2`, `s3`, `mnav` | Navigation par étapes |
+| `res`, `herores`, `nrres`, `simres`, `fin` | Zones de résultats |
+| `chk`, `chkc` | Contrôles de cohérence |
+| `simDet` | Ouverture/fermeture du simulateur |
+| `sidebarResizer`, `sideToggle` | Redimensionnement et repli du panneau latéral |
+| `thb` | Bascule de thème |
+| `dossier` | Conteneur du dossier A4 imprimable |
+| `vfoot`, `ver` | Version affichée |
+
+## 4. Données calculées et règles de dépendance
+
+| Résultat | Entrées principales | Fonction / traitement | Limite |
 |---|---|---|---|
-| Âge légal et date d'ouverture | `nais`, `T0`, `dar`, `an` | Barème générationnel et projection à 4 trimestres/an | Automatique, sous hypothèse |
-| Début précoce carrière longue | `nais`, `t16/t18/t20/t21` | Seuil de 5 trimestres (4 pour naissance oct.–déc.) avant fin de l'année repère | Automatique si historique annuel suffisamment renseigné |
-| Durée carrière longue | `T0`, `bon`, `bonOK`, `enf`, `dar`, `an` | Deux variantes avec/sans bonifications, ajout des trimestres enfants ; projection | Partiel : `T0` est un proxy, pas une ventilation exhaustive des périodes cotisées |
-| Services actifs | `sa`, `entree`, génération ; scénario `sst/stx` | Barèmes, ancienneté IEG minimale, projection conditionnelle | Partiel : chronologie des paliers, interruptions et taux historiques incomplets |
-| Handicap | `shd`, `hage`, `srq`, `shq` | Date la plus tardive entre âge minimal, durée cotisée projetée et reconnaissance | Partiel : `shq` et reconnaissance sont manuels ; projection future à 4 trimestres/an |
-| Analyse rétroactivité handicap | `hstart`, `hrqth`, `shd`, `hevidence` | Messages d'information et recommandation de demande d'étude CNIEG | Automatique à partir des dates déclarées, sans décision ni validation de périodes |
-| Courbe NR | Points NR C01, dates, âge | Fusion des contrats, régression globale et fenêtre récente de dix ans | Automatique sur les points extraits |
-| Contrôles de cohérence | `DOCS`, `C01S`, dates, totaux | Contrôles de fraîcheur, continuité et concordance inter-documents | Automatique, règles heuristiques |
-| Jours à poser | `CA/ANC/RTT/RC/CET`, `hc/hh`, `dep/dem`, options | Conversion heures/jours, congés générés CET, bonus, jours ouvrés/fériés | Automatique sous hypothèses et corrections manuelles |
-| Dossier A4 / valeurs e-VD | Résultats, soldes et paramètres | Génération HTML imprimable/anonymisée | Automatique, sous réserve de vérification des valeurs |
+| Âge légal | `nais`, `T0`, `dar`, `an` | Barème générationnel ; projection future à 4 trimestres/an | Hypothèse de continuité |
+| Carrière longue | `nais`, `t16/t18/t20/t21`, `T0`, `bon`, `bonOK`, `enf`, `dar`, `an` | Seuil de début précoce ; variantes avec/sans bonifications et projection | `T0` ne distingue pas toutes les natures de trimestres ni les plafonds |
+| Services actifs | `sa`, `entree`, génération ; `sst/stx` en scénario | Ancienneté IEG minimale, âge de référence et période future pondérée | Chronologie historique des paliers et interruptions incomplète |
+| Handicap | `shd`, `hage`, `srq`, `shq` | Date finale = condition la plus tardive entre âge minimal, durée cotisée projetée et reconnaissance | `shq` et reconnaissance sont manuels ; projection future à 4 trimestres/an |
+| Étude rétroactivité handicap | `hstart`, `hrqth`, `shd`, `hevidence` | Messages d'information et recommandation de demander une étude à la CNIEG | Ne reconnaît aucune période et n'ajoute aucun trimestre |
+| Courbe NR | Points NR des C01, dates, âge | Consolidation, régressions et projections 60/62/64 | Exige au moins deux points datés |
+| Contrôles | `DOCS`, `C01S`, dates, totaux | Fraîcheur, cohérence inter-documents, trous de C01, écarts de totaux | Contrôles heuristiques |
+| Jours à poser | `CA/ANC/RTT/RC/CET`, `hc/hh`, `dep/dem`, options | Conversion, congés générés pendant CET, bonus et jours ouvrés/fériés | Hypothèses e-VD/RH à confirmer |
+| Dossier A4 | Résultats, paramètres et sources | Construction HTML imprimable anonymisée | Les champs et résultats affichés restent à contrôler |
 
-## 5. Référentiel métier : couverture et statut
+### 4.1 Construction de « Voie retenue » — comportement V3.5.4
 
-Le fichier `data/rules.json` contient les familles suivantes :
+Avant le correctif, la liste déroulante était reconstruite uniquement à partir des voies datées de la situation de référence (`rows` dans `calc()`). Les dates calculées par `sim()` étaient visibles dans le tableau comparatif, mais absentes de la liste.
 
-| Famille | Contenu | Statut observé dans le référentiel |
-|---|---|---|
-| Périmètre IEG | Date de fermeture du régime spécial, affiliation minimale, suspension LFSS 2026 | Vérifié |
-| Âge légal | Barème par génération | Vérifié |
-| Mise en inactivité employeur | Âge de mise en inactivité | Vérifié |
-| Durée d'assurance requise | Trimestres requis selon génération | Vérifié |
-| Carrière longue | Paliers d'âge, début précoce, trimestres enfants, bonifications | Règle principale marquée vérifiée ; limites de durée cotisée documentées |
-| Services actifs | Ancienneté IEG, paliers 3/6/9/12/15 ans, générations 1975+, bonifications | Règle générale marquée vérifiée ; calcul de plusieurs chronologies non automatisé |
-| Handicap | Seuil, âge, durée cotisée, majoration et justificatifs | Vérifié dans le référentiel ; reconstitution individuelle non automatisée |
-| Situation familiale / parent | Un, deux, trois enfants et extinction des dispositifs | Non vérifié dans le référentiel |
-| Autres cas d'ouverture | Invalidité, longue maladie, parent d'enfant handicapé, etc. | Informative, sans calcul automatique |
-| Conventions de calcul | 90 jours/trimestre, plafond annuel, projection | Vérifié |
-| Décote / surcote | Références | À compléter / non vérifié |
-| CET et congés | Règles d'entreprise, conversion et documentation | Premier jet / à documenter |
-| Mise en inactivité et congés e-VD | Demande, bonus, calendrier et hypothèses | Non vérifié officiellement |
-| Dispositif le plus favorable | Application de la date la plus favorable | Vérifié selon courrier CNIEG cité |
-| Études préalables CNIEG | Conditions d'âge d'étude | Vérifié selon courrier CNIEG cité |
+Depuis la V3.5.4 :
+- `voieBaseRows` conserve les options datées de la situation de référence ;
+- `scenarioVoies` conserve les dates calculées pour le poste futur avec services actifs et pour le handicap reconnu à 50 % ou plus ;
+- `voieOptionsMarkup()` fusionne les options et regroupe les libellés lorsque plusieurs voies ont la même date ;
+- `refreshVoieOptions()` reconstruit la liste en préservant la sélection si la date reste disponible ;
+- les options de scénario sont recalculées à chaque actualisation des hypothèses.
 
-Le référentiel `rules.json` est documentaire : **le moteur ne le charge pas dynamiquement**. Les règles effectivement exécutées sont codées dans `index.html`. Il faut donc maintenir la cohérence entre le code et le référentiel lors de chaque évolution.
+Une option de scénario n'est proposée que si le scénario concerné dispose effectivement d'une date calculée. Une RQTH seule ne génère pas une date handicap.
 
-## 6. Modèle de données JSON : écart avec l'application réelle
+## 5. Données qui ne sont volontairement pas automatisées
 
-`data/modele-donnees.json` présente un schéma conceptuel comprenant notamment :
+### Handicap — `shq`
 
-- personne : naissance, enfants, RQTH, périodes ;
-- IEG : entreprise, statut, emploi, périodes CNIEG, événements de carrière ;
-- relevé retraite : total, ventilation annuelle/par régime, bonifications, périodes hors IEG ;
-- temps : CRI, CET détaillé, opérations et soldes par compartiment ;
-- hypothèses de projection ;
-- contrôle et confidentialité.
+Le nombre de trimestres cotisés pendant une période de handicap reconnue reste manuel. Le code ne le déduit ni de `T0`, ni des lignes annuelles, ni des trimestres avant 16–21 ans. Il faut croiser :
+- les périodes administrativement reconnues ;
+- les périodes réellement cotisées ;
+- les justificatifs et relevés disponibles.
 
-À la date de l'analyse, ce schéma **n'est pas le stockage interne réellement utilisé** et plusieurs champs sont plus riches que les extractions présentes. Il ne faut pas s'en servir comme preuve qu'une information est actuellement lue ou calculée.
+La date de début des difficultés de santé n'est pas une date de reconnaissance administrative. La démarche de rétroactivité proposée par l'outil est une demande d'étude à la CNIEG, pas une reconnaissance automatique.
 
-## 7. Lacunes et priorités de fiabilisation
+### Services actifs
 
-### Priorité 1 — données déterminantes pour les droits
+Les périodes historiques détaillées et les dates exactes de totalisation des paliers ne sont pas systématiquement disponibles. Pour certaines générations, le moteur s'abstient de calculer une date lorsque la chronologie nécessaire manque. Le scénario futur applique une projection à partir de la date et du taux saisis ; elle reste une hypothèse.
 
-1. **Handicap — trimestres cotisés pendant les périodes reconnues (`shq`).** Construire une aide à la reconstitution à partir de périodes datées, taux reconnu, nature de la preuve et carrière annuelle détaillée. Ne jamais substituer le total tous régimes. Toute valeur calculée doit rester provisoire et validée par l'utilisateur.
-2. **Carrière longue — durée cotisée.** Distinguer durée d'assurance, trimestres cotisés et périodes réputées cotisées, avec plafonds par catégorie. Le total `T0` n'est pas une ventilation suffisante.
-3. **Services actifs — chronologie réelle.** Extraire les périodes successives, taux, interruptions, catégories et dates d'acquisition des paliers. Le seul total d'années `sa` ne suffit pas pour les générations où la date de totalisation détermine le droit.
-4. **C01 — historique professionnel structuré.** Extraire chaque ligne de déroulement de carrière avec dates début/fin, emploi, catégorie, taux et NR, et non uniquement les points NR.
+### Carrière longue
 
-### Priorité 2 — robustesse des imports
+Le relevé fournit un total tous régimes et des cumuls annuels, mais pas une ventilation exhaustive des trimestres cotisés, assimilés et réputés cotisés par catégorie. La durée carrière longue calculée reste donc à confirmer avec la CNIEG.
 
-5. **Relevé retraite — parser structuré.** Gérer explicitement les tableaux, les régimes multiples, les années, les périodes et les libellés de nature de trimestre ; éviter de se fier à une expression régulière globale après aplatissement des espaces.
-6. **MDPH — périodes et décisions.** Identifier les dates de début/fin et les taux exacts, en conservant la référence de la décision. Les périodes reconnues doivent pouvoir se chevaucher avec les périodes cotisées.
-7. **CET — soldes par compartiment.** Distinguer monétisable, non monétisable, abondement, heures, jours et euros ; détecter la date de situation sans inférence fragile.
-8. **CRI — soldes et dates.** Conserver les lignes extraites avec leur libellé et leur valeur source, au lieu de ne garder que des totaux. Identifier explicitement le caractère provisoire et le mois concerné.
+## 6. Référentiels JSON : rôle et écart avec le runtime
 
-### Priorité 3 — gouvernance des données
+### `data/rules.json`
 
-9. Introduire un objet de données runtime unique, versionné, avec valeur, unité, source documentaire, page/zone, date du document, méthode d'extraction, confiance, statut de validation utilisateur et éventuelles corrections manuelles.
-10. Séparer clairement **valeur source**, **valeur normalisée**, **valeur calculée** et **hypothèse**.
-11. Faire produire automatiquement un inventaire des champs HTML, des extracteurs, des variables lues par les calculs et des règles référencées ; comparer cet inventaire au présent dictionnaire.
-12. Ajouter des tests de fixtures anonymisées pour chaque famille de documents et des cas de formats PDF natifs/OCR.
+Ce fichier documente les règles, les sources et un indicateur de vérification. Il sert de référentiel de maintenance, mais **n'est pas chargé dynamiquement par `index.html`**. Les formules exécutées sont dans le JavaScript embarqué de `index.html`. Une modification du JSON ne modifie donc pas les calculs.
 
-## 8. Niveaux de confiance recommandés pour la suite
+### `data/modele-donnees.json`
 
-| Niveau | Définition | Exemple |
-|---|---|---|
-| A — source directe | Valeur extraite sans transformation significative et vérifiable dans le document | Date de naissance C01 |
-| B — normalisée | Valeur extraite puis convertie selon une règle explicite | Trimestres + jours / 90 |
-| C — calculée | Résultat obtenu à partir de plusieurs données tracées | Cumuls avant 18 ans |
-| D — estimée | Projection ou hypothèse dépendant du futur ou d'une approximation | 4 trimestres/an, date projetée |
-| E — manuelle / à confirmer | Saisie nécessaire ou qualification administrative non déductible | Trimestres handicap cotisés, reconnaissance rétroactive |
+Ce fichier est un modèle conceptuel normalisé avec des exemples fictifs : personne, enfants, RQTH, périodes IEG, relevé par année/régime, bonifications, CET détaillé, hypothèses et contrôle.
 
-Ces niveaux sont une proposition de gouvernance pour les prochaines versions ; ils ne sont pas encore implémentés dans l'interface.
+**Écart important :** son en-tête affirme que les extracteurs et la saisie manuelle produisent le même objet, mais ce n'est pas le fonctionnement constaté. Le runtime n'instancie pas ce modèle complet et ne conserve pas toutes ses propriétés. Plusieurs informations du modèle (ventilation par régime, périodes détaillées, compartiments CET, provenance et confiance champ par champ) ne sont pas extraites ou exploitées par le moteur actuel.
+
+## 7. Contrôles, tests et confidentialité
+
+- `tests/run-tests.js` exécute des tests moteur sans navigateur complet, avec des stubs DOM et des fixtures synthétiques.
+- Les fixtures présentes couvrent notamment un exemple CRI, un relevé de carrière avec enfants et un relevé sans ligne enfants.
+- Les tests vérifient les barèmes, extractions, projections, services actifs, handicap, analyse de rétroactivité, comparaison des scénarios, navigation mobile et depuis la V3.5.4 les options de « Voie retenue » issues des scénarios et la déduplication des dates.
+- `tests/validate.py` contrôle la structure HTML, les JSON, SVG, versions, liens locaux et quelques invariants d'interface.
+- Les documents PDF sont lus localement. Les scripts PDF.js/Tesseract sont téléchargés depuis cdnjs à la demande ; aucune transmission des PDF vers un service d'extraction n'est prévue.
+- Aucun stockage applicatif persistant n'est implémenté. Le dépôt ne doit pas recevoir de documents personnels.
+
+## 8. Lacunes et priorités de fiabilisation
+
+1. **Priorité critique — nature des trimestres :** structurer les trimestres cotisés, assimilés et réputés cotisés par régime, période et catégorie ; conserver la source de chaque donnée.
+2. **Handicap :** construire une aide de rapprochement entre périodes reconnues et périodes cotisées pour fiabiliser `shq`, sans automatiser une reconnaissance administrative.
+3. **Services actifs :** extraire les périodes successives, taux, interruptions, catégories et dates de totalisation des paliers depuis les documents pertinents.
+4. **C01 :** extraire l'historique professionnel structuré (dates, emplois, catégories, taux, interruptions) au-delà des points NR.
+5. **MDPH :** extraire les décisions, taux exacts et dates de validité, tout en conservant la référence de la décision.
+6. **CRI :** conserver chaque ligne source, libellé, valeur et date de situation avant agrégation.
+7. **CET :** distinguer les compartiments monétisable, non monétisable, abondement, heures, jours et euros ; tracer les opérations.
+8. **Architecture runtime :** introduire un modèle de données unique avec valeur source, valeur normalisée, valeur calculée ou hypothèse, provenance, page/zone, méthode d'extraction, confiance et validation utilisateur.
+9. **Génération documentaire :** produire automatiquement l'inventaire des identifiants HTML, variables consommées par les fonctions et dépendances, puis comparer ce résultat au présent document.
+10. **Tests :** ajouter des fixtures anonymisées pour chaque type de document, plusieurs formats natifs/OCR et les cas limites de mise en page.
 
 ## 9. Fichiers examinés
 
-- `index.html` — interface, import PDF/OCR, extracteurs, calculs, contrôles, export.
-- `data/rules.json` — référentiel métier et sources.
-- `data/modele-donnees.json` — modèle conceptuel normalisé.
-- `tests/run-tests.js`, `tests/validate.py` — couverture et validations automatisées.
-- `tests/fixtures/*` — exemples fictifs de relevés et CRI.
-- `README.md`, `accueil.html`, `CHANGELOG.md` — description fonctionnelle et historique.
-- `docs/audit-2026-12-21.md` — audit antérieur V3.4.0, utilisé comme historique et non comme état actuel.
+- `index.html` — interface, import PDF/OCR, extracteurs, moteur, contrôles et export.
+- `data/rules.json` — référentiel métier documentaire.
+- `data/modele-donnees.json` — modèle conceptuel normalisé, non instancié par le runtime.
+- `tests/run-tests.js`, `tests/validate.py` et `tests/fixtures/*` — tests et fixtures.
+- `README.md`, `accueil.html`, `CHANGELOG.md` — documentation utilisateur et historique.
+- `docs/architecture.svg` — schéma général d'architecture.
+- `docs/audit-2026-12-17.md`, `docs/audit-2026-12-21.md` — audits antérieurs, utilisés comme contexte historique et non comme substitut à l'analyse du code courant.
 
 ## 10. Conclusion
 
-La V3.5.3 sait déjà extraire automatiquement plusieurs données utiles et produit des calculs transverses. Toutefois, son moteur reste fondé sur des champs de formulaire et des extracteurs ciblés, pas sur une base de carrière exhaustive et normalisée.
+La V3.5.4 extrait automatiquement plusieurs données utiles et produit des projections transverses, mais le moteur demeure une application à champs de formulaire et extracteurs ciblés. Il ne dispose pas encore d'une carrière normalisée, exhaustive et sourcée par période.
 
-Les deux points les plus sensibles sont **la nature des trimestres** (cotisés, assimilés, réputés cotisés) et **la chronologie des périodes** (handicap, services actifs, carrière IEG). Ce sont précisément les informations que les totaux globaux ne permettent pas de reconstituer. La prochaine évolution structurante devrait donc être la mise en place d'un véritable modèle runtime sourcé et daté, avant d'ajouter davantage d'automatismes.
+Les risques les plus importants restent la **nature juridique des trimestres**, la **chronologie des périodes de services actifs** et le **rapprochement entre périodes reconnues et périodes cotisées pour le handicap**. Les totaux globaux ne permettent pas de reconstituer ces informations. La prochaine évolution structurante devrait porter sur la traçabilité et la normalisation des données avant d'ajouter de nouveaux automatismes.
