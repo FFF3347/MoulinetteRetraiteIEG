@@ -56,6 +56,9 @@ Tout est calculé dans votre navigateur : rien n'est envoyé ni enregistré.
 - `tests/` : tests de non-régression du moteur (`node tests/run-tests.js`) + validation statique (`python3 tests/validate.py`), exécutés en CI (`.github/workflows/ci.yml`).
 - `.github/` : workflow CI + template de bug. `CONTRIBUTING.md` : procédure de contribution (tests obligatoires, confidentialité, bump de version).
 
+## 🔄 Scénarios d'évolution de situation
+Le simulateur permet de comparer une situation de référence à une hypothèse d'évolution. Pour le handicap, il distingue désormais la date de début des difficultés de santé, la date de RQTH et celle d'une reconnaissance d'au moins 50 %, ainsi que la disponibilité des justificatifs anciens. L'ancienneté médicale ne vaut pas reconnaissance administrative rétroactive : les trimestres antérieurs ne sont pas ajoutés automatiquement. L'éventuel examen par la commission nationale CNIEG est présenté comme une démarche conditionnelle, sans garantie de validation. Les données restent dans le navigateur.
+
 ## ❓ FAQ
 
 **L'outil est-il officiel ?** Non. Seule la CNIEG fait foi ; toutes les estimations sont indicatives.
