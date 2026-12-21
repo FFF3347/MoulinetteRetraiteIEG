@@ -299,7 +299,7 @@ function chk(){
   const nb=D($('nais').value),en=D($('entree').value);
   if(nb&&en&&en.getFullYear()-nb.getFullYear()<16)add('ko','Date d’entrée dans les IEG avant 16 ans : à vérifier.');
   if($('rq').value==='oui'&&$('tx').value==='?')add('wa','RQTH déclarée mais taux d’incapacité inconnu : voie handicap non évaluable.');
-  if(r&&r.enfCandidate)add('wa','Une majoration/bonification enfants est détectée sur le relevé ('+r.enfCandidate+' trim. retenus au plus) : vérifiez à qui elle est attribuée et si elle est déjà comprise dans T0, pour éviter tout double comptage. Seuls les droits qui vous sont personnellement attribués peuvent être saisis ; ceux de l’autre parent ne sont pas transférables.');
+  if(r&&r.enfCandidate)add('wa','Une majoration/bonification enfants est détectée sur le relevé ('+r.enfCandidate+' trim. retenus au plus) : vérifiez à qui elle est attribuée et si elle est déjà comprise dans T0, pour éviter un double comptage avec T0. Seuls les droits qui vous sont personnellement attribués peuvent être saisis ; ceux de l’autre parent ne sont pas transférables.');
   if(r&&r.enfAbsent)add('wa','Aucune majoration/bonification enfants trouvée sur votre relevé : ne déduisez pas de trimestres de la seule déclaration de l’enfant. Vérifiez les droits qui vous sont personnellement attribués auprès de la caisse compétente ; les droits de l’autre parent ne sont pas transférables.');
   const has=cs.length||r||cr||ce;box.hidden=!(L.length||has);
   o.innerHTML=L.length?'<ul>'+L.map(x=>'<li><span class="'+x[0]+'">●</span> '+x[1]+'</li>').join('')+'</ul>':'<p class="ok">Aucune incohérence détectée entre les documents importés.</p>';
