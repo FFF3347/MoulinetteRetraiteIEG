@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://fff3347.github.io/MoulinetteRetraiteIEG/"><img src="https://img.shields.io/badge/GitHub%20Pages-en%20ligne-brightgreen" alt="Page en ligne"></a>
-  <img src="https://img.shields.io/badge/version-3.5.7-blue" alt="Version 3.5.7">
+  <img src="https://img.shields.io/badge/version-3.5.9%20candidate-orange" alt="Version 3.5.9 — préversion">
   <img src="https://img.shields.io/badge/100%25-client--side-047857" alt="100% côté client">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-CC--BY--NC--4.0-orange" alt="Licence CC BY-NC 4.0"></a>
   <a href="https://github.com/FFF3347/MoulinetteRetraiteIEG/actions/workflows/ci.yml"><img src="https://github.com/FFF3347/MoulinetteRetraiteIEG/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
@@ -14,7 +14,7 @@ Outil HTML autonome pour estimer les conditions et la date de départ à la retr
 
 ## 🚀 Démarrage rapide
 
-👉 **[Ouvrir la moulinette en ligne](https://fff3347.github.io/MoulinetteRetraiteIEG/)** · 🏠 **[Page d'accueil du projet](accueil.html)** — aucune installation, ou téléchargez le fichier unique `index.html` (bouton « ⬇️ Télécharger l'outil » sur la [page d'accueil](accueil.html)) pour l'utiliser hors ligne.
+👉 **[Version de production (V3.5.7)](https://fff3347.github.io/MoulinetteRetraiteIEG/)** · **[Préversion V3.5.9](https://fff3347.github.io/MoulinetteRetraiteIEG/preview/)** · 🏠 **[Page d'accueil du projet](accueil.html)**. La V3.5.9 candidate est en cours de validation dans la PR #9 ; elle n'est pas encore la version de production.
 
 1. Glissez vos PDF (C01, relevé de carrière, CRI, CET, MDPH) : les champs se remplissent automatiquement (bordure verte = à vérifier).
 2. Complétez le profil si besoin.
@@ -27,10 +27,10 @@ Outil HTML autonome pour estimer les conditions et la date de départ à la retr
 Tout est calculé dans votre navigateur : rien n'est envoyé ni enregistré.
 
 ## ✨ Ce que fait l'outil
-- Lit des PDF (glisser-déposer, détection automatique du type, OCR déclenché page par page pour les PDF mixtes, bibliothèques chargées à la demande) et remplit les champs : trimestres, bonifications, **trimestres enfants réputés cotisés extraits du relevé (plafond 2, décret 2026-700)**, **repos compensateurs sommés sur toutes les lignes RC du CRI**, soldes congés/CET.
+- Lit des PDF (glisser-déposer, détection automatique du type, OCR déclenché page par page pour les PDF mixtes, bibliothèques chargées à la demande) et remplit les champs : trimestres, bonifications, **trimestres enfants réputés cotisés à vérifier manuellement (maximum 2, décret 2026-700 ; contrôle anti-double comptage avec le total tous régimes)**, **repos compensateurs sommés sur toutes les lignes RC du CRI**, soldes congés/CET.
 - Barème handicap **pré-rempli uniquement pour les générations couvertes** (tableau CNIEG 2024/13, avec des seuils qui varient selon la génération et l’âge) ; aucune valeur de substitution n'est appliquée si le barème manque.
-- Scénario handicap : distingue les périodes administrativement reconnues des difficultés de santé antérieures, permet de renseigner la fin de reconnaissance et bloque une projection qui dépasserait cette période ; sans date de fin, la continuité est une hypothèse explicite. Il signale la possibilité de demander à la CNIEG une étude des périodes anciennes, sans validation rétroactive automatique.
-- Calcule les voies âge légal et carrière longue ; encadre les services actifs lorsque les dates de totalisation et la durée minimale IEG sont disponibles. Le scénario handicap exige les trimestres cotisés pendant les périodes reconnues (le total tous régimes n'est pas réutilisé). La date la plus précoce reste indicative et doit être confirmée par la CNIEG.
+- Scénario handicap : distingue les périodes administrativement reconnues des difficultés de santé antérieures, permet de renseigner la fin de reconnaissance et bloque une projection qui dépasserait cette période ; sans date de fin, la continuité est une hypothèse explicite. La case « Antériorité reconnue par la commission CNIEG » est décochée par défaut ; seuls les trimestres cotisés admis et saisis séparément sont ajoutés au scénario si la décision officielle est obtenue. La situation de référence reste inchangée.
+- Calcule les voies âge légal et carrière longue ; les bonifications de services actifs ne sont pas comptées par défaut dans la durée cotisée carrière longue (variante séparée à confirmer auprès de la CNIEG). Encadre les services actifs lorsque les dates de totalisation et l’ancienneté minimale IEG estimée sont disponibles. Le scénario handicap exige les trimestres cotisés pendant les périodes reconnues (le total tous régimes n'est pas réutilisé). La date la plus précoce reste indicative et doit être confirmée par la CNIEG.
 - Trace la courbe du NR (toutes les C01 enchaînées) avec une projection linéaire à 60, 62 et 64 ans.
 - Calcule la date d'envoi de la demande de mise en inactivité et le bonus pré-retraite, détaille les jours avant le départ (CET, congés, RTT, repos compensateurs), et fournit les valeurs à reporter dans e-VD.
 - Compare les scénarios avec des colonnes explicites, distingue une voie nouvellement accessible d’un gain réel sur la meilleure date et explique l’évolution de la marge carrière longue. Les dates calculées des scénarios poste avec services actifs et handicap sont aussi ajoutées à la liste « Voie retenue ».\n- Propose un **simulateur de scénarios** (poste en service actif à 100 %/50 %, handicap, trimestres enfants), des contrôles de cohérence entre documents et un dossier A4 exportable (sans nom ni numéro de sécurité sociale).
@@ -52,8 +52,8 @@ Tout est calculé dans votre navigateur : rien n'est envoyé ni enregistré.
 - `assets/banner.svg` : bannière du README.
 - `docs/architecture.svg` : schéma de fonctionnement.
 - `docs/sources/` : copies locales des circulaires CNIEG citées (liens « copie locale » dans l'outil et le README).
-- `docs/audit-2026-12-17.md` : audit initial ; `docs/audit-2026-12-21.md` : audit de fiabilisation V3.4.0 ; `docs/audit-2026-12-21-v3.5.6.md` : audit métier de la V3.5.6. `docs/cartographie-donnees.md` : cartographie reconstruite depuis le code de la V3.5.7 (documents, champs, extractions, calculs, limites et priorités).
-- `CHANGELOG.md` : historique des versions (1.0 → 3.4.0).
+- `docs/audit-2026-12-17.md` : audit initial ; `docs/audit-2026-12-21.md` : audit de fiabilisation V3.4.0 ; `docs/audit-2026-12-21-v3.5.6.md` : audit métier V3.5.6 ; `docs/audit-2026-12-21-v3.5.8.md` : audit carrière longue, services actifs et état de validation V3.5.8. `docs/cartographie-donnees.md` : cartographie reconstruite depuis le code de la V3.5.7 (documents, champs, extractions, calculs, limites et priorités).
+- `CHANGELOG.md` : historique des versions (1.0 → 3.5.8).
 - `tests/` : tests de non-régression du moteur (`node tests/run-tests.js`) + validation statique (`python3 tests/validate.py`), exécutés en CI (`.github/workflows/ci.yml`).
 - `.github/` : workflow CI + template de bug. `CONTRIBUTING.md` : procédure de contribution (tests obligatoires, confidentialité, bump de version).
 
@@ -78,7 +78,7 @@ Le simulateur permet de comparer une situation de référence à une hypothèse 
 
 **Puis-je l'utiliser hors ligne ?** Oui : ouvrez `index.html` localement. L'import PDF/OCR nécessite toutefois une connexion (chargement des bibliothèques).
 
-**Comment connaître la valeur 0/1/2 des trimestres enfants réputés cotisés ?** Sur votre relevé de carrière (info-retraite.fr), ligne « majoration / bonification pour enfants » : retenir **au plus 2 trimestres** (décret n° 2026-700, effet au 01/09/2026, application automatique). La date de naissance de l'enfant ne compte pas ici.
+**Comment renseigner les trimestres enfants réputés cotisés ?** La détection d'une ligne « majoration / bonification pour enfants » dans un PDF ne préremplit plus ce champ. Vérifiez que les trimestres vous sont personnellement attribués, qu'ils sont admissibles au titre de la carrière longue et qu'ils ne sont pas déjà compris dans T0. Saisissez uniquement le nombre justifié, dans la limite de **2 trimestres** pour les pensions prenant effet à compter du 01/09/2026 (décret n° 2026-700). La déclaration d'un enfant ou les droits attribués à l'autre parent ne suffisent pas.
 
 **Le barème handicap est-il intégré ?** Oui : le simulateur pré-remplit le nombre de trimestres requis selon l'âge visé (circulaire CNIEG 2024/13). Il faut aussi saisir séparément les trimestres effectivement cotisés pendant une période de handicap reconnue ; le total de carrière tous régimes ne suffit pas. La projection future suppose 4 trimestres cotisés par an. Le résultat détaille séparément la date d'âge minimal, l'atteinte de la durée cotisée et la date finalement retenue ; 55 ans est un seuil d'ouverture, pas une garantie de départ à cet âge.
 
