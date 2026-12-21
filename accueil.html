@@ -55,13 +55,13 @@ footer a{margin:0 6px}
     <img src="assets/banner.svg" alt="Moulinette retraite IEG — estimation indicative du départ à la retraite des agents IEG, 100 % dans votre navigateur">
     <div class="cta" style="margin-top:22px">
       <a class="btn p" href="index.html">🚀 Ouvrir l'outil</a>
-      <a class="btn s" href="https://raw.githubusercontent.com/FFF3347/MoulinetteRetraiteIEG/main/index.html" download="moulinette-retraite-ieg.html">⬇️ Télécharger l'outil</a>
+      <a class="btn s" href="index.html" download="moulinette-retraite-ieg.html">⬇️ Télécharger l'outil</a>
       <a class="btn s" href="https://github.com/FFF3347/MoulinetteRetraiteIEG">📦 Voir le dépôt</a>
     </div>
-    <p style="margin:12px 0 0;font-size:13px;color:#d3ecd9">Téléchargement = un seul fichier <code>index.html</code> autonome, utilisable hors ligne (les bibliothèques PDF/OCR se chargent à la demande).</p>
+    <p style="margin:12px 0 0;font-size:13px;color:#d3ecd9">Préversion V3.5.8 : branche de validation, non encore déployée en production. Téléchargement = le fichier <code>index.html</code> de cette préversion ; les bibliothèques PDF/OCR se chargent à la demande.</p>
     <div class="badges">
       <a href="index.html"><img src="https://img.shields.io/badge/GitHub%20Pages-en%20ligne-brightgreen" alt="Outil en ligne"></a>
-      <img src="https://img.shields.io/badge/version-3.5.8-blue" alt="Version 3.5.8">
+      <img src="https://img.shields.io/badge/version-3.5.8-candidate-orange" alt="Version 3.5.8">
       <img src="https://img.shields.io/badge/100%25-client--side-047857" alt="100 % côté client">
       <a href="https://github.com/FFF3347/MoulinetteRetraiteIEG/actions/workflows/ci.yml"><img src="https://github.com/FFF3347/MoulinetteRetraiteIEG/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
       <a href="LICENSE"><img src="https://img.shields.io/badge/licence-CC--BY--NC--4.0-orange" alt="Licence CC BY-NC 4.0"></a>
@@ -73,14 +73,14 @@ footer a{margin:0 6px}
 <section aria-labelledby="utilite">
   <h2 id="utilite"><span class="k">🎯</span> À quoi ça sert ?</h2>
   <p class="lead">Préparer sereinement votre départ à la retraite des IEG : à partir de <b>vos propres documents</b> (fiches C01, relevé de carrière, CRI, CET, notification MDPH), l'outil estime <b>la date de départ la plus précoce</b> parmi toutes les voies possibles (âge légal, carrière longue, services actifs, handicap) et détaille <b>les jours à poser avant le départ</b>.</p>
-  <p class="note">⚠️ Outil <b>non officiel</b> : seule la CNIEG fait foi. Ne saisissez ni nom ni numéro de sécurité sociale.</p>
+  <p class="note">⚠️ Outil <b>non officiel</b> : seule la CNIEG fait foi. La V3.5.8 est une préversion en cours de validation (PR #9) ; la production reste en V3.5.7. Ne saisissez ni nom ni numéro de sécurité sociale.</p>
 </section>
 
 <section aria-labelledby="fonctions">
   <h2 id="fonctions"><span class="k">✨</span> Fonctionnalités</h2>
   <div class="grid">
     <div class="card"><h3><span class="ic">📄</span>Import automatique des PDF</h3><p>Glisser-déposer C01, relevé de carrière, extrait GTA/CRI, relevé CET, MDPH : type détecté automatiquement, champs remplis (bordure verte = à vérifier), OCR page par page pour les PDF mixtes.</p></div>
-    <div class="card"><h3><span class="ic">🧭</span>Toutes les voies de départ</h3><p>Âge légal et carrière longue (paliers CNIEG, 2 trimestres enfants réputés cotisés — décret 2026-700). Services actifs : calcul prudent lorsque les dates de totalisation et l'ancienneté IEG sont disponibles. Handicap : barème CNIEG sans valeur de substitution hors générations couvertes ; dates de début/fin de reconnaissance et trimestres cotisés pendant les périodes reconnues (circ. 2024/13).</p></div>
+    <div class="card"><h3><span class="ic">🧭</span>Toutes les voies de départ</h3><p>Âge légal et carrière longue. Les bonifications de services actifs sont exclues par défaut de la durée cotisée carrière longue ; une variante reste affichée à confirmer auprès de la CNIEG. Les trimestres enfants ne sont pas ajoutés automatiquement : seuls les droits personnellement attribués, admissibles et non déjà inclus dans le total T0 peuvent être saisis (maximum 2 pour les pensions prenant effet à compter du 01/09/2026). Services actifs : distinction entre ancienneté minimale IEG et durée de services, avec estimation indicative. Handicap : barème CNIEG sans valeur de substitution hors générations couvertes ; dates de début/fin de reconnaissance et trimestres cotisés pendant les périodes reconnues (circ. 2024/13).</p></div>
     <div class="card"><h3><span class="ic">📈</span>Courbe du NR</h3><p>Évolution du NR de toutes les C01 enchaînées, avec projection linéaire à 60, 62 et 64 ans.</p></div>
     <div class="card"><h3><span class="ic">🧪</span>Simulateur de scénarios</h3><p>Comparez votre situation à une hypothèse (poste en service actif 100 %/50 %, handicap, trimestres enfants) et voyez l'écart de date immédiatement.</p></div>
     <div class="card"><h3><span class="ic">🗓️</span>Fin de carrière détaillée</h3><p>Jours avant le départ par source (congés, ancienneté, RTT, RC, CET en heures), congés générés pendant le CET (2,25 j/mois, e-VD), bonus pré-retraite et date d'envoi de la demande.</p></div>
@@ -132,14 +132,14 @@ footer a{margin:0 6px}
   <details><summary>Différence avec e-VD ?</summary><p>e-VD n'a pas de simulateur de scénarios : ici, vous comparez votre situation à une hypothèse et voyez l'impact sur la date de départ.</p></details>
   <details><summary>Puis-je l'utiliser hors ligne ?</summary><p>Oui en ouvrant <code>index.html</code> (ou le fichier téléchargé) ; l'import PDF/OCR nécessite une connexion (chargement des bibliothèques).</p></details>
   <details><summary>Pourquoi le total des repos compensateurs (RC) change selon les CRI ?</summary><p>Le CRI comporte plusieurs lignes RC (HS 150 %, 175 %, 200 %, 225 %…) : la moulinette somme <b>toutes</b> les lignes du tableau « Soldes RC ».</p></details>
-  <details><summary>Que mettre dans « trimestres enfants réputés cotisés (0 à 2) » ?</summary><p>La valeur se lit sur le relevé de carrière (ligne majoration/bonification enfants), plafonnée à <b>2</b> (décret n° 2026-700, effet 01/09/2026). Souvent absente du relevé avant liquidation : saisir alors manuellement si vos enfants sont déclarés.</p></details>
+  <details><summary>Que mettre dans « trimestres enfants réputés cotisés (0 à 2) » ?</summary><p>Ne recopiez pas automatiquement une ligne détectée dans le PDF. Vérifiez que les trimestres sont personnellement attribués à l’assuré simulé, admissibles pour la carrière longue et non déjà inclus dans le total T0. Saisissez uniquement les droits justifiés, dans la limite de <b>2</b> pour les pensions prenant effet à compter du 01/09/2026 (décret n° 2026-700). Les droits attribués à l’autre parent ne sont pas transférables.</p></details>
   <details><summary>« Exporter le dossier » ou « Imprimer » ?</summary><p>« Imprimer » imprime la page écran ; « Exporter le dossier » génère un dossier A4 propre et anonymisé (ni nom ni n° de sécurité sociale).</p></details>
 </section>
 
 </main>
 <footer>
   <div class="wrap">
-    Moulinette retraite IEG · Version 3.5.8 · règles revues le 21/12/2026 (CNIEG services actifs, circ. 2024/13, décret 2026-700)<br>
+    Moulinette retraite IEG · Préversion 3.5.8 — validation en cours (PR #9) · règles revues le 21/12/2026 (CNIEG services actifs, circ. 2024/13, décret 2026-700)<br>
     <a href="README.md">README</a> · <a href="CHANGELOG.md">CHANGELOG</a> · <a href="CONTRIBUTING.md">Contribuer</a> · <a href="index.html">Ouvrir l'outil</a> · <a href="LICENSE">Licence CC BY-NC 4.0</a> · © 2026 FFF3347
   </div>
 </footer>
