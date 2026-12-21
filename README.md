@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://fff3347.github.io/MoulinetteRetraiteIEG/"><img src="https://img.shields.io/badge/GitHub%20Pages-en%20ligne-brightgreen" alt="Page en ligne"></a>
-  <img src="https://img.shields.io/badge/version-3.5.5-blue" alt="Version 3.5.5">
+  <img src="https://img.shields.io/badge/version-3.5.6-blue" alt="Version 3.5.5">
   <img src="https://img.shields.io/badge/100%25-client--side-047857" alt="100% côté client">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-CC--BY--NC--4.0-orange" alt="Licence CC BY-NC 4.0"></a>
   <a href="https://github.com/FFF3347/MoulinetteRetraiteIEG/actions/workflows/ci.yml"><img src="https://github.com/FFF3347/MoulinetteRetraiteIEG/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
