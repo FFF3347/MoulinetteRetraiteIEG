@@ -1,5 +1,12 @@
 # Historique
 
+## 3.5.8 (21 décembre 2026) — sécurisation des trimestres réputés cotisés
+- Carrière longue : les bonifications de services actifs ne sont plus présélectionnées dans la durée cotisée ; la variante avec bonifications est explicitement signalée comme à confirmer et n’alimente plus la date de départ de référence.
+- Enfants : l’extraction d’une majoration/bonification enfants ne l’ajoute plus automatiquement au total carrière ; alerte anti-double comptage avec le total tous régimes T0 et saisie manuelle des seuls trimestres réputés cotisés non déjà inclus.
+- Référentiel : vérification des règles de services actifs, des périodes admissibles et des bonifications à partir des pages CNIEG et du statut IEG sur Légifrance. Signalement d’une contradiction entre deux pages CNIEG concernant le palier carrière longue 1972+ ; le récapitulatif détaillé du tableau 2 reste la référence utilisée.
+- Tests de non-régression sur l’absence d’ajout automatique des trimestres enfants et le statut non présélectionné des bonifications.
+
+
 ## 3.5.7 (21 décembre 2026) — audit métier
 - Carrière longue : correction du palier 20 ans pour les générations à compter de 1972 (62 ans, au lieu de 61 ans et 9 mois appliqués à tort depuis 1971).
 - Dates d’âge : calcul des anniversaires avec plafonnement au dernier jour du mois cible, évitant les débordements JavaScript pour les naissances les 29, 30 ou 31.
