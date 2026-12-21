@@ -21,19 +21,21 @@
       "titre": "CNIEG – Départ anticipé services actifs et/ou insalubres",
       "url": "https://www.cnieg.fr/accueil/actif/age-depart/depart-anticipe-service-actif.html",
       "verifie": true,
-      "page_lue_le": "2026-11-10"
+      "page_lue_le": "2026-12-21"
     },
     "cnieg_carriere_longue": {
       "titre": "CNIEG – Départ anticipé au titre de la carrière longue (tableau 2, droits ouverts après le 01/01/2025)",
       "url": "https://www.cnieg.fr/accueil/actif/age-depart/depart-anticipe-carriere-longue.html",
-      "verifie": true,
+      "verifie": false,
       "controle": "2026-12-10",
-      "note_decret_2026_700": "2 trimestres enfants réputés cotisés pour la carrière longue à compter du 01/09/2026 (art. 104 loi 2025-1403, décret 2026-700) — confirmé sur la page CNIEG."
+      "note_decret_2026_700": "2 trimestres enfants réputés cotisés pour la carrière longue à compter du 01/09/2026 (art. 104 loi 2025-1403, décret 2026-700) — confirmé sur la page CNIEG.",
+      "note": "La page de synthèse affiche encore un palier 61 ans et 9 mois à compter de 1971, en contradiction avec le récapitulatif détaillé du tableau 2 qui fixe 62 ans pour les générations à compter de 1972. Pour les droits ouverts à compter du 01/01/2025, le récapitulatif détaillé est retenu ; contradiction à faire confirmer à la CNIEG."
     },
     "cnieg_carriere_longue_recap": {
       "titre": "CNIEG – Récapitulatif carrière longue",
       "url": "https://www.cnieg.fr/accueil/reglementation/particulier/droit-retraite/ouverture-droit/depart-anticipe-carrieres-longue/recapitulatif-depart-anticipe-au.html",
-      "verifie": false
+      "verifie": true,
+      "controle": "2026-12-21"
     },
     "cnieg_handicap": {
       "titre": "CNIEG – Départ anticipé lié au handicap (réforme)",
@@ -77,7 +79,8 @@
     "legifrance_statut": {
       "titre": "Statut national du personnel des IEG (décret n° 46-1541 du 22 juin 1946)",
       "url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000689892",
-      "verifie": false
+      "verifie": true,
+      "controle": "2026-12-21"
     },
     "legifrance_statut_art23": {
       "titre": "Statut national – article 23 (prestations invalidité, vieillesse, décès)",
@@ -87,12 +90,14 @@
     "legifrance_statut_annexe3": {
       "titre": "Statut national – annexe 3 (régime spécial de retraite)",
       "url": "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000052046924",
-      "verifie": false
+      "verifie": true,
+      "controle": "2026-12-21"
     },
     "decret_2023_692": {
-      "titre": "Décret n° 2023-692 du 28 juillet 2023 (régime spécial IEG) – copie du JO hébergée par un syndicat, à remplacer par le lien Légifrance",
-      "url": "https://www.cfdt-ufetam.org/wp-content/uploads/2023/08/decret_2023-692_28-07-23_retraite_regime_special_gaz-elect.pdf",
-      "verifie": false
+      "titre": "Décret n° 2023-692 du 28 juillet 2023 relatif au régime spécial de retraite des IEG – Légifrance",
+      "url": "https://www.legifrance.gouv.fr/eli/decret/2023/7/28/MTRS2316825D/jo/texte",
+      "verifie": true,
+      "page_lue_le": "2026-12-21"
     },
     "sge_ieg": {
       "titre": "SGE des IEG – accords de branche",
@@ -141,6 +146,30 @@
       "url": "https://www.service-public.gouv.fr/particuliers/actualites/A19025",
       "verifie": true,
       "page_lue_le": "2026-12-10"
+    },
+    "cnieg_bonifications_services": {
+      "titre": "CNIEG – Bonifications au titre des services actifs et insalubres",
+      "url": "https://www.cnieg.fr/accueil/reglementation/particulier/droit-retraite/bonifications/services.html",
+      "verifie": true,
+      "page_lue_le": "2026-12-21"
+    },
+    "cnieg_interruptions": {
+      "titre": "CNIEG – Les interruptions de carrière",
+      "url": "https://www.cnieg.fr/accueil/actif/carriere/interruptions-carriere.html",
+      "verifie": true,
+      "page_lue_le": "2026-12-21"
+    },
+    "cnieg_activite_partielle": {
+      "titre": "CNIEG – Activité partielle dans les IEG",
+      "url": "https://www.cnieg.fr/accueil/reglementation/particulier/validation-services/activite-partielle-ieg.html",
+      "verifie": true,
+      "page_lue_le": "2026-12-21"
+    },
+    "cnieg_calcul_retraite": {
+      "titre": "CNIEG – Le calcul de ma retraite",
+      "url": "https://www.cnieg.fr/accueil/actif/montant-retraite/calcul-retraite.html",
+      "verifie": true,
+      "page_lue_le": "2026-12-21"
     }
   },
   "perimetre": {
@@ -276,15 +305,20 @@
       "description": "Jusqu'à 2 trimestres liés à la naissance, l'éducation ou l'adoption d'un enfant peuvent être pris en compte pour la durée cotisée (décret n° 2026-700, retraites prenant effet à compter du 2026-09-01).",
       "applicable_ieg": true,
       "conditions_pere": "À confirmer auprès de la CNIEG.",
-      "verifie": true
+      "verifie": true,
+      "note": "Les deux trimestres maximum peuvent être réputés cotisés sous conditions pour les pensions prenant effet à compter du 01/09/2026. Vérifier qu'ils ne sont pas déjà inclus dans le total tous régimes saisi avant de les ajouter séparément ; le simulateur ne les ajoute plus automatiquement à partir d'une ligne détectée."
     },
     "bonifications_services_actifs": {
-      "comptees_par_defaut": true,
-      "note": "Comptées dans la durée d'assurance du relevé ; leur prise en compte dans la durée cotisée est à confirmer (une fiche syndicale indique l'inverse). L'outil affiche les deux cas."
+      "regle": "Les bonifications de services actifs augmentent la durée d'assurance / durée liquidée IEG, mais ne sont pas mentionnées dans la liste CNIEG des périodes réputées cotisées pour la carrière longue. La référence prudente les exclut ; une variante avec bonifications peut être conservée à titre indicatif et doit être confirmée par la CNIEG.",
+      "sources": [
+        "cnieg_carriere_longue_recap",
+        "cnieg_bonifications_services"
+      ],
+      "verifie": true
     },
     "etude_prealable": "Possible à partir de 58 ans auprès de la CNIEG et des autres régimes.",
     "sources": [
-      "cnieg_carriere_longue",
+      "cnieg_carriere_longue_recap",
       "decret_2026_700"
     ],
     "verifie": true,
@@ -522,13 +556,18 @@
       "description": "Durée de services actifs requise selon la date d'atteinte des 15 ans de services actifs.",
       "avant_2017": "15 ans",
       "2022_ou_apres": "17 ans",
-      "source": "la-retraite-en-clair.fr (régimes spéciaux IEG), à confirmer sur la page CNIEG",
-      "verifie": false
+      "source": "CNIEG – page officielle départ anticipé services actifs, tableau du relèvement des durées (2022 et après : 17 ans)",
+      "verifie": true,
+      "url": "https://www.cnieg.fr/accueil/actif/age-depart/depart-anticipe-service-actif.html"
     },
     "bonifications": {
-      "description": "2 mois de bonification par année à 100 % de taux de service actif, 1 mois à 50 % ; plus de bonification pour les agents embauchés à compter du 2009-01-01.",
-      "source": "guide retraite syndical, à confirmer",
-      "verifie": false
+      "description": "Pour les agents recrutés avant le 01/01/2009 : services actifs majorés d’un sixième (2 mois par an à 100 %, proratisés au temps de travail et au taux actif) ; services insalubres majorés d’un tiers (4 mois par an à 100 %, proratisés). Ces bonifications augmentent la durée d’assurance / durée liquidée IEG, mais ne figurent pas dans la liste CNIEG des trimestres réputés cotisés carrière longue : elles ne sont donc pas intégrées dans la référence prudente carrière longue.",
+      "source": "CNIEG – Bonifications au titre des services et page carrière longue",
+      "sources": [
+        "cnieg_bonifications_services",
+        "cnieg_carriere_longue"
+      ],
+      "verifie": true
     },
     "courrier_cnieg_2026_12_08": {
       "constat": "Pour un agent de la génération 1979 avec environ 3,6 ans de services actifs (100 %), la CNIEG a confirmé que les durées minimales sont atteintes et que la date d'ouverture de droit est anticipée de 1 an (64 ans ramenés à 63 ans). La date d'ouverture est la plus favorable des dispositifs.",
@@ -556,8 +595,10 @@
     "limitation_calcul_v3_4": {
       "calcul_automatique": "Pour éviter une date prématurée, l'outil ne calcule pas les paliers inférieurs à 17 ans de services actifs sans chronologie de totalisation vérifiable. Les durées minimales de services IEG sont estimées depuis la date d'entrée, en supposant une continuité ; les interruptions ne sont pas modélisées.",
       "cas_individuel": "La confirmation CNIEG du 08/12/2026 concernant une génération 1979 avec environ 3,6 ans de services actifs et un an d'anticipation est conservée comme cas individuel, sans extrapolation automatique.",
-      "a_faire": "Ajouter l'import ou la saisie des périodes actives avec dates, taux et interruptions, puis faire valider les paliers par la CNIEG."
-    }
+      "a_faire": "Ajouter l'import ou la saisie des périodes actives avec dates, taux et interruptions, puis faire valider les paliers par la CNIEG.",
+      "anciennete": "L'ancienneté minimale de 15 à 17 ans est distincte de la durée de services actifs. La date d'entrée seule ne permet qu'une estimation ; les périodes prises en compte sont limitativement définies par la CNIEG."
+    },
+    "anciennete_ieg_minimale_mois_par_annee_ou_15_ans_totalises_description": "Ancienneté minimale dans les IEG (et non durée de services actifs) : 15 ans, progressivement portée à 17 ans selon l’année où le seuil de 15 ans est totalisé. Le calcul actuel depuis la date d’entrée est seulement une estimation continue et ne reconstitue pas les périodes admissibles ni les interruptions."
   },
   "handicap": {
     "description": "Départ anticipé entre 55 et 64 ans. À compter du 01/01/2025 : taux d'incapacité permanente >= 50 % (ou situation comparable) pendant toute la durée cotisée requise, ET durée d'assurance minimale COTISÉE tous régimes ; la condition de durée d'assurance tous régimes est supprimée. Aucune durée minimale de services IEG exigée. RQTH seule insuffisante (les RQTH antérieures au 01/01/2016 comptent néanmoins dans les durées).",
@@ -568,7 +609,21 @@
     },
     "trimestres_cotises_requis": {
       "formule": "A moins la déduction du tableau CNIEG correspondant à la génération et à l’âge ; la déduction augmente de 10 trimestres par année d’âge entre 55 et 59 ans. Il n’existe pas de formule unique identique pour toutes les générations.",
-      "deduction_a_55_par_generation": {"1961": 60, "1962": 60, "1963": 61, "1964": 61, "1965": 61, "1966": 62, "1967": 61, "1968": 62, "1969": 62, "1970": 61, "1971": 61, "1972": 61, "1973_et_apres": 60},
+      "deduction_a_55_par_generation": {
+        "1961": 60,
+        "1962": 60,
+        "1963": 61,
+        "1964": 61,
+        "1965": 61,
+        "1966": 62,
+        "1967": 61,
+        "1968": 62,
+        "1969": 62,
+        "1970": 61,
+        "1971": 61,
+        "1972": 61,
+        "1973_et_apres": 60
+      },
       "exemple_A_172_generation_1973_et_apres": {
         "55_ans": 111,
         "56_ans": 101,
