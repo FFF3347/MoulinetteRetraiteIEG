@@ -1,6 +1,6 @@
 # Historique
 
-## 3.5.9 (21 décembre 2026) — antériorité handicap reconnue par la commission CNIEG
+## 3.5.9 (21 décembre 2026) — version de production : antériorité handicap reconnue par la commission CNIEG
 - Handicap/RQTH : ajout de la case « Antériorité reconnue par la commission CNIEG », décochée par défaut et à cocher uniquement après décision officielle.
 - La période antérieure reconnue et les seuls trimestres effectivement cotisés et admis sont saisis séparément. Ils ne sont ajoutés qu'au scénario testé lorsque la case est cochée et la date de début reconnue renseignée ; aucun trimestre n'est créé automatiquement.
 - La situation de référence actuelle reste inchangée, que la case soit cochée ou non. L'état de reconnaissance est visible dans les résultats et le dossier exporté.
