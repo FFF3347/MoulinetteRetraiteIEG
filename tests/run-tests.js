@@ -118,7 +118,7 @@ const hdTest=T.handicapDetail({...activeBase,b:new Date(1979,3,10),hd:new Date(2
 t('Handicap : détail distingue date âge minimal et date d’atteinte des trimestres', hdTest && hdTest.ageDate.getFullYear()===2034 && hdTest.quartersDate.getFullYear()>=2055);
 t('Handicap : date finale égale à la condition la plus tardive', hdTest && hdTest.finalDate.getTime()===Math.max(hdTest.ageDate.getTime(),hdTest.quartersDate.getTime(),hdTest.recognitionDate.getTime()));
 t('Handicap : le libellé précise que 55 ans est un âge minimal', html.includes('Âge minimal d’ouverture du droit handicap'));
-t('Handicap : l’interface explique la date d’atteinte des trimestres', html.includes('Durée atteinte estimée le'));
+t('Handicap : l’interface explique la date d’atteinte des trimestres', html.includes('durée atteinte estimée le'));
 t('Handicap : étude rétroactive CNIEG proposée si difficultés antérieures', html.includes('À étudier avec la CNIEG : examen rétroactif des périodes antérieures'));
 t('Handicap : aucune validation rétroactive automatique annoncée', html.includes('ne vaut pas reconnaissance rétroactive automatique'));
 console.log(`\n${ok} OK, ${fail} échecs`);
