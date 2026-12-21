@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://fff3347.github.io/MoulinetteRetraiteIEG/"><img src="https://img.shields.io/badge/GitHub%20Pages-en%20ligne-brightgreen" alt="Page en ligne"></a>
-  <img src="https://img.shields.io/badge/version-3.5.1-blue" alt="Version 3.5.1">
+  <img src="https://img.shields.io/badge/version-3.5.2-blue" alt="Version 3.5.2">
   <img src="https://img.shields.io/badge/100%25-client--side-047857" alt="100% côté client">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-CC--BY--NC--4.0-orange" alt="Licence CC BY-NC 4.0"></a>
   <a href="https://github.com/FFF3347/MoulinetteRetraiteIEG/actions/workflows/ci.yml"><img src="https://github.com/FFF3347/MoulinetteRetraiteIEG/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
@@ -79,7 +79,7 @@ Le simulateur permet de comparer une situation de référence à une hypothèse 
 
 **Comment connaître la valeur 0/1/2 des trimestres enfants réputés cotisés ?** Sur votre relevé de carrière (info-retraite.fr), ligne « majoration / bonification pour enfants » : retenir **au plus 2 trimestres** (décret n° 2026-700, effet au 01/09/2026, application automatique). La date de naissance de l'enfant ne compte pas ici.
 
-**Le barème handicap est-il intégré ?** Oui : le simulateur pré-remplit le nombre de trimestres requis selon l'âge visé (circulaire CNIEG 2024/13). Il faut aussi saisir séparément les trimestres effectivement cotisés pendant une période de handicap reconnue ; le total de carrière tous régimes ne suffit pas. La projection future suppose 4 trimestres cotisés par an.
+**Le barème handicap est-il intégré ?** Oui : le simulateur pré-remplit le nombre de trimestres requis selon l'âge visé (circulaire CNIEG 2024/13). Il faut aussi saisir séparément les trimestres effectivement cotisés pendant une période de handicap reconnue ; le total de carrière tous régimes ne suffit pas. La projection future suppose 4 trimestres cotisés par an. Le résultat détaille séparément la date d'âge minimal, l'atteinte de la durée cotisée et la date finalement retenue ; 55 ans est un seuil d'ouverture, pas une garantie de départ à cet âge.
 
 **Comment signaler un bug ou une incohérence ?** Via les *Issues* de ce dépôt, en précisant la voie de départ concernée et les documents utilisés (anonymisés).
 
