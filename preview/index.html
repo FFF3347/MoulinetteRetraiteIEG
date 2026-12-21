@@ -392,7 +392,7 @@ function analyseEvolutionHandicap(h){
   const debut=D(h.debut),rqth=D(h.rqth),t50=D(h.t50),ev=h.justificatifs||'unknown',messages=[];
   if(debut&&t50&&debut<t50)messages.push('Les difficultés de santé sont déclarées antérieures à la reconnaissance du taux d’au moins 50 %. Cette ancienneté médicale ne crée pas automatiquement des trimestres handicap recevables : les périodes antérieures restent à faire examiner.');
   if(rqth&&rqth>=new Date(2016,0,1)&&(!t50||rqth<t50))messages.push('La RQTH seule, pour une période à compter du 1er janvier 2016, ne suffit pas à établir les conditions de la retraite anticipée handicap : le seuil de 50 % ou une situation équivalente doit être justifié.');
-  if(!t50)messages.push('Aucune date de reconnaissance à 50 % n’est renseignée : la voie handicap ne peut pas être projetée sur cette seule base. Vous pouvez tester une date future dans le scénario.');
+  if(!t50){if(h.rq>0&&h.hq!=null&&h.hq>=h.rq)messages.push('Aucune date de reconnaissance à 50 % n’est renseignée : les trimestres requis sont déclarés déjà acquis au titre de périodes admissibles. La date d’ouverture est donc déterminée par l’âge minimal, sous réserve de validation par la CNIEG.');else messages.push('Aucune date de reconnaissance à 50 % n’est renseignée : la voie handicap ne peut pas être projetée sur cette seule base. Vous pouvez tester une date future dans le scénario.');}
   else messages.push('Le calcul de la voie handicap ne retient comme base que les trimestres cotisés pendant les périodes reconnues et renseignées. Il ne reconstitue pas automatiquement les périodes médicales antérieures.');
   if(debut&&t50&&debut<t50){
     messages.push('Piste à étudier : demander à la CNIEG si une saisine de la commission nationale d’examen des périodes anciennes est envisageable. Son intervention est conditionnelle et ne garantit aucune validation.');
@@ -434,7 +434,7 @@ function sim(){
   if(D($('sst').value)&&N('stx')>0&&B.sa)scenarioVoies.push({date:B.sa,label:'Scénario — poste avec '+N('stx')+' % de services actifs'});
   if(N('srq')>0&&B.hd)scenarioVoies.push({date:B.hd,label:'Scénario — handicap reconnu à 50 % ou plus'});
   refreshVoieOptions($('voie').value);
-  const ev=$('hevolution'),analysis=analyseEvolutionHandicap({debut:$('hstart').value,rqth:$('hrqth').value,t50:$('shd').value,justificatifs:$('hevidence').value});
+  const ev=$('hevolution'),analysis=analyseEvolutionHandicap({debut:$('hstart').value,rqth:$('hrqth').value,t50:$('shd').value,hq:sc.hq,rq:sc.rq,justificatifs:$('hevidence').value});
   if(ev)ev.innerHTML='<b>'+analysis.status+'</b><ul style="margin:6px 0 0;padding-left:20px">'+analysis.messages.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
   const best=r=>{const v=['cl','sa','hd'].map(k=>r[k]).filter(Boolean);return v.length?new Date(Math.min(...v)):null};
   const val=(r,k)=>k==='best'?best(r):r[k],bestA=best(A),bestB=best(B);
