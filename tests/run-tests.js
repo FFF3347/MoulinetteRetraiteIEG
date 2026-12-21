@@ -28,6 +28,7 @@ t('Carrière longue gen 1972 : palier 20 ans à 62 ans', T.clAge(1972,{16:0,18:0
 t('Carrière longue gen 1980 : palier 20 ans reste à 62 ans', T.clAge(1980,{16:0,18:0,20:5,21:0},5)===744, T.clAge(1980,{16:0,18:0,20:5,21:0},5));
 t('Âge anniversaire : 31 août + 62 ans et 6 mois est borné au 28 février', T.ISO(T.AM(new Date(1970,7,31),750))==='2033-02-28', T.ISO(T.AM(new Date(1970,7,31),750)));
 t('Âge anniversaire : 31 août + 6 mois en année bissextile/non bissextile est borné au dernier jour', T.ISO(T.AM(new Date(1968,7,31),6))==='1969-02-28', T.ISO(T.AM(new Date(1968,7,31),6)));
+t('Âge anniversaire : 31 août + 18 mois en année bissextile atteint le 29 février', T.ISO(T.AM(new Date(1970,7,31),18))==='1972-02-29', T.ISO(T.AM(new Date(1970,7,31),18)));
 t('HBAR gen 1963 : 108 trimestres à 55 ans', T.HBAR(55,1963)===108, T.HBAR(55,1963));
 t('HBAR gen 1965 : 109 trimestres à 55 ans', T.HBAR(55,1965)===109, T.HBAR(55,1965));
 t('HBAR gen 1966 : déduction spécifique A-62 = 109', T.HBAR(55,1966)===109, T.HBAR(55,1966));
