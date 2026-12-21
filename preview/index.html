@@ -148,7 +148,7 @@ details{margin-top:10px}summary{cursor:pointer;font-size:12px;font-weight:700;co
 <h4 id="sc-rqth">3. RQTH et handicap</h4>
 <p class="note">Renseignez les périodes de reconnaissance et les trimestres cotisés correspondants. Les difficultés de santé anciennes et la RQTH sont distinguées de la reconnaissance administrative d’un taux d’incapacité d’au moins 50 %.</p>
 <div class="scenario-fields">
-<div><label for="shd">Taux d’incapacité ≥ 50 % reconnu à partir du</label><input type="date" id="shd" oninput="calc()"></div>
+<div><label for="shd">Début de reconnaissance ≥ 50 % ou situation équivalente (facultatif si les trimestres requis sont déjà acquis)</label><input type="date" id="shd" oninput="calc()"><p class="note">Laissez vide uniquement si le nombre total de trimestres admissibles requis est déjà acquis, notamment au titre de périodes couvertes par une RQTH avant le 1er janvier 2016. Sinon, renseignez le début de la période reconnue à 50 % ou équivalente pour projeter les trimestres futurs.</p></div>
 <div><label for="she">Fin de la reconnaissance (laisser vide si toujours en cours)</label><input type="date" id="she" oninput="calc()"></div>
 <div><label for="hstart">Début connu des difficultés de santé (facultatif)</label><input type="date" id="hstart" oninput="calc()"></div>
 <div><label for="hrqth">Début de la RQTH (facultatif, même si le taux est inférieur à 50 %)</label><input type="date" id="hrqth" oninput="calc()"><p class="note">À renseigner si une RQTH vous a été attribuée, quel que soit le taux d’incapacité. Cette date documente votre historique pour l’analyse des périodes par la CNIEG ; elle ne vaut pas reconnaissance d’un taux ≥ 50 % et n’ouvre pas, à elle seule, la voie de retraite anticipée pour handicap.</p></div>
@@ -273,7 +273,7 @@ function fer(y){const E=easter(y),ad=n=>new Date(E.getFullYear(),E.getMonth(),E.
   return d=>s.has(K(d))}
 const wd=d=>d.getDay()%6!==0&&!fer(d.getFullYear())(d);
 const PIV=[0,2,4,6,8,10,12,13,14,15,16,17,18],bj=m=>m>=12?18:m<1?0:PIV[m];
-const META={version:'3.5.5',regles:'décembre 2026 (CNIEG services actifs et circ. 2024/13, analyse prospective handicap, vérification 21/12/2026)'};
+const META={version:'3.5.6',regles:'décembre 2026 (CNIEG services actifs et circ. 2024/13, analyse prospective handicap, vérification 21/12/2026)'};
 const DOCS={};
 const MOIS={janvier:0,'février':1,fevrier:1,mars:2,avril:3,mai:4,juin:5,juillet:6,'août':7,aout:7,septembre:8,octobre:9,novembre:10,'décembre':11,decembre:11};
 const pd=s=>{const m=String(s||'').match(/(\d{2})[\/.\-](\d{2})[\/.\-](\d{4})/);return m?new Date(+m[3],+m[2]-1,+m[1]):null};
@@ -346,20 +346,27 @@ function nr(){
 const CLP={1963:[[16,684],[20,720]],1964:[[16,688],[20,720]],1965:[[16,692],[18,720],[20,723]],1966:[[16,696],[18,720],[20,726]],1967:[[16,696],[18,720],[20,729],[21,756]],1968:[[16,696],[18,720],[20,732],[21,756]],1969:[[16,696],[18,720],[20,735],[21,756]],1970:[[16,696],[18,720],[20,738],[21,756]]};
 const clAge=(g,t,seuil)=>{const L=g>=1971?[[16,696],[18,720],[20,741],[21,756]]:CLP[g];if(!L)return null;const ok=L.filter(([a])=>t[a]>=seuil).map(x=>x[1]);return ok.length?Math.min(...ok):0};
 const DARG=g=>g>=1968?172:{1967:171,1966:171,1965:170,1964:170,1963:169}[g];
-const HBAR=(a,g)=>{const A=DARG(g);return A==null?null:Math.max(0,A-(61+10*(a-55)))}; // null si la génération n'est pas couverte par le barème intégré
+const HBAR=(a,g)=>{const R={1961:[168,60],1962:[168,60],1963:[169,61],1964:[170,61],1965:[170,61],1966:[171,62],1967:[171,61],1968:[172,62],1969:[172,62],1970:[172,61],1971:[172,61],1972:[172,61]};const x=R[g]||(g>=1973?[172,60]:null);if(!x||!Number.isInteger(a)||a<55||a>59)return null;return Math.max(0,x[0]-(x[1]+10*(a-55)))}; // barème CNIEG 2024/13, tableau applicable aux retraites prenant effet depuis le 01/01/2025
 const SRC=[['Congés annuels','CA','hc','#047857'],['Congés d’ancienneté','ANC','hc','#78be20'],['Réduction horaire due (RTT)','RTT','hc','#0ea5e9'],['Repos compensateurs','RC','hc','#f59e0b'],['CET','CET','hh','#8b5cf6'],['Congés annuels générés pendant le CET (estimation e-VD, à valider)','CAG','','#14b8a6'],['Bonus pré-retraite (demande de mise en inactivité)','BON','','#ef4444'],['Autres jours (saisie libre)','AUT','','#64748b']];
 const ov={};
 const C2=x=>x.toFixed(2).replace('.',',');
 function resetOv(){for(const k in ov)delete ov[k];fin()}
 function handicapDetail(p){
-  if(!p.hd||!(p.rq>0)||p.hq===null||p.hq===undefined)return null;
-  const ageDate=AM(p.b,(p.hage||55)*12),start=p.hd>new Date(p.Y,11,31)?p.hd:new Date(p.Y,11,31),remaining=Math.max(0,p.rq-p.hq);
-  const quartersDate=new Date(start.getTime()+remaining/4*MS),end=p.hdEnd||null;
-  let blockedReason='';
-  if(end&&end<p.hd)blockedReason='La date de fin de reconnaissance précède son début : corrigez les périodes.';
-  else if(end&&remaining>0&&(end<start||quartersDate>end))blockedReason='La période reconnue se termine avant la date projetée d’atteinte des trimestres. La durée cotisée requise ne peut pas être projetée avec cette période.';
-  const finalDate=blockedReason?null:[ageDate,quartersDate,p.hd].reduce((x,y)=>x>y?x:y);
-  return {ageDate,quartersDate,recognitionDate:p.hd,recognitionEnd:end,startDate:start,finalDate,required:p.rq,already:p.hq,remaining,blockedReason};
+  if(!(p.rq>0)||p.hq===null||p.hq===undefined)return null;
+  const ageDate=AM(p.b,(p.hage||55)*12),remaining=Math.max(0,p.rq-p.hq),end=p.hdEnd||null;
+  let start=null,quartersDate=null,blockedReason='';
+  if(p.hd){
+    start=p.hd>new Date(p.Y,11,31)?p.hd:new Date(p.Y,11,31);
+    if(end&&end<p.hd)blockedReason='La date de fin de reconnaissance précède son début : corrigez les périodes.';
+    else if(remaining>0){
+      quartersDate=new Date(start.getTime()+remaining/4*MS);
+      if(end&&(end<start||quartersDate>end))blockedReason='La période reconnue se termine avant la date projetée d’atteinte des trimestres. La durée cotisée requise ne peut pas être projetée avec cette période.';
+    }
+  }else if(remaining>0){
+    blockedReason='Aucune date de début de reconnaissance à 50 % ou situation équivalente n’est renseignée. La durée de trimestres admissibles déjà saisie est insuffisante pour projeter la voie handicap.';
+  }
+  const finalDate=blockedReason?null:[ageDate,quartersDate,p.hd].filter(Boolean).reduce((x,y)=>x>y?x:y);
+  return {ageDate,quartersDate,recognitionDate:p.hd||null,recognitionEnd:end,startDate:start,finalDate,required:p.rq,already:p.hq,remaining,blockedReason};
 }
 function scen(p){
   const g=p.b.getFullYear(),end=new Date(p.Y,11,31),Tc=p.T-(p.bonOK?0:p.bon)+p.enf,eb=p.e&&p.e<new Date(2009,0,1);
@@ -425,7 +432,7 @@ function sim(){
   const A=scen(base),B=scen(sc);
   scenarioVoies=[];
   if(D($('sst').value)&&N('stx')>0&&B.sa)scenarioVoies.push({date:B.sa,label:'Scénario — poste avec '+N('stx')+' % de services actifs'});
-  if(D($('shd').value)&&N('srq')>0&&B.hd)scenarioVoies.push({date:B.hd,label:'Scénario — handicap reconnu à 50 % ou plus'});
+  if(N('srq')>0&&B.hd)scenarioVoies.push({date:B.hd,label:'Scénario — handicap reconnu à 50 % ou plus'});
   refreshVoieOptions($('voie').value);
   const ev=$('hevolution'),analysis=analyseEvolutionHandicap({debut:$('hstart').value,rqth:$('hrqth').value,t50:$('shd').value,justificatifs:$('hevidence').value});
   if(ev)ev.innerHTML='<b>'+analysis.status+'</b><ul style="margin:6px 0 0;padding-left:20px">'+analysis.messages.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
@@ -442,7 +449,7 @@ function sim(){
   table+='</table>';
   const hdState=B.hdDetail,hd=hdState&&hdState.finalDate?hdState:null;
   const retroNote=sc.hd&&$('hstart').value&&D($('hstart').value)<sc.hd?'<div class="alert" style="margin-top:10px"><b>À étudier avec la CNIEG : examen rétroactif des périodes antérieures</b><p>Le début des difficultés de santé est renseigné avant la date de reconnaissance administrative d’un taux d’incapacité d’au moins 50 %. Il est recommandé de demander à la CNIEG une étude de la rétroactivité et des modalités éventuelles d’examen des périodes anciennes (notamment par la commission compétente), en transmettant les justificatifs médicaux et administratifs datés.</p><p><b>Attention :</b> cette démarche ne vaut pas reconnaissance rétroactive automatique. Les trimestres antérieurs ne sont pas ajoutés au calcul tant que la CNIEG ne les a pas admis.</p></div>':'';
-   const handicapBreakdown=hd?'<div class="alert" style="margin-top:10px"><b>Décomposition du calcul handicap</b><ul style="margin:6px 0 0;padding-left:20px"><li>Âge minimal de '+sc.hage+' ans atteint le : <b>'+F(hd.ageDate)+'</b>.</li><li>Trimestres requis : <b>'+hd.required+'</b>, dont '+hd.already+' déjà acquis pendant une période reconnue ; reste <b>'+hd.remaining+'</b>.</li><li>À 4 trimestres cotisés par an, durée atteinte estimée le : <b>'+F(hd.quartersDate)+'</b>.</li><li>Reconnaissance ≥ 50 % à partir du : <b>'+F(hd.recognitionDate)+'</b>.</li><li>Fin de reconnaissance : <b>'+(hd.recognitionEnd?F(hd.recognitionEnd):'non renseignée')+'</b>.</li><li><b>Date retenue : '+F(hd.finalDate)+'</b>, car les conditions doivent être réunies simultanément.</li></ul>'+(hd.recognitionEnd?'La projection est limitée à la fin de la période reconnue.':'Sans date de fin, la projection suppose que la reconnaissance se poursuit pendant toute la période projetée.')+(hd.finalDate>hd.ageDate?' L’âge minimal est atteint avant la durée cotisée requise : c’est cette dernière qui repousse la date de départ.':' La durée cotisée ne repousse pas l’âge minimal dans cette simulation.')+'</div>':(hdState&&hdState.blockedReason?'<div class="alert" style="margin-top:10px"><b>Voie handicap non projetable :</b> '+hdState.blockedReason+'</div>':'');
+   const handicapBreakdown=hd?'<div class="alert" style="margin-top:10px"><b>Décomposition du calcul handicap</b><ul style="margin:6px 0 0;padding-left:20px"><li>Âge minimal de '+sc.hage+' ans atteint le : <b>'+F(hd.ageDate)+'</b>.</li><li>Trimestres requis : <b>'+hd.required+'</b>, dont '+hd.already+' déjà acquis pendant une période admissible ; reste <b>'+hd.remaining+'</b>.</li><li>Durée cotisée requise : <b>'+(hd.quartersDate?('atteinte estimée le '+F(hd.quartersDate)):'déjà atteinte selon les trimestres admissibles saisis')+'</b>.</li><li>Reconnaissance ≥ 50 % à partir du : <b>'+(hd.recognitionDate?F(hd.recognitionDate):'non renseignée ; les trimestres requis sont déclarés déjà acquis au titre de périodes admissibles')+'</b>.</li><li>Fin de reconnaissance : <b>'+(hd.recognitionEnd?F(hd.recognitionEnd):'non renseignée')+'</b>.</li><li><b>Date retenue : '+F(hd.finalDate)+'</b>, car les conditions doivent être réunies simultanément.</li></ul>'+(hd.recognitionEnd?'La projection est limitée à la fin de la période reconnue.':'Sans date de fin, la projection suppose que la reconnaissance se poursuit pendant toute la période projetée.')+(hd.finalDate>hd.ageDate?' L’âge minimal est atteint avant la durée cotisée requise : c’est cette dernière qui repousse la date de départ.':' La durée cotisée ne repousse pas l’âge minimal dans cette simulation.')+'</div>':(hdState&&hdState.blockedReason?'<div class="alert" style="margin-top:10px"><b>Voie handicap non projetable :</b> '+hdState.blockedReason+'</div>':'');
   o.innerHTML=table+'<p class="note"><b>Conclusion :</b> '+conclusionScenario(bestA,bestB)+'</p>'+handicapBreakdown+(sc.hd&&sc.rq>0&&sc.hq===null?'<p class="note">Handicap non estimé : renseignez les trimestres effectivement cotisés pendant les périodes reconnues de handicap. Le total de carrière tous régimes n’est pas utilisé pour cette condition.</p>':'');
 }
 function fin(){
