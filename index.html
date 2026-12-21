@@ -130,7 +130,11 @@ details{margin-top:10px}summary{cursor:pointer;font-size:12px;font-weight:700;co
 <div class="msg"><h3>Évolution du NR (fiches C01) et projection</h3><div id="nrres" class="tw"></div></div>
 <div class="msg"><details id="simDet"><summary class="st">Simulateur de scénarios</summary><p class="note">Comparez la situation actuelle à une hypothèse. Rien n’est enregistré.</p>
 <div class="row"><div><label for="sst">Début d’un poste en service actif</label><input type="date" id="sst"></div><div><label for="stx">Taux de service actif</label><select id="stx"><option value="0">Aucun</option><option value="100">100 %</option><option value="50">50 %</option></select></div></div>
-<div class="row"><div><label for="senf">Trimestres enfants (0 à 2, décret 2026-700)</label><input type="number" id="senf" min="0" max="2" step="1" value="0"></div><div><label for="shd">Taux d’incapacité ≥ 50 % reconnu à partir du</label><input type="date" id="shd"></div></div>
+<div class="row"><div><label for="senf">Trimestres enfants (0 à 2, décret 2026-700)</label><input type="number" id="senf" min="0" max="2" step="1" value="0"></div><div><label for="shd">Taux d’incapacité ≥ 50 % reconnu à partir du</label><input type="date" id="shd" oninput="calc()">
+<label for="hstart">Début connu des difficultés de santé (facultatif)</label><input type="date" id="hstart" oninput="calc()">
+<label for="hrqth">Début de la RQTH (facultatif)</label><input type="date" id="hrqth" oninput="calc()">
+<label for="hevidence">Justificatifs médicaux anciens disponibles</label><select id="hevidence" onchange="calc()"><option value="unknown">Non renseigné</option><option value="complete">Documents anciens disponibles</option><option value="partial">Quelques éléments / dossiers incomplets</option><option value="none">Peu ou pas de documents anciens</option></select>
+<div id="hevolution" class="alert" role="status" aria-live="polite">L’analyse distinguera l’ancienneté médicale des périodes administrativement reconnues.</div></div></div>
 <div class="row"><div><label for="shq">Trimestres déjà cotisés pendant une période de handicap reconnue (tous régimes, jusqu’à la dernière année complète)</label><input type="number" id="shq" min="0" step="1" placeholder="À renseigner selon le relevé"></div><div><p class="note">Ne reportez pas ici le total de votre carrière : seuls les trimestres cotisés pendant les périodes couvertes par le handicap sont admissibles. La projection future suppose 4 trimestres cotisés par an.</p></div></div>
 <div class="row"><div><label for="hage">Âge d’ouverture handicap visé</label><select id="hage"><option>55</option><option>56</option><option>57</option><option>58</option><option>59</option></select></div><div><label for="srq">Trimestres cotisés requis (barème CNIEG, pré-rempli)</label><input type="number" id="srq" min="0" step="1" placeholder="pré-rempli selon l’âge visé"></div></div>
 <div id="simres" class="tw"></div>
@@ -230,7 +234,7 @@ function fer(y){const E=easter(y),ad=n=>new Date(E.getFullYear(),E.getMonth(),E.
   return d=>s.has(K(d))}
 const wd=d=>d.getDay()%6!==0&&!fer(d.getFullYear())(d);
 const PIV=[0,2,4,6,8,10,12,13,14,15,16,17,18],bj=m=>m>=12?18:m<1?0:PIV[m];
-const META={version:'3.4.0',regles:'décembre 2026 (CNIEG services actifs et circ. 2024/13, vérification 21/12/2026)'};
+const META={version:'3.5.0',regles:'décembre 2026 (CNIEG services actifs et circ. 2024/13, analyse prospective handicap, vérification 21/12/2026)'};
 const DOCS={};
 const MOIS={janvier:0,'février':1,fevrier:1,mars:2,avril:3,mai:4,juin:5,juillet:6,'août':7,aout:7,septembre:8,octobre:9,novembre:10,'décembre':11,decembre:11};
 const pd=s=>{const m=String(s||'').match(/(\d{2})[\/.\-](\d{2})[\/.\-](\d{4})/);return m?new Date(+m[3],+m[2]-1,+m[1]):null};
@@ -333,12 +337,28 @@ function scen(p){
   for(const k of ['cl','sa','hd'])if(r[k])r[k]=m1(r[k]);return r;
 }
 const mois=(a,b)=>Math.round((a-b)/864e5/30.44);
+function analyseEvolutionHandicap(h){
+  const debut=D(h.debut),rqth=D(h.rqth),t50=D(h.t50),ev=h.justificatifs||'unknown',messages=[];
+  if(debut&&t50&&debut<t50)messages.push('Les difficultés de santé sont déclarées antérieures à la reconnaissance du taux d’au moins 50 %. Cette ancienneté médicale ne crée pas automatiquement des trimestres handicap recevables : les périodes antérieures restent à faire examiner.');
+  if(rqth&&rqth>=new Date(2016,0,1)&&(!t50||rqth<t50))messages.push('La RQTH seule, pour une période à compter du 1er janvier 2016, ne suffit pas à établir les conditions de la retraite anticipée handicap : le seuil de 50 % ou une situation équivalente doit être justifié.');
+  if(!t50)messages.push('Aucune date de reconnaissance à 50 % n’est renseignée : la voie handicap ne peut pas être projetée sur cette seule base. Vous pouvez tester une date future dans le scénario.');
+  else messages.push('Le calcul de la voie handicap ne retient comme base que les trimestres cotisés pendant les périodes reconnues et renseignées. Il ne reconstitue pas automatiquement les périodes médicales antérieures.');
+  if(debut&&t50&&debut<t50){
+    messages.push('Piste à étudier : demander à la CNIEG si une saisine de la commission nationale d’examen des périodes anciennes est envisageable. Son intervention est conditionnelle et ne garantit aucune validation.');
+    if(ev==='none')messages.push('Peu de justificatifs anciens sont déclarés : rechercher des duplicatas auprès des anciens établissements, médecins, spécialistes et organismes de soins. Un certificat actuel peut décrire les séquelles, mais ne prouve pas à lui seul un taux de 50 % passé.');
+    else if(ev==='partial')messages.push('Les justificatifs sont partiels : dater chaque pièce et distinguer les diagnostics, les limitations fonctionnelles et les périodes réellement documentées.');
+    else if(ev==='complete')messages.push('Des justificatifs anciens sont disponibles : les classer chronologiquement et faire préciser par le médecin le retentissement fonctionnel pendant chaque période.');
+  }
+  return {status:t50?'reconnaissance ≥ 50 % renseignée':'reconnaissance ≥ 50 % non renseignée',messages};
+}
 function sim(){
   const o=$('simres');if(!o)return;const b=D($('nais').value);
   if(!b){o.innerHTML='<p class="note">Renseignez la date de naissance.</p>';return}
   const base={b,e:D($('entree').value),T:N('T0'),Y:N('an')||2025,bon:N('bon'),dar:N('dar')||172,bonOK:$('bonOK').checked,t16:N('t16'),t18:N('t18'),t20:N('t20'),t21:N('t21'),sa:N('sa'),st:null,tx:0,enf:N('enf'),hd:null,hq:null,rq:0,hage:55};
   const sc={...base,st:D($('sst').value),tx:N('stx'),enf:Math.max(N('enf'),N('senf')),hd:D($('shd').value),hq:$('shq').value.trim()===''?null:N('shq'),rq:N('srq')||HBAR(N('hage')||55,b.getFullYear()),hage:N('hage')||55};
   const A=scen(base),B=scen(sc);
+  const ev=$('hevolution'),analysis=analyseEvolutionHandicap({debut:$('hstart').value,rqth:$('hrqth').value,t50:$('shd').value,justificatifs:$('hevidence').value});
+  if(ev)ev.innerHTML='<b>'+analysis.status+'</b><ul style="margin:6px 0 0;padding-left:20px">'+analysis.messages.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
   const best=r=>{const v=['cl','sa','hd'].map(k=>r[k]).filter(Boolean);return v.length?new Date(Math.min(...v)):null};
   const val=(r,k)=>k==='best'?best(r):r[k];
   const ec=(x,y)=>{if(x&&y){const m=mois(x,y);return m>0?'<span class="ok">'+m+' mois plus tôt</span>':m<0?'<span class="wa">'+(-m)+' mois plus tard</span>':'identique'}return y?'<span class="ok">nouvelle voie</span>':'–'};
