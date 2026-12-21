@@ -9,7 +9,7 @@ const mkEl=()=>({value:'',checked:false,dataset:{},classList:{add(){},remove(){}
 const els={};
 global.document={getElementById:id=>els[id]||(els[id]=mkEl()),createElement:()=>mkEl(),querySelector:()=>mkEl(),querySelectorAll:()=>[],addEventListener(){},body:mkEl(),documentElement:mkEl()};
 global.window={addEventListener(){}};
-eval(js+';globalThis.__T={DARG,HBAR,ext,typ,nr,C01S,reg,scen,minIEGDate,analyseEvolutionHandicap,ecartVoie,conclusionScenario};');
+eval(js+';globalThis.__T={DARG,HBAR,ext,typ,nr,C01S,reg,scen,minIEGDate,analyseEvolutionHandicap,ecartVoie,conclusionScenario,handicapDetail};');
 const T=globalThis.__T;
 
 let ok=0,fail=0;
@@ -116,3 +116,10 @@ t('Tableau : colonnes renommées pour expliciter la comparaison', html.includes(
 console.log(`\n${ok} OK, ${fail} échecs`);
 process.exit(fail?1:0);
 
+
+// 14. Transparence du calcul handicap : âge minimal et durée cotisée affichés séparément
+const hdTest=T.handicapDetail({...activeBase,b:new Date(1979,3,10),hd:new Date(2028,0,1),hq:0,rq:111,hage:55,Y:2025});
+t('Handicap : détail distingue date âge minimal et date d’atteinte des trimestres', hdTest && hdTest.ageDate.getFullYear()===2034 && hdTest.quartersDate.getFullYear()>=2055);
+t('Handicap : date finale égale à la condition la plus tardive', hdTest && hdTest.finalDate.getTime()===Math.max(hdTest.ageDate.getTime(),hdTest.quartersDate.getTime(),hdTest.recognitionDate.getTime()));
+t('Handicap : le libellé précise que 55 ans est un âge minimal', html.includes('Âge minimal d’ouverture du droit handicap'));
+t('Handicap : l’interface explique la date d’atteinte des trimestres', html.includes('Durée atteinte estimée le'));
