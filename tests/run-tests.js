@@ -9,7 +9,7 @@ const mkEl=()=>({value:'',checked:false,dataset:{},classList:{add(){},remove(){}
 const els={};
 global.document={getElementById:id=>els[id]||(els[id]=mkEl()),createElement:()=>mkEl(),querySelector:()=>mkEl(),querySelectorAll:()=>[],addEventListener(){},body:mkEl(),documentElement:mkEl()};
 global.window={addEventListener(){}};
-eval(js+';globalThis.__T={DARG,HBAR,ext,typ,nr,C01S,reg,scen,minIEGDate,analyseEvolutionHandicap,ecartVoie,conclusionScenario,handicapDetail,voieOptionsMarkup};');
+eval(js+';globalThis.__T={DARG,HBAR,ext,typ,nr,C01S,reg,scen,minIEGDate,analyseEvolutionHandicap,ecartVoie,conclusionScenario,handicapDetail,voieOptionsMarkup,needsOcrPage};');
 const T=globalThis.__T;
 
 let ok=0,fail=0;
@@ -20,6 +20,12 @@ const eq=(a,b)=>Math.abs(a-b)<0.01;
 const hb=[55,56,57,58,59].map(a=>T.HBAR(a,1975));
 t('HBAR gen 1975 = 111,101,91,81,71', hb.join(',')==='111,101,91,81,71', hb.join(','));
 t('HBAR gen 1965 (A=170) 55 ans = 109', T.HBAR(55,1965)===109, T.HBAR(55,1965));
+t('HBAR : génération 1962 non couverte = null (pas de fallback 172)', T.HBAR(55,1962)===null, T.HBAR(55,1962));
+t('HBAR : génération 1963 utilise son A=169', T.HBAR(55,1963)===108, T.HBAR(55,1963));
+
+// 1 bis. Détection OCR par page, y compris les PDF mixtes
+t('OCR : une page quasi vide déclenche OCR', T.needsOcrPage('Page 2'));
+t('OCR : une page textuelle complète ne déclenche pas OCR', !T.needsOcrPage('Relevé de carrière retraite : situation annuelle et périodes cotisées 2025'));
 
 // 2. CRI fictif : somme de TOUTES les lignes RC (y compris lignes > 4 et pièges "613")
 const cri=fs.readFileSync(path.join(__dirname,'fixtures','cri-exemple.txt'),'utf8').replace(/\s+/g,' ');
@@ -89,6 +95,10 @@ t('Services actifs : relèvement de l’ancienneté IEG à 15 ans et 4 mois en 2
 const handicapBase={...activeBase,hd:new Date(2020,0,1),hq:null,rq:50,hage:55,T:200};
 const noQualifying=T.scen(handicapBase);
 t('Handicap : aucun calcul si les trimestres cotisés en situation de handicap ne sont pas saisis', !noQualifying.hd, JSON.stringify(noQualifying.hd));
+const finitePeriod=T.handicapDetail({b:new Date(1979,3,10),hd:new Date(2030,0,1),hdEnd:new Date(2040,0,1),hq:0,rq:71,hage:55,Y:2025});
+t('Handicap : période terminée avant les trimestres requis = blocage explicite', finitePeriod && !finitePeriod.finalDate && finitePeriod.blockedReason.includes('se termine avant'), JSON.stringify(finitePeriod));
+const openPeriod=T.handicapDetail({b:new Date(1979,3,10),hd:new Date(2030,0,1),hdEnd:null,hq:0,rq:71,hage:55,Y:2025});
+t('Handicap : période sans date de fin conserve une projection explicitement ouverte', openPeriod && openPeriod.finalDate && openPeriod.recognitionEnd===null);
 const handicapWithQuarters=T.scen({...handicapBase,hq:0});
 t('Handicap : projection basée sur les seuls trimestres handicap saisis, pas sur T0', handicapWithQuarters.hd && handicapWithQuarters.hd.getFullYear()>=2038, handicapWithQuarters.hd&&handicapWithQuarters.hd.toISOString());
 
