@@ -1,5 +1,11 @@
 # Historique
 
+## 3.5.9 (21 décembre 2026) — antériorité handicap reconnue par la commission CNIEG
+- Handicap/RQTH : ajout de la case « Antériorité reconnue par la commission CNIEG », décochée par défaut et à cocher uniquement après décision officielle.
+- La période antérieure reconnue et les seuls trimestres effectivement cotisés et admis sont saisis séparément. Ils ne sont ajoutés qu'au scénario testé lorsque la case est cochée et la date de début reconnue renseignée ; aucun trimestre n'est créé automatiquement.
+- La situation de référence actuelle reste inchangée, que la case soit cochée ou non. L'état de reconnaissance est visible dans les résultats et le dossier exporté.
+- Tests de non-régression : case décochée, case cochée avec date, et case cochée sans date.
+
 ## 3.5.8 (21 décembre 2026) — préversion en validation, sécurisation des trimestres réputés cotisés
 - Carrière longue : les bonifications de services actifs ne sont plus présélectionnées dans la durée cotisée ; la variante avec bonifications est explicitement signalée comme à confirmer et n’alimente plus la date de départ de référence.
 - Enfants : l’extraction d’une majoration/bonification enfants ne l’ajoute plus automatiquement au total carrière ; alerte anti-double comptage avec le total tous régimes T0 et saisie manuelle des seuls trimestres réputés cotisés non déjà inclus.
