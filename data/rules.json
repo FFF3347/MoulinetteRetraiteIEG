@@ -567,7 +567,8 @@
       "max": 708
     },
     "trimestres_cotises_requis": {
-      "formule": "A - (61 + 10 x (age_ouverture - 55)) pour un départ entre 55 et 59 ans, où A = durée d'assurance requise pour le taux plein de la génération",
+      "formule": "A moins la déduction du tableau CNIEG correspondant à la génération et à l’âge ; la déduction augmente de 10 trimestres par année d’âge entre 55 et 59 ans. Il n’existe pas de formule unique identique pour toutes les générations.",
+      "deduction_a_55_par_generation": {"1961": 60, "1962": 60, "1963": 61, "1964": 61, "1965": 61, "1966": 62, "1967": 61, "1968": 62, "1969": 62, "1970": 61, "1971": 61, "1972": 61, "1973_et_apres": 60},
       "exemple_A_172_generation_1973_et_apres": {
         "55_ans": 111,
         "56_ans": 101,
