@@ -1,14 +1,23 @@
-# Historique\n\n## 3.5.3 (21 décembre 2026)
-- Scénario handicap : lorsqu’une ancienneté des difficultés de santé antérieure à la reconnaissance ≥ 50 % est renseignée, affichage d’une alerte dédiée invitant à demander à la CNIEG une étude des périodes anciennes et de la rétroactivité, sans présumer de leur admission.
-- Précision explicite : aucune période ni aucun trimestre antérieur n’est intégré au calcul sans validation de la CNIEG.
-- Correctif de l’environnement de tests pour prendre en charge les propriétés DOM utilisées par le redimensionnement du panneau ; tests complémentaires sur la transparence de la démarche rétroactive.
-
-## 3.5.2 (21 décembre 2026)\n- Voie handicap : le champ précise qu'il s'agit de l'âge minimal d'ouverture, et non d'une date de départ garantie.\n- Résultat détaillé : date d'âge minimal, trimestres requis/déjà acquis/restants, date projetée d'atteinte de la durée, date de reconnaissance et condition déterminante.\n- Tests dédiés à la décomposition du calcul et à la date retenue.\n\n## 3.5.1 (21 décembre 2026)\n- Tableau de scénarios clarifié : colonnes renommées, distinction entre nouvelle voie et gain réel sur la meilleure date, conclusion synthétique sous le tableau.\n- Marge carrière longue affichée dès qu’elle est calculable dans l’une des deux situations ; libellé précisant qu’il s’agit de la marge sur la durée cotisée.\n- Tests de non-régression dédiés aux nouvelles voies plus précoces/tardives, à la meilleure date et à l’affichage de la marge.\n\n# Historique
+# Historique
 
 ## 3.5.4 (21 décembre 2026)
-- Correction de la liste « Voie retenue » : les dates calculées dans le simulateur pour un futur poste avec services actifs (50 %/100 %) et pour la voie handicap (reconnaissance ≥ 50 %) sont désormais proposées comme choix de départ.
+- Correction de la liste « Voie retenue » : les dates calculées dans le simulateur pour un futur poste avec services actifs (50 %/100 %) et pour la voie handicap (reconnaissance ≥ 50 %) sont proposées comme choix de départ.
 - Les options de scénario sont actualisées à chaque recalcul, conservées tant que les hypothèses restent valides et regroupées si plusieurs voies aboutissent à la même date.
-- Tests de non-régression dédiés à l'ajout des deux voies et à la déduplication des dates.
+- Cartographie des données reconstruite à partir du code courant, avec distinction entre données extraites, saisies, calculées, hypothèses et modèle conceptuel.
+
+## 3.5.3 (21 décembre 2026)
+- Scénario handicap : lorsqu’une ancienneté des difficultés de santé antérieure à la reconnaissance ≥ 50 % est renseignée, affichage d’une alerte dédiée invitant à demander à la CNIEG une étude des périodes anciennes et de la rétroactivité, sans présumer de leur admission.
+- Précision explicite : aucune période ni aucun trimestre antérieur n’est intégré au calcul sans validation de la CNIEG.
+- Correctif de l’environnement de tests et tests complémentaires sur la transparence de la démarche rétroactive.
+
+## 3.5.2 (21 décembre 2026)
+- Voie handicap : le champ précise qu'il s'agit de l'âge minimal d'ouverture, et non d'une date de départ garantie.
+- Résultat détaillé : date d'âge minimal, trimestres requis/déjà acquis/restants, date projetée d'atteinte de la durée, date de reconnaissance et condition déterminante.
+- Tests dédiés à la décomposition du calcul et à la date retenue.
+
+## 3.5.1 (21 décembre 2026)
+- Tableau de scénarios clarifié : colonnes renommées, distinction entre nouvelle voie et gain réel sur la meilleure date, conclusion synthétique sous le tableau.
+- Marge carrière longue affichée dès qu’elle est calculable dans l’une des deux situations.
 
 ## 3.5.0 (21 décembre 2026)
 - Simulateur « Et si notre situation évolue ? » enrichi : saisie facultative de l’ancienneté des difficultés de santé, de la date de RQTH et de la disponibilité des justificatifs médicaux anciens.
