@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://fff3347.github.io/MoulinetteRetraiteIEG/"><img src="https://img.shields.io/badge/GitHub%20Pages-en%20ligne-brightgreen" alt="Page en ligne"></a>
-  <img src="https://img.shields.io/badge/version-3.5.3-blue" alt="Version 3.5.2">
+  <img src="https://img.shields.io/badge/version-3.5.4-blue" alt="Version 3.5.2">
   <img src="https://img.shields.io/badge/100%25-client--side-047857" alt="100% côté client">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-CC--BY--NC--4.0-orange" alt="Licence CC BY-NC 4.0"></a>
   <a href="https://github.com/FFF3347/MoulinetteRetraiteIEG/actions/workflows/ci.yml"><img src="https://github.com/FFF3347/MoulinetteRetraiteIEG/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
@@ -33,7 +33,7 @@ Tout est calculé dans votre navigateur : rien n'est envoyé ni enregistré.
 - Calcule les voies âge légal et carrière longue ; encadre les services actifs lorsque les dates de totalisation et la durée minimale IEG sont disponibles. Le scénario handicap exige les trimestres cotisés pendant les périodes reconnues (le total tous régimes n'est pas réutilisé). La date la plus précoce reste indicative et doit être confirmée par la CNIEG.
 - Trace la courbe du NR (toutes les C01 enchaînées) avec une projection linéaire à 60, 62 et 64 ans.
 - Calcule la date d'envoi de la demande de mise en inactivité et le bonus pré-retraite, détaille les jours avant le départ (CET, congés, RTT, repos compensateurs), et fournit les valeurs à reporter dans e-VD.
-- Compare les scénarios avec des colonnes explicites, distingue une voie nouvellement accessible d’un gain réel sur la meilleure date et explique l’évolution de la marge carrière longue.\n- Propose un **simulateur de scénarios** (poste en service actif à 100 %/50 %, handicap, trimestres enfants), des contrôles de cohérence entre documents et un dossier A4 exportable (sans nom ni numéro de sécurité sociale).
+- Compare les scénarios avec des colonnes explicites, distingue une voie nouvellement accessible d’un gain réel sur la meilleure date et explique l’évolution de la marge carrière longue. Les dates calculées des scénarios poste avec services actifs et handicap sont aussi ajoutées à la liste « Voie retenue ».\n- Propose un **simulateur de scénarios** (poste en service actif à 100 %/50 %, handicap, trimestres enfants), des contrôles de cohérence entre documents et un dossier A4 exportable (sans nom ni numéro de sécurité sociale).
 
 ## 📄 Documents attendus (PDF)
 | Document | Où le trouver |
