@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://fff3347.github.io/MoulinetteRetraiteIEG/"><img src="https://img.shields.io/badge/GitHub%20Pages-en%20ligne-brightgreen" alt="Page en ligne"></a>
-  <img src="https://img.shields.io/badge/version-3.5.7-blue" alt="Version 3.5.7">
+  <img src="https://img.shields.io/badge/version-3.5.8-blue" alt="Version 3.5.8">
   <img src="https://img.shields.io/badge/100%25-client--side-047857" alt="100% côté client">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-CC--BY--NC--4.0-orange" alt="Licence CC BY-NC 4.0"></a>
   <a href="https://github.com/FFF3347/MoulinetteRetraiteIEG/actions/workflows/ci.yml"><img src="https://github.com/FFF3347/MoulinetteRetraiteIEG/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
@@ -27,7 +27,7 @@ Outil HTML autonome pour estimer les conditions et la date de départ à la retr
 Tout est calculé dans votre navigateur : rien n'est envoyé ni enregistré.
 
 ## ✨ Ce que fait l'outil
-- Lit des PDF (glisser-déposer, détection automatique du type, OCR déclenché page par page pour les PDF mixtes, bibliothèques chargées à la demande) et remplit les champs : trimestres, bonifications, **trimestres enfants réputés cotisés extraits du relevé (plafond 2, décret 2026-700)**, **repos compensateurs sommés sur toutes les lignes RC du CRI**, soldes congés/CET.
+- Lit des PDF (glisser-déposer, détection automatique du type, OCR déclenché page par page pour les PDF mixtes, bibliothèques chargées à la demande) et remplit les champs : trimestres, bonifications, **trimestres enfants réputés cotisés à vérifier manuellement (maximum 2, décret 2026-700 ; contrôle anti-double comptage avec le total tous régimes)**, **repos compensateurs sommés sur toutes les lignes RC du CRI**, soldes congés/CET.
 - Barème handicap **pré-rempli uniquement pour les générations couvertes** (tableau CNIEG 2024/13, avec des seuils qui varient selon la génération et l’âge) ; aucune valeur de substitution n'est appliquée si le barème manque.
 - Scénario handicap : distingue les périodes administrativement reconnues des difficultés de santé antérieures, permet de renseigner la fin de reconnaissance et bloque une projection qui dépasserait cette période ; sans date de fin, la continuité est une hypothèse explicite. Il signale la possibilité de demander à la CNIEG une étude des périodes anciennes, sans validation rétroactive automatique.
 - Calcule les voies âge légal et carrière longue ; encadre les services actifs lorsque les dates de totalisation et la durée minimale IEG sont disponibles. Le scénario handicap exige les trimestres cotisés pendant les périodes reconnues (le total tous régimes n'est pas réutilisé). La date la plus précoce reste indicative et doit être confirmée par la CNIEG.
