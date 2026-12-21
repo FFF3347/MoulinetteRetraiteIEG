@@ -104,6 +104,7 @@ const active=T.scen(activeBase);
 t('Services actifs : 9 ans ne déclenchent pas un palier spéculatif pour génération 1975+', !active.sa, JSON.stringify(active.sa));
 const minDate=T.minIEGDate(new Date(2002,5,1));
 t('Services actifs : relèvement de l’ancienneté IEG à 15 ans et 4 mois en 2017', minDate.getFullYear()===2017 && minDate.getMonth()===9, minDate.toISOString());
+t('Services actifs : l’interface distingue l’ancienneté IEG de la durée de services', html.includes('L’ancienneté minimale dans les IEG est estimée') && !html.includes('La durée minimale de services IEG est estimée'));
 
 // 11. Handicap : ne jamais réutiliser les trimestres globaux tous régimes
 const handicapBase={...activeBase,hd:new Date(2020,0,1),hq:null,rq:50,hage:55,T:200};
