@@ -95,8 +95,8 @@ details{margin-top:10px}summary{cursor:pointer;font-size:12px;font-weight:700;co
 <div><label for="t20">20 ans</label><input type="number" id="t20" min="0" step="1" value="0"></div>
 <div><label for="t21">21 ans</label><input type="number" id="t21" min="0" step="1" value="0"></div>
 </div>
-<label for="enf">Trimestres enfants réputés cotisés (carrière longue, 0 à 2) <span class="q" tabindex="0" title="Lecture auto depuis le relevé si la ligne « majoration / bonification enfants » y figure (souvent absente avant la liquidation) ; sinon à renseigner manuellement. Plafond : 2 trimestres (décret n° 2026-700, effet 01/09/2026, automatique, aucune démarche). La date de naissance de l’enfant ne compte pas ici.">?</span></label><input type="number" id="enf" min="0" max="2" step="1" value="0">
-<label class="chk"><input type="checkbox" id="bonOK" checked> Simulateur : compter les bonifications de services actifs dans la durée cotisée (le tableau des voies affiche les deux cas)</label>
+<label for="enf">Trimestres enfants réputés cotisés à ajouter (0 à 2) <span class="q" tabindex="0" title="À saisir uniquement si ces trimestres ne sont pas déjà inclus dans le total tous régimes T0. Le relevé peut afficher une majoration enfants séparée : vérifiez si elle est déjà comprise dans le total avant de l’ajouter. Plafond de 2 trimestres, sous conditions, pour les pensions prenant effet à compter du 01/09/2026 (décret 2026-700).">?</span></label><input type="number" id="enf" min="0" max="2" step="1" value="0">
+<label class="chk"><input type="checkbox" id="bonOK"> Variante à confirmer : inclure les bonifications de services actifs dans la durée cotisée</label>
 </details>
 <p class="note"><span class="q" tabindex="0" title="Relevé à télécharger sur info-retraite.fr. 4 trimestres maximum par année civile. Durée requise renseignée automatiquement selon la génération (CNIEG), modifiable. Trimestres enfants : décret 2026-700, à confirmer pour votre cas.">?</span> Relevé sur info-retraite.fr ; durée requise auto (CNIEG).</p></section>
 
@@ -232,7 +232,7 @@ function calc(){
   else{
     if(!am)add('Carrière longue',null,'Début précoce non démontré : il faut '+seuil+' trimestres avant la fin de l’année des 20 ou 21 ans.','ko');
     else{const ad=AM(b,am);
-      [['avec bonifications (durée d’assurance du relevé)',T+N('enf')],['sans bonifications (durée cotisée stricte, source syndicale)',T-bo+N('enf')]].forEach(([lab,tt])=>{const rd=reach(tt),dd=ad>rd?ad:rd,mg=at(ad,tt)-dar;
+      [['sans bonifications de services actifs (référence prudente)',T-bo+N('enf')],['avec bonifications de services actifs (variante à confirmer CNIEG)',T+N('enf')]].forEach(([lab,tt])=>{const rd=reach(tt),dd=ad>rd?ad:rd,mg=at(ad,tt)-dar;
         add('Carrière longue, '+lab,dd,'Ouverture dès '+AG(am)+' ('+F(ad)+'). Durée atteinte vers le '+F(rd)+'. Marge à l’âge d’ouverture : '+mg.toFixed(1).replace('.',',')+' trim.',mg>=0?'ok':'wa')})}}
   const s=N('sa'),dIEG=minIEGDate(e);
   if(g>=1975){
@@ -254,7 +254,7 @@ function calc(){
   let h=(e&&e>=new Date(2023,8,1))?'<div class="alert">Embauche à partir du 1er septembre 2023 : le régime spécial ne s’applique pas, cet outil n’est pas adapté.</div>':'';
   h+='<table><tr><th>Voie</th><th>Date au plus tôt</th><th>Détail</th></tr>'+rows.map(x=>'<tr><td class="'+x[3]+'">'+x[0]+'</td><td>'+(x[1]?'<span class="big">'+F(x[1])+'</span><br><small>'+AG((x[1].getFullYear()-b.getFullYear())*12+x[1].getMonth()-b.getMonth())+'</small>':'–')+'</td><td>'+x[2]+'</td></tr>').join('')+'</table>';
   r.innerHTML=h;
-  const dated=rows.filter(x=>x[1]).sort((a,b)=>a[1]-b[1]);
+  const dated=rows.filter(x=>x[1]&&!x[0].includes('variante à confirmer')).sort((a,b)=>a[1]-b[1]);
   if(!dated.length)hs.innerHTML='<p class="note">Aucune voie datée avec les données actuelles : complétez le profil ou importez vos documents.</p>';
   else{const w=dated[0];hs.innerHTML='<p class="big">'+F(w[1])+'</p><p style="margin:4px 0 0"><b>'+w[0]+'</b> · âge '+AG((w[1].getFullYear()-b.getFullYear())*12+w[1].getMonth()-b.getMonth())+'<br><small>Date la plus précoce des voies (dispositif le plus favorable CNIEG, courrier du 08/12/2026).</small></p>'}
   const cetSum=$('cetSum');if(cetSum){const tot=N('CA')+N('ANC')+N('RTT')+N('RC')+N('CET');cetSum.textContent=tot>0?('Renseigné : '+tot.toFixed(1).replace('.',',')+' à poser (jours/h CET)'):'Non renseigné'}
@@ -273,7 +273,7 @@ function fer(y){const E=easter(y),ad=n=>new Date(E.getFullYear(),E.getMonth(),E.
   return d=>s.has(K(d))}
 const wd=d=>d.getDay()%6!==0&&!fer(d.getFullYear())(d);
 const PIV=[0,2,4,6,8,10,12,13,14,15,16,17,18],bj=m=>m>=12?18:m<1?0:PIV[m];
-const META={version:'3.5.7',regles:'décembre 2026 (CNIEG services actifs et circ. 2024/13, analyse prospective handicap, vérification 21/12/2026)'};
+const META={version:'3.5.8',regles:'décembre 2026 (CNIEG services actifs et circ. 2024/13, analyse prospective handicap, vérification 21/12/2026)'};
 const DOCS={};
 const MOIS={janvier:0,'février':1,fevrier:1,mars:2,avril:3,mai:4,juin:5,juillet:6,'août':7,aout:7,septembre:8,octobre:9,novembre:10,'décembre':11,decembre:11};
 const pd=s=>{const m=String(s||'').match(/(\d{2})[\/.\-](\d{2})[\/.\-](\d{4})/);return m?new Date(+m[3],+m[2]-1,+m[1]):null};
@@ -299,7 +299,8 @@ function chk(){
   const nb=D($('nais').value),en=D($('entree').value);
   if(nb&&en&&en.getFullYear()-nb.getFullYear()<16)add('ko','Date d’entrée dans les IEG avant 16 ans : à vérifier.');
   if($('rq').value==='oui'&&$('tx').value==='?')add('wa','RQTH déclarée mais taux d’incapacité inconnu : voie handicap non évaluable.');
-  if(r&&r.enfAbsent)add('wa','Aucune majoration/bonification enfants trouvée sur le relevé (souvent non affichée avant la liquidation) : si vous avez des enfants déclarés, renseignez « trimestres enfants réputés cotisés » (0 à 2, décret 2026-700).');
+  if(r&&r.enfCandidate)add('wa','Une majoration/bonification enfants est détectée sur le relevé ('+r.enfCandidate+' trim. retenus au plus) : ne l’ajoutez pas automatiquement. Vérifiez d’abord si elle est déjà comprise dans le total T0 pour éviter un double comptage. Ne saisissez que les trimestres réputés cotisés non déjà inclus.');
+  if(r&&r.enfAbsent)add('wa','Aucune majoration/bonification enfants trouvée sur le relevé : si vous êtes éligible, vérifiez auprès de la CNIEG les trimestres réputés cotisés (maximum 2 pour les pensions prenant effet à compter du 01/09/2026).');
   const has=cs.length||r||cr||ce;box.hidden=!(L.length||has);
   o.innerHTML=L.length?'<ul>'+L.map(x=>'<li><span class="'+x[0]+'">●</span> '+x[1]+'</li>').join('')+'</ul>':'<p class="ok">Aucune incohérence détectée entre les documents importés.</p>';
 }
@@ -515,11 +516,11 @@ function ext(k,t,o){
     o.yrs={};for(const x of t.matchAll(/\b((?:19|20)\d\d)\s+(\d)\s*trim\./g))o.yrs[x[1]]=+x[2];
     if(m=t.match(/Bonifications services actifs\s+CNIEG\s+(\d+)\s*trim\.?\s*(?:(\d+)\s*jrs)?/i))o.bon=+m[1]+(+m[2]||0)/90;
     let enfq=0;for(const x of t.matchAll(/[^\n]{0,90}(?:majoration|bonification)[^\n]{0,60}enfants?[^\n]{0,30}?(\d+)\s*trim/gi))enfq+=+x[1];
-    if(enfq>0)o.enf=Math.min(2,enfq);
+    if(enfq>0)o.enfCandidate=Math.min(2,enfq);
     let s=0;for(const x of t.matchAll(/(\d{2}\/\d{2}\/\d{4})\s+(\d{2}\/\d{2}\/\d{4})\s+([\d,]+)\s*%\s+([\d,]+)\s*%/g))s+=(D2(x[2])-D2(x[1])+864e5)/MS*P(x[4])/100;
     if(s>0)o.sa=s;
     const ys=Object.keys(o.yrs).map(Number);
-    (o.meta=o.meta||{}).rel={ed:pd((t.match(/Edit[ée] le (\d{2}\/\d{2}\/\d{4})/)||[])[1]),cn:pd((t.match(/AGENT TITULAIRE[^0-9]{0,40}(\d{2}\/\d{2}\/\d{4})/)||[])[1]),sum:Object.values(o.yrs).reduce((a,v)=>a+v,0),T:o.T,bon:o.bon||0,an:ys.length?Math.max(...ys):null,enfAbsent:enfq===0};
+    (o.meta=o.meta||{}).rel={ed:pd((t.match(/Edit[ée] le (\d{2}\/\d{2}\/\d{4})/)||[])[1]),cn:pd((t.match(/AGENT TITULAIRE[^0-9]{0,40}(\d{2}\/\d{2}\/\d{4})/)||[])[1]),sum:Object.values(o.yrs).reduce((a,v)=>a+v,0),T:o.T,bon:o.bon||0,an:ys.length?Math.max(...ys):null,enfAbsent:enfq===0,enfCandidate:enfq>0?Math.min(2,enfq):0};
   }
   if(k==='cri'){
     
