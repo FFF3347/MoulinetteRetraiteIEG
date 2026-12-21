@@ -95,9 +95,6 @@ t('Handicap : projection basée sur les seuls trimestres handicap saisis, pas su
 // 12. Navigation mobile persistante
 t('Navigation mobile placée hors de main (accessible quand main est masqué)', html.indexOf('class="mnav"')>=0 && html.indexOf('class="mnav"')<html.indexOf('<main>'));
 
-console.log(`\n${ok} OK, ${fail} échecs`);
-process.exit(fail?1:0);
-
 // 9. Analyse prospective d'une évolution de santé : ancienneté ≠ reconnaissance
 const ev1=T.analyseEvolutionHandicap({debut:'1990-01-01',rqth:'2025-01-10',t50:'2030-01-01',justificatifs:'none'});
 t('Évolution handicap : ancienneté médicale distincte de la reconnaissance', ev1.messages.some(x=>x.includes('ne crée pas automatiquement')));
@@ -106,3 +103,7 @@ t('Évolution handicap : justificatifs anciens manquants signalés', ev1.message
 const ev2=T.analyseEvolutionHandicap({debut:'1990-01-01',rqth:'2025-01-10',t50:'',justificatifs:'partial'});
 t('RQTH post-2016 seule : alerte spécifique', ev2.messages.some(x=>x.includes('RQTH seule')));
 t('Sans date de reconnaissance 50 % : pas de projection handicap', ev2.messages.some(x=>x.includes('ne peut pas être projetée')));
+
+console.log(`\n${ok} OK, ${fail} échecs`);
+process.exit(fail?1:0);
+
