@@ -9,7 +9,7 @@ const mkEl=()=>({value:'',checked:false,dataset:{},classList:{add(){},remove(){}
 const els={};
 global.document={getElementById:id=>els[id]||(els[id]=mkEl()),createElement:()=>mkEl(),querySelector:()=>mkEl(),querySelectorAll:()=>[],addEventListener(){},body:mkEl(),documentElement:mkEl()};
 global.window={addEventListener(){}};
-eval(js+';globalThis.__T={DARG,HBAR,ext,typ,nr,C01S,reg,scen,minIEGDate,analyseEvolutionHandicap};');
+eval(js+';globalThis.__T={DARG,HBAR,ext,typ,nr,C01S,reg,scen,minIEGDate,analyseEvolutionHandicap,ecartVoie,conclusionScenario};');
 const T=globalThis.__T;
 
 let ok=0,fail=0;
@@ -103,6 +103,15 @@ t('Évolution handicap : justificatifs anciens manquants signalés', ev1.message
 const ev2=T.analyseEvolutionHandicap({debut:'1990-01-01',rqth:'2025-01-10',t50:'',justificatifs:'partial'});
 t('RQTH post-2016 seule : alerte spécifique', ev2.messages.some(x=>x.includes('RQTH seule')));
 t('Sans date de reconnaissance 50 % : pas de projection handicap', ev2.messages.some(x=>x.includes('ne peut pas être projetée')));
+
+/* 13. Lisibilité du tableau comparatif des scénarios */
+const d=(y,m=0,day=1)=>new Date(y,m,day);
+t('Nouvelle voie handicap plus tardive : comparaison au meilleur départ de référence', T.ecartVoie(null,d(2046,9),d(2041,1)).includes('plus tardive'));
+t('Nouvelle voie plus précoce : signalement explicite', T.ecartVoie(null,d(2040,0),d(2041,1)).includes('plus précoce'));
+t('Voie existante inchangée : libellé explicite', T.ecartVoie(d(2041,1),d(2041,1),d(2041,1))==='Date inchangée');
+t('Meilleure date inchangée : conclusion sans ambiguïté', T.conclusionScenario(d(2041,1),d(2041,1)).includes('ne modifie pas la meilleure date'));
+t('Marge carrière longue : affichage prévu si seule la simulation la calcule', html.includes('A.mg!=null||B.mg!=null'));
+t('Tableau : colonnes renommées pour expliciter la comparaison', html.includes('Situation de référence') && html.includes('Scénario testé') && html.includes('Effet du scénario'));
 
 console.log(`\n${ok} OK, ${fail} échecs`);
 process.exit(fail?1:0);
