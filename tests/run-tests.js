@@ -54,7 +54,7 @@ const rel=fs.readFileSync(path.join(__dirname,'fixtures','releve-exemple.txt'),'
 const o2={};T.ext('rel',rel,o2);
 t('Relevé : T = 112 + 20/90', eq(o2.T,112+20/90), o2.T);
 t('Relevé : bon = 2 + 20/90', eq(o2.bon,2+20/90), o2.bon);
-t('Relevé : enfants plafonnés à 2 (décret 2026-700)', o2.enf===2, o2.enf);
+t('Relevé : enfants détectés mais non ajoutés automatiquement au total T0', o2.enf===undefined && o2.meta.rel.enfCandidate===2, JSON.stringify({enf:o2.enf,candidate:o2.meta.rel.enfCandidate}));
 
 // 4. Relevé sans ligne enfants -> enfAbsent (alerte de cohérence)
 const rel0=fs.readFileSync(path.join(__dirname,'fixtures','releve-sans-enfants.txt'),'utf8').replace(/\s+/g,' ');
@@ -110,6 +110,10 @@ const handicapBase={...activeBase,hd:new Date(2020,0,1),hq:null,rq:50,hage:55,T:
 const noQualifying=T.scen(handicapBase);
 t('Handicap : aucun calcul si les trimestres cotisés en situation de handicap ne sont pas saisis', !noQualifying.hd, JSON.stringify(noQualifying.hd));
 t('Interface handicap : pas de formule générique erronée pour toutes les générations', !html.includes('A−(61+10×(âge−55))'));
+t('Carrière longue : les bonifications de services actifs ne sont pas présélectionnées', !/id="bonOK" checked/.test(html));
+t('Carrière longue : la variante avec bonifications est explicitement à confirmer', html.includes('variante à confirmer CNIEG'));
+t('Enfants carrière longue : avertissement contre le double comptage avec T0', html.includes('déjà comprises dans le total') || html.includes('déjà comprise dans le total'));
+t('Enfants carrière longue : aucune majoration détectée n’est ajoutée automatiquement', !/if\(enfq>0\)o\.enf=/.test(js));
 const finitePeriod=T.handicapDetail({b:new Date(1979,3,10),hd:new Date(2030,0,1),hdEnd:new Date(2040,0,1),hq:0,rq:71,hage:55,Y:2025});
 t('Handicap : période terminée avant les trimestres requis = blocage explicite', finitePeriod && !finitePeriod.finalDate && finitePeriod.blockedReason.includes('se termine avant'), JSON.stringify(finitePeriod));
 const openPeriod=T.handicapDetail({b:new Date(1979,3,10),hd:new Date(2030,0,1),hdEnd:null,hq:0,rq:71,hage:55,Y:2025});
