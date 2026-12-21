@@ -9,7 +9,7 @@ const mkEl=()=>({value:'',checked:false,dataset:{},classList:{add(){},remove(){}
 const els={};
 global.document={getElementById:id=>els[id]||(els[id]=mkEl()),createElement:()=>mkEl(),querySelector:()=>mkEl(),querySelectorAll:()=>[],addEventListener(){},body:mkEl(),documentElement:mkEl()};
 global.window={addEventListener(){}};
-eval(js+';globalThis.__T={DARG,HBAR,ext,typ,nr,C01S,reg,scen,minIEGDate,analyseEvolutionHandicap,ecartVoie,conclusionScenario,handicapDetail,voieOptionsMarkup,needsOcrPage,AM,clAge,ISO};');
+eval(js+';globalThis.__T={DARG,HBAR,ext,typ,nr,C01S,reg,scen,minIEGDate,analyseEvolutionHandicap,ecartVoie,conclusionScenario,handicapDetail,handicapQuarters,voieOptionsMarkup,needsOcrPage,AM,clAge,ISO};');
 const T=globalThis.__T;
 
 let ok=0,fail=0;
@@ -115,6 +115,14 @@ t('Carrière longue : les bonifications de services actifs ne sont pas préséle
 t('Carrière longue : la variante avec bonifications est explicitement à confirmer', html.includes('variante à confirmer CNIEG'));
 t('Enfants carrière longue : avertissement contre le double comptage avec T0', html.includes('si elle est déjà comprise dans T0') && html.includes('éviter un double comptage avec T0'));
 t('Enfants carrière longue : aucune majoration détectée n’est ajoutée automatiquement', !/if\(enfq>0\)o\.enf=/.test(js));
+const retroOff=T.handicapQuarters(8,false,'2010-01-01',12);
+const retroOn=T.handicapQuarters(8,true,'2010-01-01',12);
+const retroNoDate=T.handicapQuarters(8,true,'',12);
+t('Antériorité CNIEG : case décochée, aucun trimestre rétroactif ajouté', retroOff===8, retroOff);
+t('Antériorité CNIEG : case cochée + date reconnue, trimestres admis ajoutés au scénario', retroOn===20, retroOn);
+t('Antériorité CNIEG : case cochée sans date, aucun trimestre rétroactif ajouté', retroNoDate===8, retroNoDate);
+t('Antériorité CNIEG : case et date présentes dans l’interface', html.includes('id="hretro"') && html.includes('id="hretrodate"') && html.includes('id="hretroq"'));
+t('Antériorité CNIEG : mention explicite de la décision officielle', html.includes('uniquement après décision officielle'));
 const finitePeriod=T.handicapDetail({b:new Date(1979,3,10),hd:new Date(2030,0,1),hdEnd:new Date(2040,0,1),hq:0,rq:71,hage:55,Y:2025});
 t('Handicap : période terminée avant les trimestres requis = blocage explicite', finitePeriod && !finitePeriod.finalDate && finitePeriod.blockedReason.includes('se termine avant'), JSON.stringify(finitePeriod));
 const openPeriod=T.handicapDetail({b:new Date(1979,3,10),hd:new Date(2030,0,1),hdEnd:null,hq:0,rq:71,hage:55,Y:2025});
