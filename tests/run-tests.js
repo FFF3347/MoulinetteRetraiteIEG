@@ -170,5 +170,9 @@ t('Handicap : le libellé précise que 55 ans est un âge minimal', html.include
 t('Handicap : l’interface explique la date d’atteinte des trimestres', html.includes('Durée cotisée requise :'));
 t('Handicap : étude rétroactive CNIEG proposée si difficultés antérieures', html.includes('À étudier avec la CNIEG : examen rétroactif des périodes antérieures'));
 t('Handicap : aucune validation rétroactive automatique annoncée', html.includes('ne vaut pas reconnaissance rétroactive automatique'));
+// 15. Droits enfants : saisie strictement personnelle, sans transfert entre parents
+t('Champ enfants précise que les trimestres doivent être personnellement attribués', html.includes('qui vous sont personnellement attribués'), 'libellé absent');
+t('Avertissement explicite : trimestres de l’autre parent non transférables', html.includes('ne sont pas transférables'), 'avertissement absent');
+t('AVPF/AVA distinguées des majorations de parentalité', html.includes('Les périodes AVPF/AVA sont distinctes'), 'distinction absente');
 console.log(`\n${ok} OK, ${fail} échecs`);
 process.exit(fail?1:0);
