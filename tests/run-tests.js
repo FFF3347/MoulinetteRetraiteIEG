@@ -5,7 +5,7 @@ const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const js=html.split('<script>')[1].split('</script>')[0];
 
 // --- stubs DOM minimaux pour évaluer le script de la page ---
-const mkEl=()=>({value:'',checked:false,dataset:{},classList:{add(){},remove(){},toggle(){},contains:()=>false},style:{},innerHTML:'',textContent:'',addEventListener(){},appendChild(){},querySelector:()=>mkEl(),querySelectorAll:()=>[],scrollIntoView(){}});
+const mkEl=()=>({value:'',checked:false,dataset:{},classList:{add(){},remove(){},toggle(){},contains:()=>false},style:{setProperty(){}},setAttribute(){},innerHTML:'',textContent:'',addEventListener(){},appendChild(){},querySelector:()=>mkEl(),querySelectorAll:()=>[],scrollIntoView(){}});
 const els={};
 global.document={getElementById:id=>els[id]||(els[id]=mkEl()),createElement:()=>mkEl(),querySelector:()=>mkEl(),querySelectorAll:()=>[],addEventListener(){},body:mkEl(),documentElement:mkEl()};
 global.window={addEventListener(){}};
@@ -113,13 +113,13 @@ t('Meilleure date inchangée : conclusion sans ambiguïté', T.conclusionScenari
 t('Marge carrière longue : affichage prévu si seule la simulation la calcule', html.includes('A.mg!=null||B.mg!=null'));
 t('Tableau : colonnes renommées pour expliciter la comparaison', html.includes('Situation de référence') && html.includes('Scénario testé') && html.includes('Effet du scénario'));
 
-console.log(`\n${ok} OK, ${fail} échecs`);
-process.exit(fail?1:0);
-
-
 // 14. Transparence du calcul handicap : âge minimal et durée cotisée affichés séparément
 const hdTest=T.handicapDetail({...activeBase,b:new Date(1979,3,10),hd:new Date(2028,0,1),hq:0,rq:111,hage:55,Y:2025});
 t('Handicap : détail distingue date âge minimal et date d’atteinte des trimestres', hdTest && hdTest.ageDate.getFullYear()===2034 && hdTest.quartersDate.getFullYear()>=2055);
 t('Handicap : date finale égale à la condition la plus tardive', hdTest && hdTest.finalDate.getTime()===Math.max(hdTest.ageDate.getTime(),hdTest.quartersDate.getTime(),hdTest.recognitionDate.getTime()));
 t('Handicap : le libellé précise que 55 ans est un âge minimal', html.includes('Âge minimal d’ouverture du droit handicap'));
 t('Handicap : l’interface explique la date d’atteinte des trimestres', html.includes('Durée atteinte estimée le'));
+t('Handicap : étude rétroactive CNIEG proposée si difficultés antérieures', html.includes('À étudier avec la CNIEG : examen rétroactif des périodes antérieures'));
+t('Handicap : aucune validation rétroactive automatique annoncée', html.includes('ne vaut pas reconnaissance rétroactive automatique'));
+console.log(`\n${ok} OK, ${fail} échecs`);
+process.exit(fail?1:0);
