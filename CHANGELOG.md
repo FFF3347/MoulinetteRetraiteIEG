@@ -1,5 +1,14 @@
 # Historique
 
+## 3.4.0 (21 décembre 2026)
+- Handicap : le simulateur exige désormais une saisie distincte des trimestres effectivement cotisés pendant les périodes de handicap reconnues. Le total de carrière tous régimes n'est plus utilisé comme substitut ; la projection future à 4 trimestres/an est explicitée.
+- Services actifs : calcul prudent. La durée minimale de services IEG est contrôlée à partir de la date d'entrée (hypothèse de continuité signalée) ; aucune date n'est produite lorsque la chronologie de totalisation des paliers reste indispensable et indisponible. Les paliers 3–12 ans des générations 1975+ ne sont pas extrapolés.
+- Le retour CNIEG du 08/12/2026 (cas individuel génération 1979, environ 3,6 ans à 100 %, un an d'anticipation) est conservé dans le référentiel comme cas confirmé, sans être généralisé automatiquement.
+- NR : protection contre les régressions avec un seul point ou des abscisses identiques ; pas de projection affichée avec moins de deux points datés.
+- Mobile : navigation déplacée dans la colonne latérale afin qu'elle reste accessible lorsque les résultats sont masqués.
+- Tests : ajout de tests métier handicap/services actifs/NR/navigation ; suppression d'une validation statique exécutée deux fois dans la CI.
+- Documentation et référentiel métier mis à jour. La durée cotisée carrière longue reste une approximation à confirmer (catégories et plafonds de périodes réputées cotisées).
+
 ## 3.3.8 (décembre 2026)
 - Courbe NR : la projection « récente » passe d'un seuil fixe (2013) à une **fenêtre glissante de 10 ans** (ex. 2016→2026 aujourd'hui).
 

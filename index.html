@@ -67,6 +67,7 @@ details{margin-top:10px}summary{cursor:pointer;font-size:12px;font-weight:700;co
 <div class="app">
 <aside>
 <div class="brand"><div class="logo" aria-hidden="true">⚡</div><div><h1>Moulinette retraite IEG</h1><p class="sub">Estimation indicative, 100 % dans votre navigateur</p><p class="sub" id="ver"></p></div></div>
+<nav class="mnav" aria-label="Étapes"><button type="button" data-s="s1" class="on">1 · Documents</button><button type="button" data-s="s2">2 · Profil</button><button type="button" data-s="s3">3 · Résultats</button></nav>
 <p class="note" style="margin:0">Non officielle : seule la CNIEG fait foi. Ne saisissez ni nom ni numéro de sécurité sociale.</p>
 
 <section id="s1"><h2>Importer vos documents</h2>
@@ -121,7 +122,7 @@ details{margin-top:10px}summary{cursor:pointer;font-size:12px;font-weight:700;co
 </aside>
 
 <main>
-<div class="top"><span class="ttl">Résultats</span><nav class="mnav" aria-label="Étapes"><button type="button" data-s="s1" class="on">1 · Documents</button><button type="button" data-s="s2">2 · Profil</button><button type="button" data-s="s3">3 · Résultats</button></nav><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><label class="chk" style="margin:0;font-size:12px"><input type="checkbox" id="dosH"> inclure handicap</label><button type="button" id="thb" title="Basculer clair / sombre">🌗</button><button type="button" onclick="exportDossier()">Exporter le dossier</button><button type="button" onclick="window.print()">Imprimer</button></div></div>
+<div class="top"><span class="ttl">Résultats</span><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><label class="chk" style="margin:0;font-size:12px"><input type="checkbox" id="dosH"> inclure handicap</label><button type="button" id="thb" title="Basculer clair / sombre">🌗</button><button type="button" onclick="exportDossier()">Exporter le dossier</button><button type="button" onclick="window.print()">Imprimer</button></div></div>
 <div class="thread">
 <div class="msg hero" id="hero"><h3>Date de départ retenue</h3><div id="herores"><p class="note">Renseignez la date de naissance.</p></div></div>
 <div class="msg" id="chkc" hidden><h3>Contrôles de cohérence</h3><div id="chk"></div></div>
@@ -130,9 +131,10 @@ details{margin-top:10px}summary{cursor:pointer;font-size:12px;font-weight:700;co
 <div class="msg"><details id="simDet"><summary class="st">Simulateur de scénarios</summary><p class="note">Comparez la situation actuelle à une hypothèse. Rien n’est enregistré.</p>
 <div class="row"><div><label for="sst">Début d’un poste en service actif</label><input type="date" id="sst"></div><div><label for="stx">Taux de service actif</label><select id="stx"><option value="0">Aucun</option><option value="100">100 %</option><option value="50">50 %</option></select></div></div>
 <div class="row"><div><label for="senf">Trimestres enfants (0 à 2, décret 2026-700)</label><input type="number" id="senf" min="0" max="2" step="1" value="0"></div><div><label for="shd">Taux d’incapacité ≥ 50 % reconnu à partir du</label><input type="date" id="shd"></div></div>
+<div class="row"><div><label for="shq">Trimestres déjà cotisés pendant une période de handicap reconnue (tous régimes, jusqu’à la dernière année complète)</label><input type="number" id="shq" min="0" step="1" placeholder="À renseigner selon le relevé"></div><div><p class="note">Ne reportez pas ici le total de votre carrière : seuls les trimestres cotisés pendant les périodes couvertes par le handicap sont admissibles. La projection future suppose 4 trimestres cotisés par an.</p></div></div>
 <div class="row"><div><label for="hage">Âge d’ouverture handicap visé</label><select id="hage"><option>55</option><option>56</option><option>57</option><option>58</option><option>59</option></select></div><div><label for="srq">Trimestres cotisés requis (barème CNIEG, pré-rempli)</label><input type="number" id="srq" min="0" step="1" placeholder="pré-rempli selon l’âge visé"></div></div>
 <div id="simres" class="tw"></div>
-<p class="note"><span class="q" tabindex="0" title="Hypothèses : 4 trimestres par an ; bonification de 2 mois par an à 100 % de service actif (1 mois à 50 %) pour les agents embauchés avant 2009 ; 17 ans de services actifs requis ; handicap : barème de trimestres à saisir (non intégré). Un poste actif doit être réellement classé comme tel.">?</span> Hypothèses détaillées au survol.</p></details></div>
+<p class="note"><span class="q" tabindex="0" title="Hypothèses : projection de 4 trimestres par an pour la carrière longue ; la durée cotisée carrière longue reste à vérifier par catégories et plafonds. Handicap : seuls les trimestres cotisés pendant une période de handicap reconnue sont saisis dans le champ dédié ; aucune reprise du total tous régimes. Services actifs : le calcul est bloqué si la durée minimale ou la date de totalisation ne peut pas être établie.">?</span> Les projections reposent sur des hypothèses explicitées ; les conditions individuelles restent à faire confirmer par la CNIEG.</p></details></div>
 <div class="msg"><h3>Fin de carrière</h3><div class="row"><div><label for="voie">Voie retenue</label><select id="voie"><option value="">Autre date</option></select></div><div><label for="dep">Départ en inactivité envisagé</label><input type="date" id="dep"></div><div><label for="dem">Envoi de la demande (vide = recommandé)</label><input type="date" id="dem"></div></div><div id="fin"></div></div>
 <div class="msg"><h3>Sources officielles</h3><ul id="sources">
 <li><a href="https://www.cnieg.fr/accueil/information/reforme-retraite/reforme-age-depart.html" target="_blank" rel="noopener">CNIEG : âge légal</a></li>
@@ -161,6 +163,7 @@ details{margin-top:10px}summary{cursor:pointer;font-size:12px;font-weight:700;co
 const $=i=>document.getElementById(i),N=i=>parseFloat($(i).value)||0,D=s=>s?new Date(s+'T00:00:00'):null;
 const F=d=>d.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
 const AM=(d,m)=>new Date(d.getFullYear(),d.getMonth()+m,d.getDate());
+const minIEGDate=e=>{if(!e)return null;const y=AM(e,180).getFullYear(),m=y<=2016?180:y<=2021?180+4*(y-2016):204;return AM(e,m)};
 const AG=m=>Math.floor(m/12)+' ans'+(m%12?' '+m%12+' mois':'');
 const ISO=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const lg=g=>g<1957?720:g<=1961?720+4*(g-1956):g<=1969?744+3*(g-1962):768;
@@ -188,14 +191,17 @@ function calc(){
     else{const ad=AM(b,am);
       [['avec bonifications (durée d’assurance du relevé)',T+N('enf')],['sans bonifications (durée cotisée stricte, source syndicale)',T-bo+N('enf')]].forEach(([lab,tt])=>{const rd=reach(tt),dd=ad>rd?ad:rd,mg=at(ad,tt)-dar;
         add('Carrière longue, '+lab,dd,'Ouverture dès '+AG(am)+' ('+F(ad)+'). Durée atteinte vers le '+F(rd)+'. Marge à l’âge d’ouverture : '+mg.toFixed(1).replace('.',',')+' trim.',mg>=0?'ok':'wa')})}}
-  const s=N('sa');
-  if(g>=1975){const tr=s>=15?5:Math.min(4,Math.floor(s/3));
-    if(tr<1)add('Services actifs',null,'Moins de 3 ans de services actifs : pas d’anticipation.','ko');
-    else add('Services actifs',AM(b,tr===5?sam(g):lg(g)-12*tr),'Palier '+(tr===5?'de 15 ans et plus':'de '+tr*3+' ans')+' de services actifs : ouverture '+(tr===5?'à 59 ans':tr+(tr>1?' ans':' an')+' avant l’âge légal')+(tr===1?' (confirmé par le courrier CNIEG du 08/12/2026).':' (à confirmer auprès de la CNIEG ; 17 ans requis si les 15 ans sont atteints à partir de 2022).'),tr===1?'ok':'wa')}
-  else if(s>=17)add('Services actifs',AM(b,sam(g)),'Au moins 17 ans de services actifs : durée requise si les 15 ans sont atteints à partir de 2022.','ok');
-  else if(s>=15)add('Services actifs',AM(b,sam(g)),'Entre 15 et 17 ans de services actifs : la durée requise (de 15 ans à 17 ans) dépend de la date d’atteinte des 15 ans (17 ans à partir de 2022). À confirmer auprès de la CNIEG.','wa');
-  else if(g>=1975)add('Services actifs',null,'Non éligible : moins de 15 ans de services actifs pour la génération '+g+'.','ko');
-  else add('Services actifs',null,'Moins de 15 ans de services actifs : consulter le barème CNIEG.','wa');
+  const s=N('sa'),dIEG=minIEGDate(e);
+  if(g>=1975){
+    if(s>=17&&e){const d59=AM(b,sam(g)),d=d59>dIEG?d59:dIEG;add('Services actifs',d,'Au moins 17 ans de services actifs. La durée minimale de services IEG est estimée depuis la date d’entrée, sans modéliser les interruptions ; à confirmer sur le relevé CNIEG.','wa')}
+    else if(s>=15)add('Services actifs',null,'Entre 15 et 17 ans de services actifs : la durée exigée dépend de la date à laquelle le palier de 15 ans a été totalisé (15 à 17 ans). La date d’entrée IEG ne suffit pas à reconstituer les périodes actives ; aucun âge n’est calculé sans cette chronologie.','wa');
+    else if(s>=3)add('Services actifs',null,'Moins de 15 ans de services actifs : un palier anticipé peut dépendre de la date à laquelle la durée active a été totalisée et d’une confirmation individuelle CNIEG. Cette chronologie n’est pas disponible dans la saisie actuelle : aucun âge n’est calculé.','wa');
+    else add('Services actifs',null,'Moins de 3 ans de services actifs saisis : aucun palier n’est établi.','ko');
+  } else if(s>=17){
+    if(e)add('Services actifs',new Date(Math.max(AM(b,sam(g)),dIEG)),'Au moins 17 ans de services actifs. La durée minimale de services IEG est estimée depuis la date d’entrée, sans modéliser les interruptions ; à confirmer sur le relevé CNIEG.','wa');
+    else add('Services actifs',null,'Date d’entrée IEG manquante : impossible de vérifier la durée minimale de services IEG.','wa');
+  } else if(s>=15)add('Services actifs',null,'Entre 15 et 17 ans de services actifs : la date à laquelle les 15 ans ont été totalisés détermine la durée exigée (15 à 17 ans). Sans cette chronologie, l’outil ne calcule pas de date afin d’éviter une anticipation injustifiée.','wa');
+  else add('Services actifs',null,'Moins de 15 ans de services actifs : le barème dépend de la date à laquelle les paliers de 3, 6, 9 ou 12 ans ont été acquis (notamment avant le 31/12/2016). Cette chronologie n’est pas reconstituée par l’outil.','wa');
   const rq=$('rq').value,tx=$('tx').value;
   if(rq==='non')add('Handicap',null,'Non concerné.','ko');
   else if(tx==='<50')add('Handicap',null,'Probablement fermée : un taux d’incapacité d’au moins 50 % est requis, la RQTH seule ne suffit pas. À confirmer auprès de la CNIEG.','ko');
@@ -224,7 +230,7 @@ function fer(y){const E=easter(y),ad=n=>new Date(E.getFullYear(),E.getMonth(),E.
   return d=>s.has(K(d))}
 const wd=d=>d.getDay()%6!==0&&!fer(d.getFullYear())(d);
 const PIV=[0,2,4,6,8,10,12,13,14,15,16,17,18],bj=m=>m>=12?18:m<1?0:PIV[m];
-const META={version:'3.3.8',regles:'décembre 2026 (courrier CNIEG du 08/12/2026, circ. 2024/13, décret 2026-700)'};
+const META={version:'3.4.0',regles:'décembre 2026 (CNIEG services actifs et circ. 2024/13, vérification 21/12/2026)'};
 const DOCS={};
 const MOIS={janvier:0,'février':1,fevrier:1,mars:2,avril:3,mai:4,juin:5,juillet:6,'août':7,aout:7,septembre:8,octobre:9,novembre:10,'décembre':11,decembre:11};
 const pd=s=>{const m=String(s||'').match(/(\d{2})[\/.\-](\d{2})[\/.\-](\d{4})/);return m?new Date(+m[3],+m[2]-1,+m[1]):null};
@@ -264,13 +270,15 @@ function exportDossier(){
 }
 window.addEventListener('afterprint',()=>document.body.classList.remove('pd'));
 const C01S={};
-function reg(a){const n=a.length,sx=a.reduce((s,p)=>s+p.x,0),sy=a.reduce((s,p)=>s+p.y,0),sxy=a.reduce((s,p)=>s+p.x*p.y,0),sxx=a.reduce((s,p)=>s+p.x*p.x,0),k=(n*sxy-sx*sy)/(n*sxx-sx*sx);return{k,b:(sy-k*sx)/n}}
+function reg(a){const n=a.length;if(!n)return{k:0,b:0};const sx=a.reduce((s,p)=>s+p.x,0),sy=a.reduce((s,p)=>s+p.y,0),sxy=a.reduce((s,p)=>s+p.x*p.y,0),sxx=a.reduce((s,p)=>s+p.x*p.x,0),den=n*sxx-sx*sx;if(n<2||Math.abs(den)<1e-9)return{k:0,b:sy/n};const k=(n*sxy-sx*sy)/den;return{k,b:(sy-k*sx)/n}}
 function nr(){
   const o=$('nrres');if(!o)return;const keys=Object.keys(C01S).sort();
   if(!keys.length){o.innerHTML='<p class="note">Importez vos fiches C01 (une par contrat) pour afficher l’évolution du NR.</p>';return}
   const b=D($('nais').value),mk=s=>{const[m,y]=s.split('-');return +y+(+m-1)/12},mp={};
   keys.forEach(k=>C01S[k].steps.forEach(([s,v])=>{const x=mk(s),q=x.toFixed(3);if(!mp[q]||v>mp[q].y)mp[q]={x,y:v,k}}));
-  const P=Object.values(mp).sort((a,c)=>a.x-c.x),now=new Date(),nx=now.getFullYear()+now.getMonth()/12;
+  const P=Object.values(mp).sort((a,c)=>a.x-c.x);
+  if(P.length<2){o.innerHTML='<p class="note">Projection indisponible : au moins deux points C01 datés distincts sont nécessaires. Un point isolé ne permet pas de calculer une tendance fiable.</p>';return}
+  const now=new Date(),nx=now.getFullYear()+now.getMonth()/12;
   const bx=b?b.getFullYear()+(b.getMonth()+(b.getDate()-1)/30.4)/12:null,ag=bx?[60,62,64].map(a=>bx+a):[];
   const cut=nx-10,P10=P.filter(p=>p.x>=cut),G=reg(P),R=reg(P10.length>2?P10:P),gv=x=>G.k*x+G.b,rv=x=>R.k*x+R.b; // projection « récente » = fenêtre glissante 10 ans
   const x0=Math.floor(P[0].x),x1=ag.length?Math.ceil(ag[2])+1:Math.ceil(nx)+1,ys=P.map(p=>p.y).concat(ag.flatMap(x=>[gv(x),rv(x)]));
@@ -308,27 +316,34 @@ function scen(p){
   const r={},seuil=p.b.getMonth()>=9?4:5;
   const am=clAge(g,{16:p.t16,18:p.t18,20:p.t20,21:p.t21},seuil)||0;
   if(am){const ad=AM(p.b,am),rd=solve(p.dar);r.cl=ad>rd?ad:rd;r.mg=f(ad)-p.dar}
-  const a2=AM(p.b,sam(g));
-  if(g>=1975){const lgm=lg(g),tr0=p.sa>=15?5:Math.min(4,Math.floor(p.sa/3)),ao=k=>AM(p.b,k===5?sam(g):lgm-12*k);let bs=tr0>=1?ao(tr0):null;
-    if(p.st&&p.tx>0)[[1,5],[2,8],[3,11],[4,14],[5,17]].forEach(([k,need])=>{if(k<=tr0)return;const y=Math.max(0,(need-p.sa)/(p.tx/100)),rd=new Date(p.st.getTime()+y*MS),ad=ao(k),d=ad>rd?ad:rd;if(!bs||d<bs)bs=d});
-    if(bs)r.sa=bs}
-  else if(p.st&&p.tx>0){const y=Math.max(0,(17-p.sa)/(p.tx/100)),rd=new Date(p.st.getTime()+y*MS);r.sa=a2>rd?a2:rd}
-  else if(p.sa>=17)r.sa=a2;
-  if(p.hd&&p.rq>0){const a=AM(p.b,(p.hage||55)*12),rd=solve(p.rq);let d=a>rd?a:rd;if(p.hd>d)d=p.hd;r.hd=d}
+  const a2=AM(p.b,sam(g)),dIEG=minIEGDate(p.e);
+  if(g>=1975){
+    // Les paliers 3–12 ans ne sont pas projetés ici : la date d'acquisition et la durée minimale IEG doivent être établies.
+    if(p.sa>=17&&dIEG){const d=a2>dIEG?a2:dIEG;r.sa=d}
+    else if(p.st&&p.tx>0&&dIEG){const y=Math.max(0,(17-p.sa)/(p.tx/100)),rd=new Date(p.st.getTime()+y*MS),d=a2>dIEG?a2:dIEG;r.sa=rd>d?rd:d}
+  } else if(p.st&&p.tx>0){const y=Math.max(0,(17-p.sa)/(p.tx/100)),rd=new Date(p.st.getTime()+y*MS);if(dIEG){const d=a2>dIEG?a2:dIEG;r.sa=rd>d?rd:d}}
+  else if(p.sa>=17&&dIEG){r.sa=a2>dIEG?a2:dIEG}
+  if(p.hd&&p.rq>0&&p.hq!==null&&p.hq!==undefined){
+    const a=AM(p.b,(p.hage||55)*12),start=p.hd>end?p.hd:end;
+    const fh=d=>p.hq+4*Math.max(0,(d-start)/MS);
+    let lo=start.getTime(),hi=lo+60*MS;
+    for(let i=0;i<50;i++){const m=(lo+hi)/2;if(fh(new Date(m))>=p.rq)hi=m;else lo=m}
+    const rd=new Date(hi),d=[a,rd,p.hd].reduce((x,y)=>x>y?x:y);r.hd=d
+  }
   for(const k of ['cl','sa','hd'])if(r[k])r[k]=m1(r[k]);return r;
 }
 const mois=(a,b)=>Math.round((a-b)/864e5/30.44);
 function sim(){
   const o=$('simres');if(!o)return;const b=D($('nais').value);
   if(!b){o.innerHTML='<p class="note">Renseignez la date de naissance.</p>';return}
-  const base={b,e:D($('entree').value),T:N('T0'),Y:N('an')||2025,bon:N('bon'),dar:N('dar')||172,bonOK:$('bonOK').checked,t16:N('t16'),t18:N('t18'),t20:N('t20'),t21:N('t21'),sa:N('sa'),st:null,tx:0,enf:N('enf'),hd:null,rq:0,hage:55};
-  const sc={...base,st:D($('sst').value),tx:N('stx'),enf:Math.max(N('enf'),N('senf')),hd:D($('shd').value),rq:N('srq')||HBAR(N('hage')||55,b.getFullYear()),hage:N('hage')||55};
+  const base={b,e:D($('entree').value),T:N('T0'),Y:N('an')||2025,bon:N('bon'),dar:N('dar')||172,bonOK:$('bonOK').checked,t16:N('t16'),t18:N('t18'),t20:N('t20'),t21:N('t21'),sa:N('sa'),st:null,tx:0,enf:N('enf'),hd:null,hq:null,rq:0,hage:55};
+  const sc={...base,st:D($('sst').value),tx:N('stx'),enf:Math.max(N('enf'),N('senf')),hd:D($('shd').value),hq:$('shq').value.trim()===''?null:N('shq'),rq:N('srq')||HBAR(N('hage')||55,b.getFullYear()),hage:N('hage')||55};
   const A=scen(base),B=scen(sc);
   const best=r=>{const v=['cl','sa','hd'].map(k=>r[k]).filter(Boolean);return v.length?new Date(Math.min(...v)):null};
   const val=(r,k)=>k==='best'?best(r):r[k];
   const ec=(x,y)=>{if(x&&y){const m=mois(x,y);return m>0?'<span class="ok">'+m+' mois plus tôt</span>':m<0?'<span class="wa">'+(-m)+' mois plus tard</span>':'identique'}return y?'<span class="ok">nouvelle voie</span>':'–'};
   const rows=[['Carrière longue','cl'],['Services actifs','sa'],['Handicap','hd'],['Meilleure date','best']];
-  o.innerHTML='<table><tr><th>Voie</th><th>Situation actuelle</th><th>Scénario</th><th>Écart</th></tr>'+rows.map(([n,k])=>{const x=val(A,k),y=val(B,k);return'<tr><td>'+n+'</td><td>'+(x?F(x):'–')+'</td><td>'+(y?'<b>'+F(y)+'</b>':'–')+'</td><td>'+ec(x,y)+'</td></tr>'}).join('')+(A.mg!=null?'<tr><td>Marge carrière longue (trim.)</td><td>'+C2(A.mg)+'</td><td>'+(B.mg!=null?C2(B.mg):'–')+'</td><td>'+(B.mg!=null?(B.mg>=A.mg?'+':'')+C2(B.mg-A.mg):'–')+'</td></tr>':'')+'</table>';
+  o.innerHTML='<table><tr><th>Voie</th><th>Situation actuelle</th><th>Scénario</th><th>Écart</th></tr>'+rows.map(([n,k])=>{const x=val(A,k),y=val(B,k);return'<tr><td>'+n+'</td><td>'+(x?F(x):'–')+'</td><td>'+(y?'<b>'+F(y)+'</b>':'–')+'</td><td>'+ec(x,y)+'</td></tr>'}).join('')+(A.mg!=null?'<tr><td>Marge carrière longue (trim.)</td><td>'+C2(A.mg)+'</td><td>'+(B.mg!=null?C2(B.mg):'–')+'</td><td>'+(B.mg!=null?(B.mg>=A.mg?'+':'')+C2(B.mg-A.mg):'–')+'</td></tr>':'')+'</table>'+(sc.hd&&sc.rq>0&&sc.hq===null?'<p class="note">Handicap non estimé : renseignez les trimestres effectivement cotisés pendant les périodes reconnues de handicap. Le total de carrière tous régimes n’est pas utilisé pour cette condition.</p>':'');
 }
 function fin(){
   sim();nr();chk();
