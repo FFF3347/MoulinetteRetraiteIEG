@@ -52,7 +52,7 @@ Tout est calculé dans votre navigateur : rien n'est envoyé ni enregistré.
 - `assets/banner.svg` : bannière du README.
 - `docs/architecture.svg` : schéma de fonctionnement.
 - `docs/sources/` : copies locales des circulaires CNIEG citées (liens « copie locale » dans l'outil et le README).
-- `docs/audit-2026-12-17.md` : audit initial ; `docs/audit-2026-12-21.md` : audit de fiabilisation V3.4.0. `docs/cartographie-donnees.md` : cartographie reconstruite depuis le code de la V3.5.3 (documents, champs, extractions, calculs, limites et priorités).
+- `docs/audit-2026-12-17.md` : audit initial ; `docs/audit-2026-12-21.md` : audit de fiabilisation V3.4.0. `docs/cartographie-donnees.md` : cartographie reconstruite depuis le code de la V3.5.4 (documents, champs, extractions, calculs, limites et priorités).
 - `CHANGELOG.md` : historique des versions (1.0 → 3.4.0).
 - `tests/` : tests de non-régression du moteur (`node tests/run-tests.js`) + validation statique (`python3 tests/validate.py`), exécutés en CI (`.github/workflows/ci.yml`).
 - `.github/` : workflow CI + template de bug. `CONTRIBUTING.md` : procédure de contribution (tests obligatoires, confidentialité, bump de version).
