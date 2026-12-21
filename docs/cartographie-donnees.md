@@ -2,7 +2,7 @@
 
 - **Version applicative analysée :** 3.5.5
 - **Branche :** `fix/3.5.5-handicap-ocr-fiabilisation`
-- **Commit de référence :** branche de correction 3.5.5 (commit final à renseigner après validation CI)
+- **Commit de référence :** `2f5dce7c861f7a80df4e797c442f244b0b6abdba` (état complet de la branche avant cette précision documentaire)
 - **Date de reconstruction :** 21 décembre 2026
 - **Méthode :** ré-inventaire direct du HTML, des identifiants de champs, des fonctions JavaScript, des extracteurs PDF/OCR, des flux de calcul, des tests, du référentiel métier et du modèle JSON. La cartographie décrit le comportement réellement exécuté, pas le comportement souhaité.
 - **Périmètre :** données lues, saisies, transformées, calculées, affichées et exportées. Cette cartographie n'est pas une validation juridique des règles de retraite.
