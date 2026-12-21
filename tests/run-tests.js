@@ -18,10 +18,16 @@ const eq=(a,b)=>Math.abs(a-b)<0.01;
 
 // 1. Barème handicap (circ. CNIEG 2024/13, à compter du 01/01/2025)
 const hb=[55,56,57,58,59].map(a=>T.HBAR(a,1975));
-t('HBAR gen 1975 = 111,101,91,81,71', hb.join(',')==='111,101,91,81,71', hb.join(','));
-t('HBAR gen 1965 (A=170) 55 ans = 109', T.HBAR(55,1965)===109, T.HBAR(55,1965));
-t('HBAR : génération 1962 non couverte = null (pas de fallback 172)', T.HBAR(55,1962)===null, T.HBAR(55,1962));
-t('HBAR : génération 1963 utilise son A=169', T.HBAR(55,1963)===108, T.HBAR(55,1963));
+t('HBAR gen 1975+ : 112,102,92,82,72 selon le tableau CNIEG 2025+', hb.join(',')==='112,102,92,82,72', hb.join(','));
+t('HBAR gen 1961 : 108 trimestres à 55 ans', T.HBAR(55,1961)===108, T.HBAR(55,1961));
+t('HBAR gen 1962 : 108 trimestres à 55 ans', T.HBAR(55,1962)===108, T.HBAR(55,1962));
+t('HBAR gen 1963 : 108 trimestres à 55 ans', T.HBAR(55,1963)===108, T.HBAR(55,1963));
+t('HBAR gen 1965 : 109 trimestres à 55 ans', T.HBAR(55,1965)===109, T.HBAR(55,1965));
+t('HBAR gen 1966 : déduction spécifique A-62 = 109', T.HBAR(55,1966)===109, T.HBAR(55,1966));
+t('HBAR gen 1967 : déduction spécifique A-61 = 110', T.HBAR(55,1967)===110, T.HBAR(55,1967));
+t('HBAR gen 1968 : déduction spécifique A-62 = 110', T.HBAR(55,1968)===110, T.HBAR(55,1968));
+t('HBAR gen 1970 : déduction A-61 = 111', T.HBAR(55,1970)===111, T.HBAR(55,1970));
+t('HBAR âge hors plage 55–59 = null', T.HBAR(60,1975)===null, T.HBAR(60,1975));
 
 // 1 bis. Détection OCR par page, y compris les PDF mixtes
 t('OCR : une page quasi vide déclenche OCR', T.needsOcrPage('Page 2'));
@@ -99,6 +105,10 @@ const finitePeriod=T.handicapDetail({b:new Date(1979,3,10),hd:new Date(2030,0,1)
 t('Handicap : période terminée avant les trimestres requis = blocage explicite', finitePeriod && !finitePeriod.finalDate && finitePeriod.blockedReason.includes('se termine avant'), JSON.stringify(finitePeriod));
 const openPeriod=T.handicapDetail({b:new Date(1979,3,10),hd:new Date(2030,0,1),hdEnd:null,hq:0,rq:71,hage:55,Y:2025});
 t('Handicap : période sans date de fin conserve une projection explicitement ouverte', openPeriod && openPeriod.finalDate && openPeriod.recognitionEnd===null);
+const rqthOnly=T.handicapDetail({b:new Date(1970,0,1),hd:null,hdEnd:null,hq:112,rq:112,hage:55,Y:2025});
+t('Handicap : trimestres déjà acquis via périodes admissibles (ex. RQTH pré-2016) sans période 50 % actuelle = calcul à l’âge minimal', rqthOnly && rqthOnly.finalDate && rqthOnly.finalDate.getTime()===rqthOnly.ageDate.getTime(), JSON.stringify(rqthOnly));
+const rqthInsufficient=T.handicapDetail({b:new Date(1970,0,1),hd:null,hdEnd:null,hq:100,rq:112,hage:55,Y:2025});
+t('Handicap : sans date 50 % et trimestres insuffisants = blocage explicite', rqthInsufficient && !rqthInsufficient.finalDate && rqthInsufficient.blockedReason.includes('Aucune date de début'), JSON.stringify(rqthInsufficient));
 const handicapWithQuarters=T.scen({...handicapBase,hq:0});
 t('Handicap : projection basée sur les seuls trimestres handicap saisis, pas sur T0', handicapWithQuarters.hd && handicapWithQuarters.hd.getFullYear()>=2038, handicapWithQuarters.hd&&handicapWithQuarters.hd.toISOString());
 
@@ -126,6 +136,8 @@ t('Évolution handicap : justificatifs anciens manquants signalés', ev1.message
 const ev2=T.analyseEvolutionHandicap({debut:'1990-01-01',rqth:'2025-01-10',t50:'',justificatifs:'partial'});
 t('RQTH post-2016 seule : alerte spécifique', ev2.messages.some(x=>x.includes('RQTH seule')));
 t('Sans date de reconnaissance 50 % : pas de projection handicap', ev2.messages.some(x=>x.includes('ne peut pas être projetée')));
+const ev3=T.analyseEvolutionHandicap({debut:'',rqth:'2010-01-01',t50:'',hq:112,rq:112,justificatifs:'unknown'});
+t('RQTH pré-2016 : si tous les trimestres admissibles sont acquis, l’analyse ne bloque pas la projection sur absence de 50 % actuel', ev3.messages.some(x=>x.includes('trimestres requis sont déclarés déjà acquis')));
 
 /* 13. Lisibilité du tableau comparatif des scénarios */
 const d=(y,m=0,day=1)=>new Date(y,m,day);
@@ -141,7 +153,7 @@ const hdTest=T.handicapDetail({...activeBase,b:new Date(1979,3,10),hd:new Date(2
 t('Handicap : détail distingue date âge minimal et date d’atteinte des trimestres', hdTest && hdTest.ageDate.getFullYear()===2034 && hdTest.quartersDate.getFullYear()>=2055);
 t('Handicap : date finale égale à la condition la plus tardive', hdTest && hdTest.finalDate.getTime()===Math.max(hdTest.ageDate.getTime(),hdTest.quartersDate.getTime(),hdTest.recognitionDate.getTime()));
 t('Handicap : le libellé précise que 55 ans est un âge minimal', html.includes('Âge minimal d’ouverture du droit handicap'));
-t('Handicap : l’interface explique la date d’atteinte des trimestres', html.includes('durée atteinte estimée le'));
+t('Handicap : l’interface explique la date d’atteinte des trimestres', html.includes('Durée cotisée requise :'));
 t('Handicap : étude rétroactive CNIEG proposée si difficultés antérieures', html.includes('À étudier avec la CNIEG : examen rétroactif des périodes antérieures'));
 t('Handicap : aucune validation rétroactive automatique annoncée', html.includes('ne vaut pas reconnaissance rétroactive automatique'));
 console.log(`\n${ok} OK, ${fail} échecs`);

@@ -1,5 +1,10 @@
 # Historique
 
+## 3.5.6 (21 décembre 2026)
+- Handicap : correction du barème de trimestres cotisés exigés à partir du tableau CNIEG 2024/13 applicable aux retraites prenant effet depuis le 1er janvier 2025 ; prise en compte des écarts propres à chaque génération (1961 à 1972, puis 1973+).
+- Handicap : possibilité de calculer la date d’ouverture à l’âge minimal lorsque tous les trimestres admissibles sont déjà acquis, notamment grâce à des périodes couvertes par une RQTH avant le 1er janvier 2016, sans exiger une date de reconnaissance à 50 % actuelle.
+- Tests de non-régression ajoutés sur les générations et âges du barème CNIEG ainsi que sur les situations RQTH historiques.
+
 ## 3.5.5 (21 décembre 2026)
 - Handicap : ajout d'une date de fin facultative de reconnaissance ≥ 50 %. Si la période prend fin avant l'atteinte projetée de la durée cotisée, aucune date de départ handicap n'est calculée ; l'interface explique le blocage. Sans date de fin, la poursuite de la reconnaissance pendant la projection est explicitement présentée comme une hypothèse.
 - Barème handicap : suppression du fallback silencieux à 172 trimestres pour les générations non couvertes par le barème intégré. Le seuil reste vide et un avertissement demande une vérification CNIEG.

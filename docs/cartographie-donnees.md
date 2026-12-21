@@ -1,8 +1,8 @@
 # Cartographie des données — Moulinette retraite IEG
 
-- **Version applicative analysée :** 3.5.5
-- **Branche :** `fix/3.5.5-handicap-ocr-fiabilisation`
-- **Commit de référence :** `2f5dce7c861f7a80df4e797c442f244b0b6abdba` (état complet de la branche avant cette précision documentaire)
+- **Version applicative analysée :** 3.5.6
+- **Branche :** `fix/3.5.6-cnieg-handicap-barreme`
+- **Commit de référence :** branche `fix/3.5.6-cnieg-handicap-barreme` (PR de validation en cours)
 - **Date de reconstruction :** 21 décembre 2026
 - **Méthode :** ré-inventaire direct du HTML, des identifiants de champs, des fonctions JavaScript, des extracteurs PDF/OCR, des flux de calcul, des tests, du référentiel métier et du modèle JSON. La cartographie décrit le comportement réellement exécuté, pas le comportement souhaité.
 - **Périmètre :** données lues, saisies, transformées, calculées, affichées et exportées. Cette cartographie n'est pas une validation juridique des règles de retraite.
@@ -175,7 +175,7 @@ Une option de scénario n'est proposée que si le scénario concerné dispose ef
 
 ### Handicap — `shq`
 
-Le nombre de trimestres cotisés pendant une période de handicap reconnue reste manuel. Le code ne le déduit ni de `T0`, ni des lignes annuelles, ni des trimestres avant 16–21 ans. La date de fin `she` est facultative : si elle est renseignée, `handicapDetail()` bloque le calcul lorsque la durée cotisée projetée ne peut pas être atteinte avant cette fin. Si elle est vide, la poursuite de la reconnaissance pendant la projection est une hypothèse explicitement affichée. Les générations hors barème intégré reçoivent `null` via `HBAR()` : aucun fallback à 172 trimestres n'est utilisé. Il faut croiser :
+Le nombre de trimestres cotisés pendant une période de handicap reconnue reste manuel. Le code ne le déduit ni de `T0`, ni des lignes annuelles, ni des trimestres avant 16–21 ans. La date de fin `she` est facultative : si elle est renseignée, `handicapDetail()` bloque le calcul lorsque la durée cotisée projetée ne peut pas être atteinte avant cette fin. Si elle est vide, la poursuite de la reconnaissance pendant la projection est une hypothèse explicitement affichée. `HBAR()` reprend le tableau CNIEG 2024/13 applicable depuis 2025, génération par génération ; aucun fallback arbitraire n'est utilisé. Si les trimestres admissibles sont déjà tous acquis, une date peut être calculée sans renseigner une reconnaissance ≥50 % future. Il faut croiser :
 - les périodes administrativement reconnues ;
 - les périodes réellement cotisées ;
 - les justificatifs et relevés disponibles.
