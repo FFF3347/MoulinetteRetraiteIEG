@@ -236,13 +236,13 @@ function calc(){
         add('Carrière longue, '+lab,dd,'Ouverture dès '+AG(am)+' ('+F(ad)+'). Durée atteinte vers le '+F(rd)+'. Marge à l’âge d’ouverture : '+mg.toFixed(1).replace('.',',')+' trim.',mg>=0?'ok':'wa')})}}
   const s=N('sa'),dIEG=minIEGDate(e);
   if(g>=1975){
-    if(s>=17&&e){const d59=AM(b,sam(g)),d=d59>dIEG?d59:dIEG;add('Services actifs',d,'Au moins 17 ans de services actifs. La durée minimale de services IEG est estimée depuis la date d’entrée, sans modéliser les interruptions ; à confirmer sur le relevé CNIEG.','wa')}
+    if(s>=17&&e){const d59=AM(b,sam(g)),d=d59>dIEG?d59:dIEG;add('Services actifs',d,'Au moins 17 ans de services actifs. L’ancienneté minimale dans les IEG est estimée depuis la date d’entrée en supposant une continuité ; les périodes particulières et interruptions ne sont pas reconstituées. À confirmer sur le relevé CNIEG.','wa')}
     else if(s>=15)add('Services actifs',null,'Entre 15 et 17 ans de services actifs : la durée exigée dépend de la date à laquelle le palier de 15 ans a été totalisé (15 à 17 ans). La date d’entrée IEG ne suffit pas à reconstituer les périodes actives ; aucun âge n’est calculé sans cette chronologie.','wa');
     else if(s>=3)add('Services actifs',null,'Moins de 15 ans de services actifs : un palier anticipé peut dépendre de la date à laquelle la durée active a été totalisée et d’une confirmation individuelle CNIEG. Cette chronologie n’est pas disponible dans la saisie actuelle : aucun âge n’est calculé.','wa');
     else add('Services actifs',null,'Moins de 3 ans de services actifs saisis : aucun palier n’est établi.','ko');
   } else if(s>=17){
     if(e)add('Services actifs',new Date(Math.max(AM(b,sam(g)),dIEG)),'Au moins 17 ans de services actifs. La durée minimale de services IEG est estimée depuis la date d’entrée, sans modéliser les interruptions ; à confirmer sur le relevé CNIEG.','wa');
-    else add('Services actifs',null,'Date d’entrée IEG manquante : impossible de vérifier la durée minimale de services IEG.','wa');
+    else add('Services actifs',null,'Date d’entrée IEG manquante : impossible d’estimer l’ancienneté minimale dans les IEG.','wa');
   } else if(s>=15)add('Services actifs',null,'Entre 15 et 17 ans de services actifs : la date à laquelle les 15 ans ont été totalisés détermine la durée exigée (15 à 17 ans). Sans cette chronologie, l’outil ne calcule pas de date afin d’éviter une anticipation injustifiée.','wa');
   else add('Services actifs',null,'Moins de 15 ans de services actifs : le barème dépend de la date à laquelle les paliers de 3, 6, 9 ou 12 ans ont été acquis (notamment avant le 31/12/2016). Cette chronologie n’est pas reconstituée par l’outil.','wa');
   const rq=$('rq').value,tx=$('tx').value;
