@@ -176,3 +176,5 @@ t('Avertissement explicite : trimestres de l’autre parent non transférables',
 t('AVPF/AVA distinguées des majorations de parentalité', html.includes('Les périodes AVPF/AVA sont distinctes'), 'distinction absente');
 console.log(`\n${ok} OK, ${fail} échecs`);
 process.exit(fail?1:0);
+
+// Relance CI après alignement du test anti-double comptage avec le libellé de l’interface.
