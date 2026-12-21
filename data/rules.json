@@ -26,8 +26,8 @@
     "cnieg_carriere_longue": {
       "titre": "CNIEG – Départ anticipé au titre de la carrière longue (tableau 2, droits ouverts après le 01/01/2025)",
       "url": "https://www.cnieg.fr/accueil/actif/age-depart/depart-anticipe-carriere-longue.html",
-      "verifie": false,
-      "controle": "2026-12-10",
+      "verifie": true,
+      "controle": "2026-12-21",
       "note_decret_2026_700": "2 trimestres enfants réputés cotisés pour la carrière longue à compter du 01/09/2026 (art. 104 loi 2025-1403, décret 2026-700) — confirmé sur la page CNIEG.",
       "note": "La page de synthèse affiche encore un palier 61 ans et 9 mois à compter de 1971, en contradiction avec le récapitulatif détaillé du tableau 2 qui fixe 62 ans pour les générations à compter de 1972. Pour les droits ouverts à compter du 01/01/2025, le récapitulatif détaillé est retenu ; contradiction à faire confirmer à la CNIEG."
     },
@@ -333,7 +333,12 @@
       "2020": 196,
       "2021": 200,
       "2016_au_plus_tard": 180,
-      "2022_et_apres": 204
+      "2022_et_apres": 204,
+      "description": "Ancienneté minimale dans les IEG : 15 ans, progressivement portée à 17 ans selon l’année où le seuil de 15 ans est totalisé.",
+      "sources": [
+        "cnieg_services_actifs"
+      ],
+      "verifie": true
     },
     "plus_de_15_ans_services_actifs": {
       "ouverture_mois": {
@@ -565,7 +570,7 @@
       "source": "CNIEG – Bonifications au titre des services et page carrière longue",
       "sources": [
         "cnieg_bonifications_services",
-        "cnieg_carriere_longue"
+        "cnieg_carriere_longue_recap"
       ],
       "verifie": true
     },
@@ -593,12 +598,11 @@
       "verifie": false
     },
     "limitation_calcul_v3_4": {
-      "calcul_automatique": "Pour éviter une date prématurée, l'outil ne calcule pas les paliers inférieurs à 17 ans de services actifs sans chronologie de totalisation vérifiable. Les durées minimales de services IEG sont estimées depuis la date d'entrée, en supposant une continuité ; les interruptions ne sont pas modélisées.",
+      "calcul_automatique": "Pour éviter une date prématurée, l'outil ne calcule pas les paliers inférieurs à 17 ans de services actifs sans chronologie de totalisation vérifiable. L'ancienneté minimale dans les IEG (15 à 17 ans) est estimée depuis la date d'entrée, en supposant une continuité ; les périodes admissibles et interruptions ne sont pas modélisées.",
       "cas_individuel": "La confirmation CNIEG du 08/12/2026 concernant une génération 1979 avec environ 3,6 ans de services actifs et un an d'anticipation est conservée comme cas individuel, sans extrapolation automatique.",
       "a_faire": "Ajouter l'import ou la saisie des périodes actives avec dates, taux et interruptions, puis faire valider les paliers par la CNIEG.",
       "anciennete": "L'ancienneté minimale de 15 à 17 ans est distincte de la durée de services actifs. La date d'entrée seule ne permet qu'une estimation ; les périodes prises en compte sont limitativement définies par la CNIEG."
-    },
-    "anciennete_ieg_minimale_mois_par_annee_ou_15_ans_totalises_description": "Ancienneté minimale dans les IEG (et non durée de services actifs) : 15 ans, progressivement portée à 17 ans selon l’année où le seuil de 15 ans est totalisé. Le calcul actuel depuis la date d’entrée est seulement une estimation continue et ne reconstitue pas les périodes admissibles ni les interruptions."
+    }
   },
   "handicap": {
     "description": "Départ anticipé entre 55 et 64 ans. À compter du 01/01/2025 : taux d'incapacité permanente >= 50 % (ou situation comparable) pendant toute la durée cotisée requise, ET durée d'assurance minimale COTISÉE tous régimes ; la condition de durée d'assurance tous régimes est supprimée. Aucune durée minimale de services IEG exigée. RQTH seule insuffisante (les RQTH antérieures au 01/01/2016 comptent néanmoins dans les durées).",
