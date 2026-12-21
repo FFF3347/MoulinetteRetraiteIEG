@@ -9,7 +9,7 @@ const mkEl=()=>({value:'',checked:false,dataset:{},classList:{add(){},remove(){}
 const els={};
 global.document={getElementById:id=>els[id]||(els[id]=mkEl()),createElement:()=>mkEl(),querySelector:()=>mkEl(),querySelectorAll:()=>[],addEventListener(){},body:mkEl(),documentElement:mkEl()};
 global.window={addEventListener(){}};
-eval(js+';globalThis.__T={DARG,HBAR,ext,typ,nr,C01S,reg,scen,minIEGDate};');
+eval(js+';globalThis.__T={DARG,HBAR,ext,typ,nr,C01S,reg,scen,minIEGDate,analyseEvolutionHandicap};');
 const T=globalThis.__T;
 
 let ok=0,fail=0;
@@ -97,3 +97,12 @@ t('Navigation mobile placée hors de main (accessible quand main est masqué)', 
 
 console.log(`\n${ok} OK, ${fail} échecs`);
 process.exit(fail?1:0);
+
+// 9. Analyse prospective d'une évolution de santé : ancienneté ≠ reconnaissance
+const ev1=T.analyseEvolutionHandicap({debut:'1990-01-01',rqth:'2025-01-10',t50:'2030-01-01',justificatifs:'none'});
+t('Évolution handicap : ancienneté médicale distincte de la reconnaissance', ev1.messages.some(x=>x.includes('ne crée pas automatiquement')));
+t('Évolution handicap : piste commission conditionnelle, sans garantie', ev1.messages.some(x=>x.includes('ne garantit aucune validation')));
+t('Évolution handicap : justificatifs anciens manquants signalés', ev1.messages.some(x=>x.includes('Peu de justificatifs anciens')));
+const ev2=T.analyseEvolutionHandicap({debut:'1990-01-01',rqth:'2025-01-10',t50:'',justificatifs:'partial'});
+t('RQTH post-2016 seule : alerte spécifique', ev2.messages.some(x=>x.includes('RQTH seule')));
+t('Sans date de reconnaissance 50 % : pas de projection handicap', ev2.messages.some(x=>x.includes('ne peut pas être projetée')));
