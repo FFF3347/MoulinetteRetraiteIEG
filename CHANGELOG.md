@@ -1,5 +1,12 @@
 # Historique
 
+## 3.5.0 (21 décembre 2026)
+- Simulateur « Et si notre situation évolue ? » enrichi : saisie facultative de l’ancienneté des difficultés de santé, de la date de RQTH et de la disponibilité des justificatifs médicaux anciens.
+- Analyse automatique distinguant ancienneté médicale, reconnaissance administrative ≥ 50 % et trimestres cotisés recevables ; alerte sur la RQTH seule après le 01/01/2016.
+- Piste de saisine de la commission nationale CNIEG présentée comme conditionnelle, sans présumer d’une validation rétroactive. Aucun diagnostic ni donnée médicale détaillée n’est demandé ou conservé.
+- Tests de non-régression dédiés aux situations d’évolution de handicap.
+
+
 ## 3.4.0 (21 décembre 2026)
 - Handicap : le simulateur exige désormais une saisie distincte des trimestres effectivement cotisés pendant les périodes de handicap reconnues. Le total de carrière tous régimes n'est plus utilisé comme substitut ; la projection future à 4 trimestres/an est explicitée.
 - Services actifs : calcul prudent. La durée minimale de services IEG est contrôlée à partir de la date d'entrée (hypothèse de continuité signalée) ; aucune date n'est produite lorsque la chronologie de totalisation des paliers reste indispensable et indisponible. Les paliers 3–12 ans des générations 1975+ ne sont pas extrapolés.
