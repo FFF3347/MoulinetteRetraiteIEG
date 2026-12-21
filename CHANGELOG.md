@@ -1,10 +1,12 @@
 # Historique
 
-## 3.5.8 (21 décembre 2026) — sécurisation des trimestres réputés cotisés
+## 3.5.8 (21 décembre 2026) — préversion en validation, sécurisation des trimestres réputés cotisés
 - Carrière longue : les bonifications de services actifs ne sont plus présélectionnées dans la durée cotisée ; la variante avec bonifications est explicitement signalée comme à confirmer et n’alimente plus la date de départ de référence.
 - Enfants : l’extraction d’une majoration/bonification enfants ne l’ajoute plus automatiquement au total carrière ; alerte anti-double comptage avec le total tous régimes T0 et saisie manuelle des seuls trimestres réputés cotisés non déjà inclus.
 - Référentiel : vérification des règles de services actifs, des périodes admissibles et des bonifications à partir des pages CNIEG et du statut IEG sur Légifrance. Signalement d’une contradiction entre deux pages CNIEG concernant le palier carrière longue 1972+ ; le récapitulatif détaillé du tableau 2 reste la référence utilisée.
 - Tests de non-régression sur l’absence d’ajout automatique des trimestres enfants et le statut non présélectionné des bonifications.
+- Préversion publiée sous `/preview/` ; la production reste en V3.5.7 tant que la PR #9 et sa CI ne sont pas validées.
+- La CI historique (75 tests moteur OK) concerne un commit antérieur. Le commit de tête `f3f00a0` n'a pas encore de nouvelle exécution Actions confirmée ; ne pas considérer la V3.5.8 comme validée avant un résultat vert sur le dernier commit.
 
 
 ## 3.5.7 (21 décembre 2026) — audit métier
