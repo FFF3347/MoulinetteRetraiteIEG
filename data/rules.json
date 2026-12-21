@@ -257,15 +257,21 @@
         "20": 738,
         "21": 756
       },
-      "1971_et_apres": {
+      "1971": {
         "16": 696,
         "18": 720,
         "20": 741,
         "21": 756
+      },
+      "1972_et_apres": {
+        "16": 696,
+        "18": 720,
+        "20": 744,
+        "21": 756
       }
     },
     "duree_cotisee_requise": "Voir duree_assurance_requise (172 à partir de la génération 1968).",
-    "correction": "Une version antérieure de l'outil retenait 62 ans (palier 20 ans) d'après un extrait de tableau ; le tableau CNIEG indique 61 ans et 9 mois pour la génération 1971 et suivantes.",
+    "correction": "Une version antérieure de l'outil retenait 62 ans (palier 20 ans) d'après un extrait de tableau ; le tableau CNIEG distingue la génération 1971 (61 ans et 9 mois) et les générations à compter de 1972 (62 ans).",
     "trimestres_enfants": {
       "description": "Jusqu'à 2 trimestres liés à la naissance, l'éducation ou l'adoption d'un enfant peuvent être pris en compte pour la durée cotisée (décret n° 2026-700, retraites prenant effet à compter du 2026-09-01).",
       "applicable_ieg": true,
@@ -561,7 +567,8 @@
       "max": 708
     },
     "trimestres_cotises_requis": {
-      "formule": "A - (61 + 10 x (age_ouverture - 55)) pour un départ entre 55 et 59 ans, où A = durée d'assurance requise pour le taux plein de la génération",
+      "formule": "A moins la déduction du tableau CNIEG correspondant à la génération et à l’âge ; la déduction augmente de 10 trimestres par année d’âge entre 55 et 59 ans. Il n’existe pas de formule unique identique pour toutes les générations.",
+      "deduction_a_55_par_generation": {"1961": 60, "1962": 60, "1963": 61, "1964": 61, "1965": 61, "1966": 62, "1967": 61, "1968": 62, "1969": 62, "1970": 61, "1971": 61, "1972": 61, "1973_et_apres": 60},
       "exemple_A_172_generation_1973_et_apres": {
         "55_ans": 111,
         "56_ans": 101,

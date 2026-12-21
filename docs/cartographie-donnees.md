@@ -1,8 +1,8 @@
 # Cartographie des données — Moulinette retraite IEG
 
-- **Version applicative analysée :** 3.5.6
+- **Version applicative analysée :** 3.5.7
 - **Branche :** `fix/3.5.6-cnieg-handicap-barreme`
-- **Commit de référence :** branche `fix/3.5.6-cnieg-handicap-barreme` (PR de validation en cours)
+- **Commit de référence :** branche `fix/3.5.7-carriere-longue-dates` (audit métier en cours)
 - **Date de reconstruction :** 21 décembre 2026
 - **Méthode :** ré-inventaire direct du HTML, des identifiants de champs, des fonctions JavaScript, des extracteurs PDF/OCR, des flux de calcul, des tests, du référentiel métier et du modèle JSON. La cartographie décrit le comportement réellement exécuté, pas le comportement souhaité.
 - **Périmètre :** données lues, saisies, transformées, calculées, affichées et exportées. Cette cartographie n'est pas une validation juridique des règles de retraite.

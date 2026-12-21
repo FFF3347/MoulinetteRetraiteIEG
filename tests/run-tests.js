@@ -9,7 +9,7 @@ const mkEl=()=>({value:'',checked:false,dataset:{},classList:{add(){},remove(){}
 const els={};
 global.document={getElementById:id=>els[id]||(els[id]=mkEl()),createElement:()=>mkEl(),querySelector:()=>mkEl(),querySelectorAll:()=>[],addEventListener(){},body:mkEl(),documentElement:mkEl()};
 global.window={addEventListener(){}};
-eval(js+';globalThis.__T={DARG,HBAR,ext,typ,nr,C01S,reg,scen,minIEGDate,analyseEvolutionHandicap,ecartVoie,conclusionScenario,handicapDetail,voieOptionsMarkup,needsOcrPage};');
+eval(js+';globalThis.__T={DARG,HBAR,ext,typ,nr,C01S,reg,scen,minIEGDate,analyseEvolutionHandicap,ecartVoie,conclusionScenario,handicapDetail,voieOptionsMarkup,needsOcrPage,AM,clAge,ISO};');
 const T=globalThis.__T;
 
 let ok=0,fail=0;
@@ -21,6 +21,14 @@ const hb=[55,56,57,58,59].map(a=>T.HBAR(a,1975));
 t('HBAR gen 1975+ : 112,102,92,82,72 selon le tableau CNIEG 2025+', hb.join(',')==='112,102,92,82,72', hb.join(','));
 t('HBAR gen 1961 : 108 trimestres à 55 ans', T.HBAR(55,1961)===108, T.HBAR(55,1961));
 t('HBAR gen 1962 : 108 trimestres à 55 ans', T.HBAR(55,1962)===108, T.HBAR(55,1962));
+t('HBAR gen 1972 : 111 trimestres à 55 ans', T.HBAR(55,1972)===111, T.HBAR(55,1972));
+t('HBAR gen 1973 : 112 trimestres à 55 ans', T.HBAR(55,1973)===112, T.HBAR(55,1973));
+t('Carrière longue gen 1971 : palier 20 ans à 61 ans et 9 mois', T.clAge(1971,{16:0,18:0,20:5,21:0},5)===741, T.clAge(1971,{16:0,18:0,20:5,21:0},5));
+t('Carrière longue gen 1972 : palier 20 ans à 62 ans', T.clAge(1972,{16:0,18:0,20:5,21:0},5)===744, T.clAge(1972,{16:0,18:0,20:5,21:0},5));
+t('Carrière longue gen 1980 : palier 20 ans reste à 62 ans', T.clAge(1980,{16:0,18:0,20:5,21:0},5)===744, T.clAge(1980,{16:0,18:0,20:5,21:0},5));
+t('Âge anniversaire : 31 août + 62 ans et 6 mois est borné au 28 février', T.ISO(T.AM(new Date(1970,7,31),750))==='2033-02-28', T.ISO(T.AM(new Date(1970,7,31),750)));
+t('Âge anniversaire : 31 août + 6 mois en année bissextile/non bissextile est borné au dernier jour', T.ISO(T.AM(new Date(1968,7,31),6))==='1969-02-28', T.ISO(T.AM(new Date(1968,7,31),6)));
+t('Âge anniversaire : 31 août + 18 mois en année bissextile atteint le 29 février', T.ISO(T.AM(new Date(1970,7,31),18))==='1972-02-29', T.ISO(T.AM(new Date(1970,7,31),18)));
 t('HBAR gen 1963 : 108 trimestres à 55 ans', T.HBAR(55,1963)===108, T.HBAR(55,1963));
 t('HBAR gen 1965 : 109 trimestres à 55 ans', T.HBAR(55,1965)===109, T.HBAR(55,1965));
 t('HBAR gen 1966 : déduction spécifique A-62 = 109', T.HBAR(55,1966)===109, T.HBAR(55,1966));
@@ -101,6 +109,7 @@ t('Services actifs : relèvement de l’ancienneté IEG à 15 ans et 4 mois en 2
 const handicapBase={...activeBase,hd:new Date(2020,0,1),hq:null,rq:50,hage:55,T:200};
 const noQualifying=T.scen(handicapBase);
 t('Handicap : aucun calcul si les trimestres cotisés en situation de handicap ne sont pas saisis', !noQualifying.hd, JSON.stringify(noQualifying.hd));
+t('Interface handicap : pas de formule générique erronée pour toutes les générations', !html.includes('A−(61+10×(âge−55))'));
 const finitePeriod=T.handicapDetail({b:new Date(1979,3,10),hd:new Date(2030,0,1),hdEnd:new Date(2040,0,1),hq:0,rq:71,hage:55,Y:2025});
 t('Handicap : période terminée avant les trimestres requis = blocage explicite', finitePeriod && !finitePeriod.finalDate && finitePeriod.blockedReason.includes('se termine avant'), JSON.stringify(finitePeriod));
 const openPeriod=T.handicapDetail({b:new Date(1979,3,10),hd:new Date(2030,0,1),hdEnd:null,hq:0,rq:71,hage:55,Y:2025});

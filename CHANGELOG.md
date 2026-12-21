@@ -1,5 +1,11 @@
 # Historique
 
+## 3.5.7 (21 décembre 2026) — audit métier
+- Carrière longue : correction du palier 20 ans pour les générations à compter de 1972 (62 ans, au lieu de 61 ans et 9 mois appliqués à tort depuis 1971).
+- Dates d’âge : calcul des anniversaires avec plafonnement au dernier jour du mois cible, évitant les débordements JavaScript pour les naissances les 29, 30 ou 31.
+- Tests de non-régression dédiés aux générations 1971, 1972+, et aux anniversaires de fin de mois.
+
+
 ## 3.5.6 (21 décembre 2026)
 - Handicap : correction du barème de trimestres cotisés exigés à partir du tableau CNIEG 2024/13 applicable aux retraites prenant effet depuis le 1er janvier 2025 ; prise en compte des écarts propres à chaque génération (1961 à 1972, puis 1973+).
 - Handicap : possibilité de calculer la date d’ouverture à l’âge minimal lorsque tous les trimestres admissibles sont déjà acquis, notamment grâce à des périodes couvertes par une RQTH avant le 1er janvier 2016, sans exiger une date de reconnaissance à 50 % actuelle.
