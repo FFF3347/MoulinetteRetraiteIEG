@@ -190,7 +190,7 @@ details{margin-top:10px}summary{cursor:pointer;font-size:12px;font-weight:700;co
 <script>
 const $=i=>document.getElementById(i),N=i=>parseFloat($(i).value)||0,D=s=>s?new Date(s+'T00:00:00'):null;
 const F=d=>d.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
-const AM=(d,m)=>new Date(d.getFullYear(),d.getMonth()+m,d.getDate());
+const AM=(d,m)=>{const y=d.getFullYear(),mo=d.getMonth()+m,day=d.getDate(),last=new Date(y,mo+1,0).getDate();return new Date(y,mo,Math.min(day,last))};
 const minIEGDate=e=>{if(!e)return null;const y=AM(e,180).getFullYear(),m=y<=2016?180:y<=2021?180+4*(y-2016):204;return AM(e,m)};
 const AG=m=>Math.floor(m/12)+' ans'+(m%12?' '+m%12+' mois':'');
 const ISO=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -344,7 +344,7 @@ function nr(){
   o.innerHTML=lg+s+cards+'<p class="note">NR actuel : '+last.y+' ('+keys.length+' contrat'+(keys.length>1?'s':'')+' enchaîné'+(keys.length>1?'s':'')+' : '+keys.map(k=>k+' '+(C01S[k].unit||'')).join(' ; ')+'). Projection linéaire indicative, la réalité ne l’est pas. Le NR n’est pas un salaire : le passage en euros demande la grille de salaires.</p>';
 }
 const CLP={1963:[[16,684],[20,720]],1964:[[16,688],[20,720]],1965:[[16,692],[18,720],[20,723]],1966:[[16,696],[18,720],[20,726]],1967:[[16,696],[18,720],[20,729],[21,756]],1968:[[16,696],[18,720],[20,732],[21,756]],1969:[[16,696],[18,720],[20,735],[21,756]],1970:[[16,696],[18,720],[20,738],[21,756]]};
-const clAge=(g,t,seuil)=>{const L=g>=1971?[[16,696],[18,720],[20,741],[21,756]]:CLP[g];if(!L)return null;const ok=L.filter(([a])=>t[a]>=seuil).map(x=>x[1]);return ok.length?Math.min(...ok):0};
+const clAge=(g,t,seuil)=>{const L=g>=1972?[[16,696],[18,720],[20,744],[21,756]]:g===1971?[[16,696],[18,720],[20,741],[21,756]]:CLP[g];if(!L)return null;const ok=L.filter(([a])=>t[a]>=seuil).map(x=>x[1]);return ok.length?Math.min(...ok):0};
 const DARG=g=>g>=1968?172:{1967:171,1966:171,1965:170,1964:170,1963:169}[g];
 const HBAR=(a,g)=>{const R={1961:[168,60],1962:[168,60],1963:[169,61],1964:[170,61],1965:[170,61],1966:[171,62],1967:[171,61],1968:[172,62],1969:[172,62],1970:[172,61],1971:[172,61],1972:[172,61]};const x=R[g]||(g>=1973?[172,60]:null);if(!x||!Number.isInteger(a)||a<55||a>59)return null;return Math.max(0,x[0]-(x[1]+10*(a-55)))}; // barème CNIEG 2024/13, tableau applicable aux retraites prenant effet depuis le 01/01/2025
 const SRC=[['Congés annuels','CA','hc','#047857'],['Congés d’ancienneté','ANC','hc','#78be20'],['Réduction horaire due (RTT)','RTT','hc','#0ea5e9'],['Repos compensateurs','RC','hc','#f59e0b'],['CET','CET','hh','#8b5cf6'],['Congés annuels générés pendant le CET (estimation e-VD, à valider)','CAG','','#14b8a6'],['Bonus pré-retraite (demande de mise en inactivité)','BON','','#ef4444'],['Autres jours (saisie libre)','AUT','','#64748b']];
