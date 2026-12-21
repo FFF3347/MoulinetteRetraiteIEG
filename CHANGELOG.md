@@ -1,4 +1,4 @@
-# Historique
+# Historique\n\n## 3.5.1 (21 décembre 2026)\n- Tableau de scénarios clarifié : colonnes renommées, distinction entre nouvelle voie et gain réel sur la meilleure date, conclusion synthétique sous le tableau.\n- Marge carrière longue affichée dès qu’elle est calculable dans l’une des deux situations ; libellé précisant qu’il s’agit de la marge sur la durée cotisée.\n- Tests de non-régression dédiés aux nouvelles voies plus précoces/tardives, à la meilleure date et à l’affichage de la marge.\n\n# Historique
 
 ## 3.5.0 (21 décembre 2026)
 - Simulateur « Et si notre situation évolue ? » enrichi : saisie facultative de l’ancienneté des difficultés de santé, de la date de RQTH et de la disponibilité des justificatifs médicaux anciens.
