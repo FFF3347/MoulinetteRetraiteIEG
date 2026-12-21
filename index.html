@@ -234,7 +234,7 @@ function fer(y){const E=easter(y),ad=n=>new Date(E.getFullYear(),E.getMonth(),E.
   return d=>s.has(K(d))}
 const wd=d=>d.getDay()%6!==0&&!fer(d.getFullYear())(d);
 const PIV=[0,2,4,6,8,10,12,13,14,15,16,17,18],bj=m=>m>=12?18:m<1?0:PIV[m];
-const META={version:'3.5.0',regles:'décembre 2026 (CNIEG services actifs et circ. 2024/13, analyse prospective handicap, vérification 21/12/2026)'};
+const META={version:'3.5.1',regles:'décembre 2026 (CNIEG services actifs et circ. 2024/13, analyse prospective handicap, vérification 21/12/2026)'};
 const DOCS={};
 const MOIS={janvier:0,'février':1,fevrier:1,mars:2,avril:3,mai:4,juin:5,juillet:6,'août':7,aout:7,septembre:8,octobre:9,novembre:10,'décembre':11,decembre:11};
 const pd=s=>{const m=String(s||'').match(/(\d{2})[\/.\-](\d{2})[\/.\-](\d{4})/);return m?new Date(+m[3],+m[2]-1,+m[1]):null};
@@ -351,6 +351,28 @@ function analyseEvolutionHandicap(h){
   }
   return {status:t50?'reconnaissance ≥ 50 % renseignée':'reconnaissance ≥ 50 % non renseignée',messages};
 }
+function ecartVoie(x,y,referenceBest){
+  if(x&&y){const m=mois(x,y);if(m>0)return m+' mois plus tôt';if(m<0)return (-m)+' mois plus tard';return x.getTime()===y.getTime()?'Date inchangée':'Dates très proches (moins d’un mois)'}
+  if(y&&!x&&referenceBest){
+    if(y<referenceBest)return 'Nouvelle voie, plus précoce que la référence';
+    if(y>referenceBest)return 'Nouvelle voie, mais plus tardive que la référence';
+    return 'Nouvelle voie à la date de référence';
+  }
+  if(y&&!x)return 'Nouvelle voie (comparaison impossible)';
+  if(x&&!y)return 'Voie non retenue dans le scénario';
+  return 'Non disponible';
+}
+function conclusionScenario(referenceBest,scenarioBest){
+  if(referenceBest&&scenarioBest){
+    if(referenceBest.getTime()===scenarioBest.getTime())return 'Le scénario ne modifie pas la meilleure date de départ : elle reste fixée au '+F(scenarioBest)+'.';
+    const m=Math.abs(mois(referenceBest,scenarioBest));
+    if(scenarioBest<referenceBest)return 'Le scénario avance la meilleure date de départ d’environ '+m+' mois : elle passe du '+F(referenceBest)+' au '+F(scenarioBest)+'.';
+    return 'Le scénario retarde la meilleure date de départ d’environ '+m+' mois : elle passe du '+F(referenceBest)+' au '+F(scenarioBest)+'.';
+  }
+  if(!referenceBest&&scenarioBest)return 'Le scénario fait apparaître une première date de départ estimée au '+F(scenarioBest)+'.';
+  if(referenceBest&&!scenarioBest)return 'Aucune meilleure date de départ n’est déterminée dans le scénario testé ; vérifiez les données et les conditions des voies.';
+  return 'Aucune date de départ comparable n’est déterminée avec les données saisies.';
+}
 function sim(){
   const o=$('simres');if(!o)return;const b=D($('nais').value);
   if(!b){o.innerHTML='<p class="note">Renseignez la date de naissance.</p>';return}
@@ -360,10 +382,17 @@ function sim(){
   const ev=$('hevolution'),analysis=analyseEvolutionHandicap({debut:$('hstart').value,rqth:$('hrqth').value,t50:$('shd').value,justificatifs:$('hevidence').value});
   if(ev)ev.innerHTML='<b>'+analysis.status+'</b><ul style="margin:6px 0 0;padding-left:20px">'+analysis.messages.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
   const best=r=>{const v=['cl','sa','hd'].map(k=>r[k]).filter(Boolean);return v.length?new Date(Math.min(...v)):null};
-  const val=(r,k)=>k==='best'?best(r):r[k];
-  const ec=(x,y)=>{if(x&&y){const m=mois(x,y);return m>0?'<span class="ok">'+m+' mois plus tôt</span>':m<0?'<span class="wa">'+(-m)+' mois plus tard</span>':'identique'}return y?'<span class="ok">nouvelle voie</span>':'–'};
-  const rows=[['Carrière longue','cl'],['Services actifs','sa'],['Handicap','hd'],['Meilleure date','best']];
-  o.innerHTML='<table><tr><th>Voie</th><th>Situation actuelle</th><th>Scénario</th><th>Écart</th></tr>'+rows.map(([n,k])=>{const x=val(A,k),y=val(B,k);return'<tr><td>'+n+'</td><td>'+(x?F(x):'–')+'</td><td>'+(y?'<b>'+F(y)+'</b>':'–')+'</td><td>'+ec(x,y)+'</td></tr>'}).join('')+(A.mg!=null?'<tr><td>Marge carrière longue (trim.)</td><td>'+C2(A.mg)+'</td><td>'+(B.mg!=null?C2(B.mg):'–')+'</td><td>'+(B.mg!=null?(B.mg>=A.mg?'+':'')+C2(B.mg-A.mg):'–')+'</td></tr>':'')+'</table>'+(sc.hd&&sc.rq>0&&sc.hq===null?'<p class="note">Handicap non estimé : renseignez les trimestres effectivement cotisés pendant les périodes reconnues de handicap. Le total de carrière tous régimes n’est pas utilisé pour cette condition.</p>':'');
+  const val=(r,k)=>k==='best'?best(r):r[k],bestA=best(A),bestB=best(B);
+  const rows=[['Carrière longue','cl'],['Services actifs','sa'],['Handicap','hd'],['Meilleure date de départ','best']];
+  let table='<table><tr><th>Voie / indicateur</th><th>Situation de référence</th><th>Scénario testé</th><th>Effet du scénario</th></tr>';
+  table+=rows.map(([n,k])=>{const x=val(A,k),y=val(B,k);return'<tr><td>'+n+'</td><td>'+(x?F(x):'Non déterminée')+'</td><td>'+(y?'<b>'+F(y)+'</b>':'Non déterminée')+'</td><td>'+ecartVoie(x,y,bestA)+'</td></tr>'}).join('');
+  if(A.mg!=null||B.mg!=null){
+    const av=A.mg!=null,bv=B.mg!=null;
+    const effect=av&&bv?(Math.abs(B.mg-A.mg)<0.005?'Marge inchangée':(B.mg>A.mg?'+':'')+C2(B.mg-A.mg)+' trimestre(s)'):!av?'Marge nouvellement calculable':'Marge non calculée dans le scénario';
+    table+='<tr><td>Marge sur la durée cotisée carrière longue (trimestres)</td><td>'+(av?C2(A.mg):'Non calculée')+'</td><td>'+(bv?C2(B.mg):'Non calculée')+'</td><td>'+effect+'</td></tr>';
+  }
+  table+='</table>';
+  o.innerHTML=table+'<p class="note"><b>Conclusion :</b> '+conclusionScenario(bestA,bestB)+'</p>'+(sc.hd&&sc.rq>0&&sc.hq===null?'<p class="note">Handicap non estimé : renseignez les trimestres effectivement cotisés pendant les périodes reconnues de handicap. Le total de carrière tous régimes n’est pas utilisé pour cette condition.</p>':'');
 }
 function fin(){
   sim();nr();chk();
