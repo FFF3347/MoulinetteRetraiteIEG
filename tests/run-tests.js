@@ -9,7 +9,7 @@ const mkEl=()=>({value:'',checked:false,dataset:{},classList:{add(){},remove(){}
 const els={};
 global.document={getElementById:id=>els[id]||(els[id]=mkEl()),createElement:()=>mkEl(),querySelector:()=>mkEl(),querySelectorAll:()=>[],addEventListener(){},body:mkEl(),documentElement:mkEl()};
 global.window={addEventListener(){}};
-eval(js+';globalThis.__T={DARG,HBAR,ext,typ,nr,C01S,reg,scen,minIEGDate,analyseEvolutionHandicap,ecartVoie,conclusionScenario,handicapDetail};');
+eval(js+';globalThis.__T={DARG,HBAR,ext,typ,nr,C01S,reg,scen,minIEGDate,analyseEvolutionHandicap,ecartVoie,conclusionScenario,handicapDetail,voieOptionsMarkup};');
 const T=globalThis.__T;
 
 let ok=0,fail=0;
@@ -92,7 +92,20 @@ t('Handicap : aucun calcul si les trimestres cotisés en situation de handicap n
 const handicapWithQuarters=T.scen({...handicapBase,hq:0});
 t('Handicap : projection basée sur les seuls trimestres handicap saisis, pas sur T0', handicapWithQuarters.hd && handicapWithQuarters.hd.getFullYear()>=2038, handicapWithQuarters.hd&&handicapWithQuarters.hd.toISOString());
 
-// 12. Navigation mobile persistante
+// 12. Voies du scénario accessibles dans la liste « Voie retenue »
+const voieMarkup=T.voieOptionsMarkup(
+  [{date:new Date(2040,0,1),label:'Âge légal'}],
+  [{date:new Date(2046,4,1),label:'Scénario — handicap reconnu à 50 % ou plus'},
+   {date:new Date(2044,8,1),label:'Scénario — poste avec 100 % de services actifs'}]
+);
+t('Voie retenue : ajoute la date étudiée du scénario handicap', voieMarkup.includes('Scénario — handicap reconnu à 50 % ou plus') && voieMarkup.includes('2046-05-01'));
+t('Voie retenue : ajoute la date étudiée du poste avec services actifs', voieMarkup.includes('Scénario — poste avec 100 % de services actifs') && voieMarkup.includes('2044-09-01'));
+t('Voie retenue : fusionne les voies qui aboutissent à la même date', T.voieOptionsMarkup([],[
+  {date:new Date(2046,4,1),label:'Handicap'},
+  {date:new Date(2046,4,1),label:'Services actifs'}
+]).match(/<option value="2046-05-01"/g)?.length===1);
+
+// 13. Navigation mobile persistante
 t('Navigation mobile placée hors de main (accessible quand main est masqué)', html.indexOf('class="mnav"')>=0 && html.indexOf('class="mnav"')<html.indexOf('<main>'));
 
 // 9. Analyse prospective d'une évolution de santé : ancienneté ≠ reconnaissance
