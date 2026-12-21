@@ -136,6 +136,8 @@ t('Évolution handicap : justificatifs anciens manquants signalés', ev1.message
 const ev2=T.analyseEvolutionHandicap({debut:'1990-01-01',rqth:'2025-01-10',t50:'',justificatifs:'partial'});
 t('RQTH post-2016 seule : alerte spécifique', ev2.messages.some(x=>x.includes('RQTH seule')));
 t('Sans date de reconnaissance 50 % : pas de projection handicap', ev2.messages.some(x=>x.includes('ne peut pas être projetée')));
+const ev3=T.analyseEvolutionHandicap({debut:'',rqth:'2010-01-01',t50:'',hq:112,rq:112,justificatifs:'unknown'});
+t('RQTH pré-2016 : si tous les trimestres admissibles sont acquis, l’analyse ne bloque pas la projection sur absence de 50 % actuel', ev3.messages.some(x=>x.includes('trimestres requis sont déclarés déjà acquis')));
 
 /* 13. Lisibilité du tableau comparatif des scénarios */
 const d=(y,m=0,day=1)=>new Date(y,m,day);
