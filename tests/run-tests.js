@@ -68,6 +68,7 @@ t('aucun cutoff année en dur sur coordonnées .x', cutoffs.length===0, cutoffs.
 
 
 // 9. Robustesse de la régression NR
+delete T.C01S['AA'];
 const one=T.reg([{x:2020,y:5}]);
 t('Régression NR : un seul point ne produit pas NaN', one.k===0 && one.b===5, JSON.stringify(one));
 const same=T.reg([{x:2020,y:5},{x:2020,y:7}]);
