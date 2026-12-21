@@ -9,7 +9,7 @@ const mkEl=()=>({value:'',checked:false,dataset:{},classList:{add(){},remove(){}
 const els={};
 global.document={getElementById:id=>els[id]||(els[id]=mkEl()),createElement:()=>mkEl(),querySelector:()=>mkEl(),querySelectorAll:()=>[],addEventListener(){},body:mkEl(),documentElement:mkEl()};
 global.window={addEventListener(){}};
-eval(js+';globalThis.__T={DARG,HBAR,ext,typ,nr,C01S,reg,scen,minIEGDate,analyseEvolutionHandicap,ecartVoie,conclusionScenario,handicapDetail,voieOptionsMarkup,needsOcrPage};');
+eval(js+';globalThis.__T={DARG,HBAR,ext,typ,nr,C01S,reg,scen,minIEGDate,analyseEvolutionHandicap,ecartVoie,conclusionScenario,handicapDetail,voieOptionsMarkup,needsOcrPage,AM,clAge,ISO};');
 const T=globalThis.__T;
 
 let ok=0,fail=0;
@@ -21,6 +21,11 @@ const hb=[55,56,57,58,59].map(a=>T.HBAR(a,1975));
 t('HBAR gen 1975+ : 112,102,92,82,72 selon le tableau CNIEG 2025+', hb.join(',')==='112,102,92,82,72', hb.join(','));
 t('HBAR gen 1961 : 108 trimestres à 55 ans', T.HBAR(55,1961)===108, T.HBAR(55,1961));
 t('HBAR gen 1962 : 108 trimestres à 55 ans', T.HBAR(55,1962)===108, T.HBAR(55,1962));
+t('Carrière longue gen 1971 : palier 20 ans à 61 ans et 9 mois', T.clAge(1971,{16:0,18:0,20:5,21:0},5)===741, T.clAge(1971,{16:0,18:0,20:5,21:0},5));
+t('Carrière longue gen 1972 : palier 20 ans à 62 ans', T.clAge(1972,{16:0,18:0,20:5,21:0},5)===744, T.clAge(1972,{16:0,18:0,20:5,21:0},5));
+t('Carrière longue gen 1980 : palier 20 ans reste à 62 ans', T.clAge(1980,{16:0,18:0,20:5,21:0},5)===744, T.clAge(1980,{16:0,18:0,20:5,21:0},5));
+t('Âge anniversaire : 31 août + 62 ans et 6 mois est borné au 28 février', T.ISO(T.AM(new Date(1970,7,31),750))==='2033-02-28', T.ISO(T.AM(new Date(1970,7,31),750)));
+t('Âge anniversaire : 31 août + 6 mois en année bissextile/non bissextile est borné au dernier jour', T.ISO(T.AM(new Date(1968,7,31),6))==='1969-02-28', T.ISO(T.AM(new Date(1968,7,31),6)));
 t('HBAR gen 1963 : 108 trimestres à 55 ans', T.HBAR(55,1963)===108, T.HBAR(55,1963));
 t('HBAR gen 1965 : 109 trimestres à 55 ans', T.HBAR(55,1965)===109, T.HBAR(55,1965));
 t('HBAR gen 1966 : déduction spécifique A-62 = 109', T.HBAR(55,1966)===109, T.HBAR(55,1966));
