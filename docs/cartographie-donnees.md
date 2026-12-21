@@ -1,8 +1,9 @@
 # Cartographie des données — Moulinette retraite IEG
 
-- **Version applicative analysée :** 3.5.8
-- **Branche :** `audit/3.5.8-carriere-longue-services-actifs`
-- **Commit de référence :** branche `audit/3.5.8-carriere-longue-services-actifs` (audit métier en cours)
+- **Version applicative analysée :** 3.5.9 (production)
+- **Branche de référence :** `main`
+- **Commit de référence :** `0a4bcd097cfe4b244818ed0bc70dff861a209f85` (fusion de la PR #9)
+- **État :** cartographie relue après intégration des correctifs V3.5.8 et V3.5.9
 - **Date de reconstruction :** 21 décembre 2026
 - **Méthode :** ré-inventaire direct du HTML, des identifiants de champs, des fonctions JavaScript, des extracteurs PDF/OCR, des flux de calcul, des tests, du référentiel métier et du modèle JSON. La cartographie décrit le comportement réellement exécuté, pas le comportement souhaité.
 - **Périmètre :** données lues, saisies, transformées, calculées, affichées et exportées. Cette cartographie n'est pas une validation juridique des règles de retraite.
