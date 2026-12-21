@@ -1,5 +1,11 @@
 # Historique
 
+## 3.5.5 (21 décembre 2026)
+- Handicap : ajout d'une date de fin facultative de reconnaissance ≥ 50 %. Si la période prend fin avant l'atteinte projetée de la durée cotisée, aucune date de départ handicap n'est calculée ; l'interface explique le blocage. Sans date de fin, la poursuite de la reconnaissance pendant la projection est explicitement présentée comme une hypothèse.
+- Barème handicap : suppression du fallback silencieux à 172 trimestres pour les générations non couvertes par le barème intégré. Le seuil reste vide et un avertissement demande une vérification CNIEG.
+- Import PDF : détection du besoin d'OCR page par page. Les pages scannées d'un PDF mixte sont reconnues sans retraiter inutilement les pages déjà textuelles ; le nombre de pages OCR est indiqué.
+- Tests de non-régression ajoutés sur les périodes handicap bornées, les générations hors barème et la détection OCR page par page.
+
 ## 3.5.4 (21 décembre 2026)
 - Correction de la liste « Voie retenue » : les dates calculées dans le simulateur pour un futur poste avec services actifs (50 %/100 %) et pour la voie handicap (reconnaissance ≥ 50 %) sont proposées comme choix de départ.
 - Les options de scénario sont actualisées à chaque recalcul, conservées tant que les hypothèses restent valides et regroupées si plusieurs voies aboutissent à la même date.
