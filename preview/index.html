@@ -73,8 +73,8 @@ details{margin-top:10px}summary{cursor:pointer;font-size:12px;font-weight:700;co
 
 <section id="s1"><h2>Importer vos documents</h2>
 <div id="dz" class="dz" tabindex="0" role="button" aria-label="Importer des fichiers PDF"><b>Glissez vos PDF ici ou cliquez</b><small>C01 (une par contrat), relevé de carrière retraite, extrait GTA CRI, relevé CET, notification MDPH. Type détecté automatiquement ; scans lus par OCR (plus lent).</small></div>
-<input type="file" id="fi" accept="application/pdf" multiple hidden aria-label="Importer des documents PDF (C01, relevé de carrière, CRI, CET, MDPH)"><ul id="ckl"></ul><ul id="fl"></ul><p style="margin:8px 0 0"><a href="#hero" class="goRes big" style="font-size:14px">Voir les résultats ↓</a></p>
-<p class="note"><span class="q" tabindex="0" title="Fichiers lus localement, jamais envoyés. Les bibliothèques de lecture PDF et d’OCR sont chargées depuis internet (cdnjs) : connexion requise.">?</span> Fichiers lus localement, jamais envoyés. Vérifiez les champs remplis (bordure verte).</p></section>
+<input type="file" id="fi" accept="application/pdf" multiple hidden aria-label="Importer des documents PDF (C01, relevé de carrière, CRI, CET, MDPH)"><ul id="ckl"></ul><ul id="fl"></ul><details id="provDetails" hidden><summary>Provenance des champs importés</summary><div id="provList" class="note" style="white-space:pre-line"></div><p class="note">La provenance reste dans cette session du navigateur. Les valeurs extraites doivent être vérifiées ; une modification manuelle est signalée sans effacer la source initiale.</p></details><p style="margin:8px 0 0"><a href="#hero" class="goRes big" style="font-size:14px">Voir les résultats ↓</a></p>
+<p class="note"><span class="q" tabindex="0" title="Fichiers lus localement, jamais envoyés. Les bibliothèques de lecture PDF et d’OCR sont chargées depuis internet (cdnjs) : connexion requise.">?</span> Fichiers lus localement, jamais envoyés. Vérifiez les champs remplis (bordure verte). Le panneau « Provenance » indique les fichiers sources et la méthode d’extraction.</p></section>
 
 <div id="s2">
 <section><h2>Profil</h2>
@@ -283,6 +283,8 @@ function recordProv(id,source){
   if(!p.sources.some(x=>x.file===source.file&&x.document===source.document&&x.method===source.method))p.sources.push({...source});
 }
 function markProvEdited(id){if(PROV[id])PROV[id].edited=true}
+const PROV_LABELS={nais:'Date de naissance',entree:'Date d’entrée IEG',T0:'Trimestres enregistrés tous régimes',bon:'Bonifications services actifs',sa:'Années de services actifs',rq:'RQTH',tx:'Taux d’incapacité',hc:'Congés/heures extraits',hh:'Heures extraites',CA:'Congés annuels',ANC:'Congés ancienneté',RTT:'RTT',RC:'Repos compensateurs',CET:'Compte épargne temps',enf:'Trimestres enfants'};
+function renderProv(){const box=$('provDetails'),list=$('provList');if(!box||!list)return;const ids=Object.keys(PROV).filter(id=>PROV[id].sources.length);box.hidden=!ids.length;list.textContent=ids.map(id=>(PROV_LABELS[id]||id)+' : '+provTitle(id).replace(/\\n/g,' · ')).join('\\n')}
 function provTitle(id){
   const p=PROV[id];if(!p||!p.sources.length)return '';
   const src=p.sources.map(x=>'Source : '+x.file+' — '+x.document+' — '+x.method+(x.ocrPages?' ('+x.ocrPages+' page(s))':'')).join('\n');
@@ -570,6 +572,7 @@ function appl(o){
   if(o.tx){$('tx').value=o.tx;$('tx').classList.add('auto');annotate('tx')}
   Object.assign(DOCS,o.meta||{});
   (o.c01||[]).forEach(c=>{if(c.steps.length)C01S[c.sfx]=c});
+  renderProv();
   calc();
 }
 async function imp(fs){
@@ -598,7 +601,7 @@ dz.addEventListener('drop',e=>imp([...e.dataTransfer.files]));
 dz.addEventListener('click',()=>fi.click());
 dz.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click()}});
 fi.addEventListener('change',()=>{imp([...fi.files]);fi.value=''});
-document.addEventListener('input',e=>{const t=e.target;if(t.classList){t.classList.remove('auto');markProvEdited(t.id);const tip=provTitle(t.id);if(tip){t.title=tip;t.setAttribute('aria-description',tip)}}});
+document.addEventListener('input',e=>{const t=e.target;if(t.classList){t.classList.remove('auto');markProvEdited(t.id);const tip=provTitle(t.id);if(tip){t.title=tip;t.setAttribute('aria-description',tip)}renderProv()}});
 $('ver').textContent='Version '+META.version+' · règles vérifiées en '+META.regles;$('vfoot').textContent='Version '+META.version+' :';
 document.querySelectorAll('.mnav button').forEach(b=>b.addEventListener('click',()=>{document.body.dataset.step=b.dataset.s;document.querySelectorAll('.mnav button').forEach(x=>x.classList.toggle('on',x===b))}));
 const app=document.querySelector('.app'),sideToggle=$('sideToggle'),resizer=$('sidebarResizer');
