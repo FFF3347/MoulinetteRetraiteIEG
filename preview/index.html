@@ -284,7 +284,7 @@ function recordProv(id,source){
 }
 function markProvEdited(id){if(PROV[id])PROV[id].edited=true}
 const PROV_LABELS={nais:'Date de naissance',entree:'Date d’entrée IEG',T0:'Trimestres enregistrés tous régimes',bon:'Bonifications services actifs',sa:'Années de services actifs',rq:'RQTH',tx:'Taux d’incapacité',hc:'Congés/heures extraits',hh:'Heures extraites',CA:'Congés annuels',ANC:'Congés ancienneté',RTT:'RTT',RC:'Repos compensateurs',CET:'Compte épargne temps',enf:'Trimestres enfants'};
-function renderProv(){const box=$('provDetails'),list=$('provList');if(!box||!list)return;const ids=Object.keys(PROV).filter(id=>PROV[id].sources.length);box.hidden=!ids.length;list.textContent=ids.map(id=>(PROV_LABELS[id]||id)+' : '+provTitle(id).replace(/\\n/g,' · ')).join('\\n')}
+function renderProv(){const box=$('provDetails'),list=$('provList');if(!box||!list)return;const ids=Object.keys(PROV).filter(id=>PROV[id].sources.length);box.hidden=!ids.length;list.textContent=ids.map(id=>(PROV_LABELS[id]||id)+' : '+provTitle(id).replace(/\n/g,' · ')).join('\n')}
 function provTitle(id){
   const p=PROV[id];if(!p||!p.sources.length)return '';
   const src=p.sources.map(x=>'Source : '+x.file+' — '+x.document+' — '+x.method+(x.ocrPages?' ('+x.ocrPages+' page(s))':'')).join('\n');
