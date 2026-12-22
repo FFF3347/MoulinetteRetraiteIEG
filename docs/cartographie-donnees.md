@@ -212,7 +212,7 @@ Ce fichier est un modèle conceptuel normalisé avec des exemples fictifs : pers
 - Les documents PDF sont lus localement. Les scripts PDF.js/Tesseract sont téléchargés depuis cdnjs à la demande ; Tesseract ne traite que les pages dont le texte extrait compte moins de 40 caractères alphanumériques. Aucune transmission des PDF vers un service d'extraction n'est prévue.
 - Aucun stockage applicatif persistant n'est implémenté. Le dépôt ne doit pas recevoir de documents personnels.
 
-## 8. Lacunes et priorités de fiabilisation
+## 8. Traçabilité des valeurs importées — préversion V3.6.0\n\nLa préversion V3.6.0 introduit une première couche de provenance en mémoire pour les champs alimentés par les PDF : fichier d'origine, type de document, méthode (texte PDF ou OCR) et nombre de pages OCR lorsque connu. La provenance est consultable au survol du champ (et exposée à l'accessibilité via `aria-description`). Si l'utilisateur modifie ensuite la valeur, l'interface conserve la source initiale et indique que la valeur a été modifiée manuellement. Plusieurs sources peuvent être associées au même champ. Ces métadonnées restent dans la session du navigateur : elles ne sont ni exportées, ni persistées, ni transmises.\n\nCette première étape améliore la traçabilité, mais ne qualifie pas encore juridiquement les trimestres par nature, régime, période et catégorie. Elle ne modifie aucun calcul de retraite.\n\n## 9. Lacunes et priorités de fiabilisation
 
 1. **Priorité critique — nature des trimestres :** structurer les trimestres cotisés, assimilés et réputés cotisés par régime, période et catégorie ; conserver la source de chaque donnée.
 2. **Handicap :** construire une aide de rapprochement entre périodes reconnues et périodes cotisées pour fiabiliser `shq`, sans automatiser une reconnaissance administrative.
@@ -225,7 +225,7 @@ Ce fichier est un modèle conceptuel normalisé avec des exemples fictifs : pers
 9. **Génération documentaire :** produire automatiquement l'inventaire des identifiants HTML, variables consommées par les fonctions et dépendances, puis comparer ce résultat au présent document.
 10. **Tests :** ajouter des fixtures anonymisées pour chaque type de document, plusieurs formats natifs/OCR et les cas limites de mise en page.
 
-## 9. Fichiers examinés
+## 10. Fichiers examinés
 
 - `index.html` — interface, import PDF/OCR, extracteurs, moteur, contrôles et export.
 - `data/rules.json` — référentiel métier documentaire.
@@ -235,7 +235,7 @@ Ce fichier est un modèle conceptuel normalisé avec des exemples fictifs : pers
 - `docs/architecture.svg` — schéma général d'architecture.
 - `docs/audit-2026-12-17.md`, `docs/audit-2026-12-21.md` — audits antérieurs, utilisés comme contexte historique et non comme substitut à l'analyse du code courant.
 
-## 10. Conclusion
+## 11. Conclusion
 
 La V3.5.4 extrait automatiquement plusieurs données utiles et produit des projections transverses, mais le moteur demeure une application à champs de formulaire et extracteurs ciblés. Il ne dispose pas encore d'une carrière normalisée, exhaustive et sourcée par période.
 
