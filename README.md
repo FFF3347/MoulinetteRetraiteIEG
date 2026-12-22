@@ -33,7 +33,8 @@ Tout est calculé dans votre navigateur : rien n'est envoyé ni enregistré.
 - Calcule les voies âge légal et carrière longue ; les bonifications de services actifs ne sont pas comptées par défaut dans la durée cotisée carrière longue (variante séparée à confirmer auprès de la CNIEG). Encadre les services actifs lorsque les dates de totalisation et l’ancienneté minimale IEG estimée sont disponibles. Le scénario handicap exige les trimestres cotisés pendant les périodes reconnues (le total tous régimes n'est pas réutilisé). La date la plus précoce reste indicative et doit être confirmée par la CNIEG.
 - Trace la courbe du NR (toutes les C01 enchaînées) avec une projection linéaire à 60, 62 et 64 ans.
 - Calcule la date d'envoi de la demande de mise en inactivité et le bonus pré-retraite, détaille les jours avant le départ (CET, congés, RTT, repos compensateurs), et fournit les valeurs à reporter dans e-VD.
-- Compare les scénarios avec des colonnes explicites, distingue une voie nouvellement accessible d’un gain réel sur la meilleure date et explique l’évolution de la marge carrière longue. Les dates calculées des scénarios poste avec services actifs et handicap sont aussi ajoutées à la liste « Voie retenue ».\n- Propose un **simulateur de scénarios** (poste en service actif à 100 %/50 %, handicap, trimestres enfants), des contrôles de cohérence entre documents et un dossier A4 exportable (sans nom ni numéro de sécurité sociale).
+- Compare les scénarios avec des colonnes explicites, distingue une voie nouvellement accessible d’un gain réel sur la meilleure date et explique l’évolution de la marge carrière longue. Les dates calculées des scénarios poste avec services actifs et handicap sont aussi ajoutées à la liste « Voie retenue ».
+- Propose un **simulateur de scénarios** (poste en service actif à 100 %/50 %, handicap, trimestres enfants), des contrôles de cohérence entre documents et un dossier A4 exportable (sans nom ni numéro de sécurité sociale).
 
 ## 📄 Documents attendus (PDF)
 | Document | Où le trouver |
@@ -52,8 +53,8 @@ Tout est calculé dans votre navigateur : rien n'est envoyé ni enregistré.
 - `assets/banner.svg` : bannière du README.
 - `docs/architecture.svg` : schéma de fonctionnement.
 - `docs/sources/` : copies locales des circulaires CNIEG citées (liens « copie locale » dans l'outil et le README).
-- `docs/audit-2026-12-17.md` : audit initial ; `docs/audit-2026-12-21.md` : audit de fiabilisation V3.4.0 ; `docs/audit-2026-12-21-v3.5.6.md` : audit métier V3.5.6 ; `docs/audit-2026-12-21-v3.5.8.md` : audit carrière longue, services actifs et état de validation V3.5.8. `docs/cartographie-donnees.md` : cartographie reconstruite depuis le code de la V3.5.7 (documents, champs, extractions, calculs, limites et priorités).
-- `CHANGELOG.md` : historique des versions (1.0 → 3.5.8).
+- `docs/audit-2026-12-17.md` : audit initial ; `docs/audit-2026-12-21.md` : audit de fiabilisation V3.4.0 ; `docs/audit-2026-12-21-v3.5.6.md` : audit métier V3.5.6 ; `docs/audit-2026-12-21-v3.5.8.md` et `docs/audit-2026-12-21-v3.5.9.md` : audits métier successifs, dont l'état de production V3.5.9. `docs/cartographie-donnees.md` : cartographie reconstruite depuis le code de production V3.5.9 (documents, champs, extractions, calculs, limites et priorités).
+- `CHANGELOG.md` : historique des versions (1.0 → 3.5.9).
 - `tests/` : tests de non-régression du moteur (`node tests/run-tests.js`) + validation statique (`python3 tests/validate.py`), exécutés en CI (`.github/workflows/ci.yml`).
 - `.github/` : workflow CI + template de bug. `CONTRIBUTING.md` : procédure de contribution (tests obligatoires, confidentialité, bump de version).
 
