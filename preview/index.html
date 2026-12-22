@@ -273,8 +273,21 @@ function fer(y){const E=easter(y),ad=n=>new Date(E.getFullYear(),E.getMonth(),E.
   return d=>s.has(K(d))}
 const wd=d=>d.getDay()%6!==0&&!fer(d.getFullYear())(d);
 const PIV=[0,2,4,6,8,10,12,13,14,15,16,17,18],bj=m=>m>=12?18:m<1?0:PIV[m];
-const META={version:'3.5.8',regles:'décembre 2026 (CNIEG services actifs et circ. 2024/13, analyse prospective handicap, vérification 21/12/2026)'};
+const META={version:'3.6.0-pre1',regles:'décembre 2026 (CNIEG services actifs et circ. 2024/13, analyse prospective handicap, vérification 21/12/2026)'};
 const DOCS={};
+const PROV={};
+const PROV_FIELDS={b:['nais'],e:['entree'],T:['T0'],bon:['bon'],sa:['sa'],rq:['rq'],tx:['tx'],hc:['hc'],hh:['hh'],CA:['CA'],ANC:['ANC'],RTT:['RTT'],RC:['RC'],CET:['CET'],enf:['enf']};
+function recordProv(id,source){
+  if(!id||!source)return;
+  const p=PROV[id]||(PROV[id]={sources:[],edited:false});
+  if(!p.sources.some(x=>x.file===source.file&&x.document===source.document&&x.method===source.method))p.sources.push({...source});
+}
+function markProvEdited(id){if(PROV[id])PROV[id].edited=true}
+function provTitle(id){
+  const p=PROV[id];if(!p||!p.sources.length)return '';
+  const src=p.sources.map(x=>'Source : '+x.file+' — '+x.document+' — '+x.method+(x.ocrPages?' ('+x.ocrPages+' page(s))':'')).join('\n');
+  return src+(p.edited?'\nValeur modifiée manuellement après extraction.':'\nValeur extraite automatiquement : à vérifier avant utilisation.');
+}
 const MOIS={janvier:0,'février':1,fevrier:1,mars:2,avril:3,mai:4,juin:5,juillet:6,'août':7,aout:7,septembre:8,octobre:9,novembre:10,'décembre':11,decembre:11};
 const pd=s=>{const m=String(s||'').match(/(\d{2})[\/.\-](\d{2})[\/.\-](\d{4})/);return m?new Date(+m[3],+m[2]-1,+m[1]):null};
 const mdif=(a,b)=>(a.getFullYear()-b.getFullYear())*12+a.getMonth()-b.getMonth();
@@ -546,14 +559,15 @@ function ext(k,t,o){
   }
 }
 function appl(o){
-  const set=(id,v)=>{if(v==null||(typeof v==='number'&&isNaN(v)))return;$(id).value=typeof v==='number'?+v.toFixed(2):v;$(id).classList.add('auto')};
+  const annotate=id=>{const el=$(id),tip=provTitle(id);if(tip){el.title=tip;el.setAttribute('aria-description',tip)}};
+  const set=(id,v)=>{if(v==null||(typeof v==='number'&&isNaN(v)))return;$(id).value=typeof v==='number'?+v.toFixed(2):v;$(id).classList.add('auto');annotate(id)};
   if(o.b)set('nais',ISO(o.b));if(o.e)set('entree',ISO(o.e));
   set('T0',o.T);set('bon',o.bon);set('sa',o.sa);if(o.enf!=null)set('enf',Math.min(2,o.enf));
   set('hc',o.hc);set('hh',o.hh);set('CA',o.CA);set('ANC',o.ANC);set('RTT',o.RTT);set('RC',o.RC);set('CET',o.CET);
   if(o.yrs){const ys=Object.keys(o.yrs).map(Number);if(ys.length){set('an',Math.max(...ys));const bd=D($('nais').value);
     if(bd){const g=bd.getFullYear(),sm=n=>ys.filter(y=>y<=g+n).reduce((s,y)=>s+o.yrs[y],0);set('t16',sm(16));set('t18',sm(18));set('t20',sm(20));set('t21',sm(21))}}}
-  if(o.rq){$('rq').value=o.rq;$('rq').classList.add('auto')}
-  if(o.tx){$('tx').value=o.tx;$('tx').classList.add('auto')}
+  if(o.rq){$('rq').value=o.rq;$('rq').classList.add('auto');annotate('rq')}
+  if(o.tx){$('tx').value=o.tx;$('tx').classList.add('auto');annotate('tx')}
   Object.assign(DOCS,o.meta||{});
   (o.c01||[]).forEach(c=>{if(c.steps.length)C01S[c.sfx]=c});
   calc();
@@ -566,7 +580,12 @@ async function imp(fs){
       if(!/\.pdf$/i.test(f.name))throw new Error('PDF uniquement');
       const r=await lire(f,st),t=r.t.replace(/\s+/g,' '),k=typ(t);
       if(k==='?'){st('type non reconnu, à saisir à la main');continue}
-      li.querySelector('.t').textContent=TY[k];ext(k,t,o);st(TY[k]+(r.ocr?' (OCR '+r.ocrPages+' page(s))':'')+(k==='cet'&&o.cetDate?' au '+o.cetDate:'')+' : valeurs lues');
+      const before=Object.fromEntries(Object.keys(PROV_FIELDS).map(key=>[key,JSON.stringify(o[key])])),beforeYrs=JSON.stringify(o.yrs);
+      li.querySelector('.t').textContent=TY[k];ext(k,t,o);
+      const source={file:f.name,document:TY[k],method:r.ocr?'OCR':'texte PDF',ocrPages:r.ocr?r.ocrPages:null};
+      for(const[key,ids]of Object.entries(PROV_FIELDS))if(JSON.stringify(o[key])!==before[key]&&o[key]!=null)ids.forEach(id=>recordProv(id,source));
+      if(JSON.stringify(o.yrs)!==beforeYrs&&o.yrs&&Object.keys(o.yrs).length)['an','t16','t18','t20','t21'].forEach(id=>recordProv(id,source));
+      st(TY[k]+(r.ocr?' (OCR '+r.ocrPages+' page(s))':'')+(k==='cet'&&o.cetDate?' au '+o.cetDate:'')+' : valeurs lues');
     }catch(e){st('échec : '+e.message)}
   }
   appl(o);ckl();
@@ -579,7 +598,7 @@ dz.addEventListener('drop',e=>imp([...e.dataTransfer.files]));
 dz.addEventListener('click',()=>fi.click());
 dz.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click()}});
 fi.addEventListener('change',()=>{imp([...fi.files]);fi.value=''});
-document.addEventListener('input',e=>e.target.classList&&e.target.classList.remove('auto'));
+document.addEventListener('input',e=>{const t=e.target;if(t.classList){t.classList.remove('auto');markProvEdited(t.id);const tip=provTitle(t.id);if(tip){t.title=tip;t.setAttribute('aria-description',tip)}}});
 $('ver').textContent='Version '+META.version+' · règles vérifiées en '+META.regles;$('vfoot').textContent='Version '+META.version+' :';
 document.querySelectorAll('.mnav button').forEach(b=>b.addEventListener('click',()=>{document.body.dataset.step=b.dataset.s;document.querySelectorAll('.mnav button').forEach(x=>x.classList.toggle('on',x===b))}));
 const app=document.querySelector('.app'),sideToggle=$('sideToggle'),resizer=$('sidebarResizer');
