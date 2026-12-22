@@ -22,6 +22,12 @@ html = open('index.html', encoding='utf-8').read()
 p = P(); p.feed(html)
 assert not p.errs and not p.stack, (p.errs[:3], p.stack[:3])
 
+preview = open('preview/index.html', encoding='utf-8').read()
+pp = P(); pp.feed(preview)
+assert not pp.errs and not pp.stack, (pp.errs[:3], pp.stack[:3])
+preview_version = re.search(r"version:'([^']+)'", preview).group(1)
+assert preview_version == '3.6.0-pre1', 'version de préversion inattendue'
+
 for f in ('data/rules.json','data/modele-donnees.json'):
     json.load(open(f, encoding='utf-8'))
 for f in ('assets/banner.svg','docs/architecture.svg'):
@@ -29,6 +35,8 @@ for f in ('assets/banner.svg','docs/architecture.svg'):
 
 js = html.split('<script>')[1].rsplit('</script>')[0]
 open('/tmp/_app_check.js','w',encoding='utf-8').write(js)  # node --check externe
+preview_js = preview.split('<script>')[1].rsplit('</script>')[0]
+open('/tmp/_preview_check.js','w',encoding='utf-8').write(preview_js)
 
 readme = open('README.md', encoding='utf-8').read()
 accueil = open('accueil.html', encoding='utf-8').read()
@@ -47,4 +55,4 @@ for m in re.findall(r'href="(docs/[^"]+)"', html) + re.findall(r'\]\((docs/[^)]+
 for u in re.findall(r'href="(https?://[^"]+)"', html):
     assert u.startswith('https://'), u
 
-print('validate.py OK : HTML/JSON/SVG valides, versions cohérentes (' + mv + '), liens locaux OK')
+print('validate.py OK : HTML production/préversion, JSON/SVG valides, versions cohérentes (' + mv + '), liens locaux OK')
