@@ -14,7 +14,7 @@ jobs:
           node-version: 20
       - name: Tests du moteur (extraction PDF, barèmes)
         run: node tests/run-tests.js
-      - name: Validation HTML/JSON/SVG + cohérence
+      - name: Tests de non-régression de la préversion V3.6.0\n        run: TEST_PREVIEW=1 node tests/run-tests.js\n      - name: Validation HTML/JSON/SVG + cohérence
         run: python3 tests/validate.py
       - name: Syntaxe JS embarquée
         run: node --check /tmp/_app_check.js
