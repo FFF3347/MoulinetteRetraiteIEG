@@ -193,7 +193,8 @@ t('AVPF/AVA distinguées des majorations de parentalité', html.includes('Les p�
  t('Provenance : correction manuelle signalée sans effacer la source', T.provTitle('T0').includes('modifiée manuellement') && T.provTitle('T0').includes('releve-carriere.pdf'));
  T.recordProv('T0',{file:'releve-scan.pdf',document:'Relevé de carrière',method:'OCR',ocrPages:2});
  t('Provenance : plusieurs sources peuvent être conservées', T.provTitle('T0').includes('releve-carriere.pdf') && T.provTitle('T0').includes('releve-scan.pdf') && T.provTitle('T0').includes('OCR (2 page(s))'));
-\nconsole.log(`\n${ok} OK, ${fail} échecs`);
+
+console.log(`\n${ok} OK, ${fail} échecs`);
 process.exit(fail?1:0);
 
 // Relance CI après alignement du test anti-double comptage avec le libellé de l’interface.
