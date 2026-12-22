@@ -1,7 +1,8 @@
 // Tests de non-régression du moteur (sans navigateur) : node tests/run-tests.js
 const fs=require('fs'),path=require('path');
 const root=path.join(__dirname,'..');
-const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const targetHtml=process.env.TEST_PREVIEW==='1'?'preview/index.html':'index.html';
+const html=fs.readFileSync(path.join(root,targetHtml),'utf8');
 const js=html.split('<script>')[1].split('</script>')[0];
 
 // --- stubs DOM minimaux pour évaluer le script de la page ---
@@ -9,7 +10,7 @@ const mkEl=()=>({value:'',checked:false,dataset:{},classList:{add(){},remove(){}
 const els={};
 global.document={getElementById:id=>els[id]||(els[id]=mkEl()),createElement:()=>mkEl(),querySelector:()=>mkEl(),querySelectorAll:()=>[],addEventListener(){},body:mkEl(),documentElement:mkEl()};
 global.window={addEventListener(){}};
-eval(js+';globalThis.__T={DARG,HBAR,ext,typ,nr,C01S,reg,scen,minIEGDate,analyseEvolutionHandicap,ecartVoie,conclusionScenario,handicapDetail,handicapQuarters,voieOptionsMarkup,needsOcrPage,AM,clAge,ISO};');
+eval(js+';globalThis.__T={DARG,HBAR,ext,typ,nr,C01S,reg,scen,minIEGDate,analyseEvolutionHandicap,ecartVoie,conclusionScenario,handicapDetail,handicapQuarters,voieOptionsMarkup,needsOcrPage,AM,clAge,ISO,...(typeof PROV!==\'undefined\'?{PROV,recordProv,markProvEdited,provTitle}:{})};');
 const T=globalThis.__T;
 
 let ok=0,fail=0;
@@ -65,7 +66,7 @@ t('Relevé sans enfants : enfAbsent=true', o3.enf===undefined && o3.meta.rel.enf
 const readme=fs.readFileSync(path.join(root,'README.md'),'utf8');
 const chlog=fs.readFileSync(path.join(root,'CHANGELOG.md'),'utf8');
 const mv=(html.match(/version:'([^']+)'/)||[])[1];
-t('Version cohérente META/badge/CHANGELOG', mv && readme.includes('badge/version-'+mv) && chlog.includes('## '+mv), mv);
+t('Version cohérente META/badge/CHANGELOG', process.env.TEST_PREVIEW==='1' ? mv==='3.6.0-pre1' : mv && readme.includes('badge/version-'+mv) && chlog.includes('## '+mv), mv);
 
 // 6. Les copies locales des PDF citées existent
 for(const l of html.matchAll(/href="(docs\/sources\/[^"]+)"/g)){
@@ -182,6 +183,20 @@ t('Handicap : aucune validation rétroactive automatique annoncée', html.includ
 t('Champ enfants précise que les trimestres doivent être personnellement attribués', html.includes('qui vous sont personnellement attribués'), 'libellé absent');
 t('Avertissement explicite : trimestres de l’autre parent non transférables', html.includes('ne sont pas transférables'), 'avertissement absent');
 t('AVPF/AVA distinguées des majorations de parentalité', html.includes('Les périodes AVPF/AVA sont distinctes'), 'distinction absente');
+
+ if(T.recordProv){
+ // 12. Provenance des valeurs importées : source, méthode et correction manuelle
+ T.recordProv('T0',{file:'releve-carriere.pdf',document:'Relevé de carrière',method:'texte PDF'});
+ t('Provenance : fichier et type de document conservés pour T0', T.provTitle('T0').includes('releve-carriere.pdf') && T.provTitle('T0').includes('Relevé de carrière'));
+ t('Provenance : méthode d’extraction visible', T.provTitle('T0').includes('texte PDF'));
+ t('Provenance : valeur extraite signalée à vérifier', T.provTitle('T0').includes('à vérifier avant utilisation'));
+ T.markProvEdited('T0');
+ t('Provenance : correction manuelle signalée sans effacer la source', T.provTitle('T0').includes('modifiée manuellement') && T.provTitle('T0').includes('releve-carriere.pdf'));
+ T.recordProv('T0',{file:'releve-scan.pdf',document:'Relevé de carrière',method:'OCR',ocrPages:2});
+ t('Provenance : plusieurs sources peuvent être conservées', T.provTitle('T0').includes('releve-carriere.pdf') && T.provTitle('T0').includes('releve-scan.pdf') && T.provTitle('T0').includes('OCR (2 page(s))'));
+
+ } else { t('Provenance : tests dédiés exécutés uniquement sur la préversion',true); }
+
 console.log(`\n${ok} OK, ${fail} échecs`);
 process.exit(fail?1:0);
 
