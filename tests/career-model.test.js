@@ -97,6 +97,18 @@ test('quantité négative rejetée', () => {
   const m = base(); m.quarterAllocations.push(allocation({ quantity: -1 }));
   assert.ok(validateCareerModel(m).errors.some(e => /quantité/.test(e.message)));
 });
+test('année de ventilation incohérente avec la période rejetée', () => {
+  const m = base(); m.quarterAllocations.push(allocation({ calendarYear: 2024 }));
+  assert.ok(validateCareerModel(m).errors.some(e => /année diffère/.test(e.message)));
+});
+test('chevauchement daté signalé sans fusion', () => {
+  const m = base();
+  m.careerPeriods.push({ id: 'period-2', startDate: '2025-06-01', endDate: '2025-12-31', calendarYear: 2025, regime: 'unknown', sourceObservationIds: ['obs-1'], sourceDescription: 'Autre ligne', overlapStatus: 'possible-overlap', validationStatus: 'unreviewed' });
+  const v = validateCareerModel(m);
+  assert.equal(v.valid, true);
+  assert.ok(v.warnings.some(w => /Chevauchement daté/.test(w.message)));
+  assert.equal(m.careerPeriods.length, 2);
+});
 test('dates inversées rejetées', () => {
   const m = base(); m.careerPeriods[0].startDate = '2025-12-31'; m.careerPeriods[0].endDate = '2025-01-01';
   assert.ok(validateCareerModel(m).errors.some(e => /termine avant/.test(e.message)));
@@ -131,6 +143,7 @@ test('migration historique garde le total sans lui attribuer une nature', () => 
   const migrated = migrateLegacySummary({ T0: 112, bon: 2.5 });
   assert.equal(migrated.imported, true);
   assert.equal(migrated.observations.length, 2);
+  assert.equal(migrated.sourceDocument.id, 'legacy-source');
   assert.match(migrated.note, /sans qualification/);
   assert.equal(migrated.observations[0].normalizedValue.legacyField, 'T0');
 });
