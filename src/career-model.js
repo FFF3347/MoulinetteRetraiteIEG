@@ -53,7 +53,7 @@ function validateCareerModel(model) {
   else if (model.metadata.privacyScope !== 'session-only') add(errors, 'metadata.privacyScope', 'La portée de confidentialité doit rester session-only.');
 
   const lists = ['sourceDocuments', 'observations', 'careerPeriods', 'quarterAllocations', 'qualificationDecisions'];
-  for (const key of lists) if (!Array.isArray(model[key])) model[key] = [];
+  if (lists.some(key => !Array.isArray(model[key]))) return { valid: false, errors, warnings };
 
   const checkIds = key => {
     const ids = model[key].map(x => x && x.id);
@@ -190,20 +190,18 @@ function summarizeCareerModel(model) {
     }
     result.totals[buckets[a.category]] += a.quantity;
   });
-  const insurance = model.quarterAllocations.filter(a =>
-    !duplicates.has(a.id) &&
-    ['user-confirmed', 'officially-confirmed'].includes(a.qualificationStatus) &&
-    a.insuranceTreatment === 'included'
+  const confirmed = model.quarterAllocations.filter(a =>
+    !duplicates.has(a.id) && ['user-confirmed', 'officially-confirmed'].includes(a.qualificationStatus)
   );
-  const insuranceUnknown = model.quarterAllocations.some(a =>
-    !duplicates.has(a.id) &&
-    ['user-confirmed', 'officially-confirmed'].includes(a.qualificationStatus) &&
-    a.insuranceTreatment == null || a.insuranceTreatment === 'unknown'
+  const insuranceComplete = confirmed.length > 0 && confirmed.every(a =>
+    a.insuranceTreatment === 'included' || a.insuranceTreatment === 'excluded'
   );
-  if (insurance.length && !insuranceUnknown) {
-    result.totals.totalInsuranceDuration = insurance.reduce((sum, a) => sum + a.quantity, 0);
+  if (insuranceComplete) {
+    result.totals.totalInsuranceDuration = confirmed
+      .filter(a => a.insuranceTreatment === 'included')
+      .reduce((sum, a) => sum + a.quantity, 0);
     result.totals.insuranceStatus = 'explicitly-classified';
-  } else if (insuranceUnknown || model.quarterAllocations.length) {
+  } else if (confirmed.length || model.quarterAllocations.length) {
     result.totals.insuranceStatus = 'incomplete';
   }
   return result;
