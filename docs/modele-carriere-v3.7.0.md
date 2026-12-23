@@ -73,6 +73,7 @@ Une période peut être datée précisément ou seulement rattachée à une ann�
 | eligibilityTags | string[] | Tags de règles, jamais calculés par simple intuition |
 | qualificationStatus | enum | unclassified, proposed, user-confirmed, officially-confirmed, disputed |
 | decisionId | string? | Décision qui justifie la qualification |
+| insuranceTreatment | enum? | included, excluded ou unknown ; doit être explicitement renseigné avant de calculer la durée totale d’assurance |
 
 **Important :** `category=unknown` est une valeur normale et attendue. Elle ne doit pas être convertie en `cotised` par défaut.
 
@@ -163,3 +164,12 @@ Si une donnée indispensable est inconnue, le résultat doit contenir un statut 
 ## 7. Confidentialité
 
 Le modèle reste local au navigateur. Les identifiants sont propres à la session. Pas de transmission ni de persistance automatique. Toute future sauvegarde doit être un export local déclenché par l'utilisateur, avec avertissement sur la sensibilité du fichier.
+
+
+## 8. Implémentation de la phase A
+
+Le module `src/career-model.js` implémente le schéma `career-ieg/1.0`, le validateur et un résumé descriptif sans barème réglementaire. Les traitements d'assurance ne sont additionnés que lorsque les allocations confirmées portent une décision explicite `included` ou `excluded`. Les allocations inconnues, proposées, contestées ou dupliquées ne sont pas incluses dans les compteurs qualifiés. Le résumé conserve un statut `incomplete` ou `undetermined` plutôt que de compléter les données manquantes.
+
+Le validateur vérifie les références, les dates, les quantités, la cohérence année/période, les doublons de signature et les chevauchements datés. Il ne modifie pas les données reçues et ne fusionne aucune période. Les doublons et chevauchements sont signalés pour arbitrage.
+
+Le module est volontairement non branché sur `index.html` et `preview/index.html` à cette phase : il ne modifie aucune date de départ.
