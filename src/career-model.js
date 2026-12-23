@@ -137,6 +137,26 @@ function validateCareerModel(model) {
     if (d.effectiveDate != null && !isDate(d.effectiveDate)) add(errors, p + '.effectiveDate', 'Date d’effet invalide.');
   });
 
+  // Contrôles de cohérence entre l’année/le régime de la période et ses ventilations.
+  model.quarterAllocations.forEach((a, i) => {
+    const period = model.careerPeriods.find(p => p && p.id === a.careerPeriodId);
+    if (period && period.calendarYear != null && period.calendarYear !== a.calendarYear) add(errors, 'quarterAllocations[' + i + '].calendarYear', 'L’année diffère de celle de la période source.');
+    if (period && period.regime !== 'unknown' && a.regime !== 'unknown' && period.regime !== a.regime) warnings.push({ path: 'quarterAllocations[' + i + '].regime', message: 'Le régime de la ventilation diffère de celui de la période : vérifier la ventilation multi-régimes.' });
+  });
+
+  // Les chevauchements datés sont signalés sans fusion ni arbitrage automatique.
+  for (let i = 0; i < model.careerPeriods.length; i++) {
+    const a = model.careerPeriods[i];
+    if (!isObject(a) || !isDate(a.startDate) || !isDate(a.endDate)) continue;
+    for (let j = i + 1; j < model.careerPeriods.length; j++) {
+      const b = model.careerPeriods[j];
+      if (!isObject(b) || !isDate(b.startDate) || !isDate(b.endDate)) continue;
+      if (a.regime === b.regime && a.startDate <= b.endDate && b.startDate <= a.endDate) {
+        warnings.push({ path: 'careerPeriods', message: 'Chevauchement daté entre « ' + a.id + ' » et « ' + b.id + ' » : ne pas cumuler sans arbitrage.' });
+      }
+    }
+  }
+
   // Les références de décision peuvent viser les allocations : vérification après parcours complet.
   model.quarterAllocations.forEach((a, i) => {
     if (a && a.decisionId && !decisionIds.has(a.decisionId)) add(errors, 'quarterAllocations[' + i + '].decisionId', 'Décision de qualification introuvable.');
@@ -225,6 +245,7 @@ function migrateLegacySummary(fields) {
   });
   return {
     imported: true,
+    sourceDocument: { id: 'legacy-source', filename: 'Données historiques', documentType: 'inconnu', extractionMethod: 'manual', importedAt: null, privacyScope: 'session-only' },
     fields: safe,
     note: 'Valeurs héritées conservées sans qualification juridique automatique.',
     observations
