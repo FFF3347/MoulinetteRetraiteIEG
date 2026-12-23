@@ -103,6 +103,7 @@ test('année de ventilation incohérente avec la période rejetée', () => {
 });
 test('chevauchement daté signalé sans fusion', () => {
   const m = base();
+  m.careerPeriods[0].startDate = '2025-01-01'; m.careerPeriods[0].endDate = '2025-08-31';
   m.careerPeriods.push({ id: 'period-2', startDate: '2025-06-01', endDate: '2025-12-31', calendarYear: 2025, regime: 'unknown', sourceObservationIds: ['obs-1'], sourceDescription: 'Autre ligne', overlapStatus: 'possible-overlap', validationStatus: 'unreviewed' });
   const v = validateCareerModel(m);
   assert.equal(v.valid, true);
