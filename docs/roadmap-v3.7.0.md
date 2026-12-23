@@ -47,7 +47,7 @@ Le chantier vise d'abord la qualité des données. Les dates de départ ne doive
 
 ### Phase A — modèle et validateur (V3.7.0-pre1)
 
-<badge>En cours d’implémentation — préversion isolée</badge>
+**État :** implémentation en cours sur une branche de préversion isolée.
 
 - Introduire un modèle de données indépendant de l'interface.
 - Ajouter un validateur de schéma et de cohérence.
