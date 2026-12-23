@@ -1,5 +1,12 @@
 # Historique
 
+## 3.7.0-pre1 — phase A : modèle de carrière et validateur (préversion isolée)
+- Ajout de `src/career-model.js` : modèle `career-ieg/1.0`, validation des sources, observations, périodes, ventilations et décisions.
+- Ajout de contrôles sur les références, les quantités, les dates, les chevauchements, les doublons et la cohérence année/période.
+- Les compteurs qualifiés excluent les données non qualifiées, contestées et les ventilations en doublon ; la durée totale d’assurance reste indéterminée/incomplète sans traitement explicite.
+- Ajout de tests dédiés et intégration à la CI. Aucun branchement sur les calculs, aucune modification des pages de production ou de préversion V3.6.0.
+
+
 ## 3.5.9 (21 décembre 2026) — version de production : antériorité handicap reconnue par la commission CNIEG
 - Intègre également les sécurisations V3.5.8 sur la carrière longue, les bonifications de services actifs, les trimestres enfants et la distinction ancienneté IEG/durée de services.
 - Handicap/RQTH : ajout de la case « Antériorité reconnue par la commission CNIEG », décochée par défaut et à cocher uniquement après décision officielle.
