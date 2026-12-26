@@ -16,6 +16,8 @@ jobs:
         run: node tests/run-tests.js
       - name: Tests de non-régression de la préversion V3.6.0
         run: TEST_PREVIEW=1 node tests/run-tests.js
+      - name: Tests du modèle de carrière V3.7.0 (isolé des calculs)
+        run: node tests/career-model.test.js
       - name: Validation HTML/JSON/SVG + cohérence
         run: python3 tests/validate.py
       - name: Syntaxe JS embarquée

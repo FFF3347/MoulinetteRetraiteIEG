@@ -1,7 +1,8 @@
 # V3.7.0 — fiabilisation du modèle de carrière
 
-**Statut :** conception et spécifications — aucune règle de liquidation ni aucun calcul de production ne sont modifiés à ce stade.  
-**Branche :** `feature/v3.7.0-career-data-model`  
+**Statut :** phase A implémentée en préversion isolée ; aucune règle de liquidation ni aucun calcul de production ne sont modifiés.  
+**Branche de conception :** `feature/v3.7.0-career-data-model`  
+**Branche phase A :** `feature/v3.7.0-phase-a-model-validator`  
 **Référence fonctionnelle :** production V3.5.9 ; préversion V3.6.0-pre1.
 
 ## Objectif
@@ -45,6 +46,8 @@ Le chantier vise d'abord la qualité des données. Les dates de départ ne doive
 ## Phasage proposé
 
 ### Phase A — modèle et validateur (V3.7.0-pre1)
+
+**État :** implémentation en cours sur une branche de préversion isolée.
 
 - Introduire un modèle de données indépendant de l'interface.
 - Ajouter un validateur de schéma et de cohérence.
